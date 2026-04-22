@@ -7,7 +7,23 @@ module.exports = {
     "./src/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
-    extend: {},
+    extend: {
+        colors: {
+            background: "#f9f5f1",
+            primaryText: "#413933",
+            textMuted: "#7a7470",
+            
+            surface: "#fdfbf9",
+            border: "#dcc9b0",
+
+            highlight: "#743014"
+        },
+        fontFamily: {
+            heading1: ["Raleway", "sans-serif"],
+            heading2: ["Caudex", "serif"],
+            body: ["Hind Vadodara", "sans-serif"]
+        }
+    },
   },
   plugins: [],
 }
