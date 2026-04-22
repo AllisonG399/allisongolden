@@ -16,7 +16,10 @@ module.exports = {
             surface: "#fdfbf9",
             border: "#dcc9b0",
 
-            highlight: "#743014"
+            highlight: "#743014",
+            hover: "#b5b18f",
+            cardDark: "#442d1c"
+
         },
         fontFamily: {
             heading1: ["Raleway", "sans-serif"],

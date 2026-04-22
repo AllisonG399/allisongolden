@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "../styles/globals.css";
 import { Caudex, Hind_Vadodara, Raleway } from "next/font/google";
 import Navbar from "@/components/Navbar";
+import MobileNavbar from "@/components/MobileNavbar";
 
 const caudex = Caudex({
   variable: "--font-caudex",
@@ -43,6 +44,7 @@ export default function RootLayout({
       
       <body className="min-h-full flex flex-col">
         <Navbar />
+        <MobileNavbar />
 
         {children}
       </body>
