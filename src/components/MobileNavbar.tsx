@@ -67,14 +67,14 @@ export default function MobileNavbar() {
                 : "-translate-y-4 opacity-0 pointer-events-none"
                 }`}
             >
-                <nav className="flex flex-col p-4 gap-2">
+                <nav className="flex flex-col p-4 gap-3">
 
                     {/* Navigation Links - styled as block elements with padding and rounded corners. The active link has a different background color and font weight, while the inactive links have a hover effect that changes the text color and background. */}
                     {navLinks.map((link) => (
                         <a
                         key={link.href}
                         href={link.href}
-                        className={`block w-full py-4 px-6 rounded-2xl text-lg transition-all duration-200 font-heading1
+                        className={`block w-full py-2 px-6 rounded-2xl text-base transition-all duration-200 font-heading1
                             ${
                             link.active
                                 ? "bg-highlight/10 text-primaryText font-semibold"
@@ -90,7 +90,7 @@ export default function MobileNavbar() {
                     <div className="w-full mt-2">
                         <a
                         href=""
-                        className="group relative block w-full text-center py-4 px-6 rounded-2xl text-base font-semibold bg-highlight text-surface shadow-md transition-all font-heading1 duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:text-primaryText hover:bg-hover overflow-hidden"
+                        className="group relative block w-full text-center py-3 px-6 rounded-2xl text-base font-semibold bg-highlight text-surface shadow-md transition-all font-heading1 duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:text-primaryText hover:bg-hover overflow-hidden"
                         >
                             <span className="wideShimmer"></span>
 
@@ -100,6 +100,7 @@ export default function MobileNavbar() {
                 </nav>
             </div>
 
+            {/* Overlay - a semi-transparent layer that covers the rest of the page when the mobile menu is open, preventing interaction with background content and adding a blur effect. It has a transition for smooth appearance and disappearance. */}
             <div
                 className={`fixed inset-0 z-30 bg-cardDark/20 backdrop-blur-sm transition-opacity duration-300 ${
                     isMenuOpen ? "opacity-100" : "opacity-0 pointer-events-none"

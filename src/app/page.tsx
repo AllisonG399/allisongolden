@@ -1,9 +1,12 @@
+import Hero from "@/components/sections/Hero";
 
-
-export default function Home() {
+export default function page() {
   return (
-    <div>
+    <>
+      <main className="flex-grow flex flex-col">
+        <Hero />
+      </main>
       
-    </div>
+    </>
   );
 }

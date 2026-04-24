@@ -4,6 +4,7 @@ import { Caudex, Hind_Vadodara, Raleway } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import MobileNavbar from "@/components/MobileNavbar";
 
+// Fonts
 const caudex = Caudex({
   variable: "--font-caudex",
   subsets: ["latin"],
@@ -23,13 +24,12 @@ const raleway = Raleway({
 });
 
 
-// Website metadata, including the title and description, which can be used by search engines and when sharing links to the site.
+// Website metadata
 export const metadata: Metadata = {
   title: "Allison Golden",
   description: "Portfolio website for Allison Golden",
 };
 
-// Fonts
 
 
 export default function RootLayout({
@@ -42,11 +42,12 @@ export default function RootLayout({
       lang="en"
       className={`${caudex.variable} ${hindVadodara.variable} ${raleway.variable} h-full antialiased`}>
       
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-screen bg-background antialiased overflow-x-hidden w-full relative flex flex-col">
         <Navbar />
         <MobileNavbar />
 
         {children}
+
       </body>
     </html>
   );
