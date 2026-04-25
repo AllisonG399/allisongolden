@@ -2,6 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
+
 :root {
   --background: #f9f5f1;
   --foreground: #413933;
@@ -70,7 +71,7 @@ body {
   }
 }
 
-canvas {
+.canvas {
   mix-blend-mode: multiply;
   pointer-events: none;
 }
@@ -85,3 +86,89 @@ canvas {
 }
 
 
+
+/* perspective (critical) */
+/* perspective */
+.perspective {
+  perspective: 1000px;
+}
+
+/* MAIN CARD (tilted) */
+.card {
+  transform: rotateX(6deg) rotateY(-6deg);
+  transition:
+    transform 1000ms cubic-bezier(0.22, 1, 0.36, 1) ease-in-out;
+  z-index: 10;
+  will-change: transform;
+}
+
+.group:hover .card {
+  transform: rotateX(0deg) rotateY(0deg);
+}
+
+/* 🔥 THICKNESS LAYER (this creates the "stacked shadow edge") */
+.thickness-layer {
+  position: absolute;
+  inset: 0;
+  border-radius: 1rem;
+
+  background: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.5),
+    rgba(0, 0, 0, 0.5)
+  );
+
+  transform: translate(2px, 2px);
+  opacity: 1;
+
+  /* 🔥 smoother easing (this is the key) */
+  transition:
+    transform 1800ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 1800ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  will-change: transform, opacity;
+  z-index: 0;
+}
+
+/* when hover → thickness disappears */
+.group:hover .thickness-layer {
+  transform: translate(0px, 0px);
+  opacity: 0;
+}
+
+/* IMAGE */
+.img {
+  filter: grayscale(100%);
+  transition: filter 1s ease;
+}
+
+.group:hover .img {
+  filter: grayscale(0%);
+}
+
+/* SHINE */
+.shine {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent 0%,
+    rgba(255,255,255,0.2) 45%,
+    rgba(255,255,255,0.6) 50%,
+    rgba(255,255,255,0.2) 55%,
+    transparent 100%
+  );
+
+  transform: translateX(-100%);
+  opacity: 0;
+  transition: transform 0.8s ease, opacity 0.3s ease;
+}
+
+.group:hover .shine {
+  transform: translateX(100%);
+  opacity: 1;
+}
+
+.card, .thickness-layer {
+  transform-style: preserve-3d;
+}

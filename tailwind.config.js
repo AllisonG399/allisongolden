@@ -18,7 +18,8 @@ module.exports = {
 
             highlight: "#743014",
             hover: "#b5b18f",
-            cardDark: "#442d1c"
+            cardDark: "#442d1c",
+            accent: "#4c4c34"
 
         },
         fontFamily: {

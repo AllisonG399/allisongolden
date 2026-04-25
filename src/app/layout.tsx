@@ -4,6 +4,11 @@ import { Caudex, Hind_Vadodara, Raleway } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import MobileNavbar from "@/components/MobileNavbar";
 
+import { config } from "@fortawesome/fontawesome-svg-core";
+import "@fortawesome/fontawesome-svg-core/styles.css";
+
+config.autoAddCss = false;
+
 // Fonts
 const caudex = Caudex({
   variable: "--font-caudex",
