@@ -26,6 +26,19 @@ module.exports = {
             heading1: ["Raleway", "sans-serif"],
             heading2: ["Caudex", "serif"],
             body: ["Hind Vadodara", "sans-serif"]
+        },
+        boxShadow: {
+            highlightGlow: "0 4px 25px rgba(181, 177, 143, 0.8)",
+            
+        },
+        keyframes: {
+          marquee: {
+            "0%": { transform: "translate3d(-50%, 0, 0)" },
+            "100%": { transform: "translate3d(0%, 0, 0)" },
+          },
+        },
+        animation: {
+          marquee: "marquee 20s linear infinite",
         }
     },
   },
