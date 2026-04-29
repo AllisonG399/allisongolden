@@ -1,18 +1,37 @@
 "use client";
 
+import { useEffect, useState } from "react";
+
 export default function Navbar() {
 
     const navLinks = [
-        { label: "Home", href: "#home", active: true },
+        { label: "Home", href: "#hero", active: true },
         { label: "Projects", href: "#projects" },
         { label: "Education", href: "#education" },
         { label: "Expertise", href: "#expertise" },
         { label: "Resume", href: "#resume" },
     ]
 
+    const [scrolled, setScrolled] = useState(false);
+
+    useEffect(() => {
+        const handleScroll = () => {
+            setScrolled(window.scrollY > 10);
+        };
+
+        window.addEventListener("scroll", handleScroll);
+        return () => window.removeEventListener("scroll", handleScroll);
+    }, []);
+
     return (
         // Navigation bar - fixed at the top of the page, with a transparent background and hidden on small screens (visible on medium and larger screens).
-        <nav className="fixed top-0 left-0 right-0 z-50 safe-top transition-all duration-500 hidden md:block bg-transparent">
+        <nav
+            className={`fixed top-0 left-0 right-0 z-50 safe-top transition-all duration-500 hidden md:block transition-colors transition-backdrop-blur
+            ${scrolled
+                ? "bg-surface/70 backdrop-blur-md backdrop-saturate-150 border-b border-border/30 shadow-border/40 shadow-lg"
+                : "bg-transparent"
+            }`}
+        >
 
             {/* Container for the navigation links, centered horizontally with padding on the sides. It uses flexbox to space the items evenly and align them vertically. */}
             <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex justify-between items-center relative z-50">

@@ -19,12 +19,28 @@ export default function MobileNavbar() {
         { label: "Resume", href: "#resume" },
     ]
 
+    const [scrolled, setScrolled] = useState(false);
+
+    useEffect(() => {
+        const handleScroll = () => {
+            setScrolled(window.scrollY > 10);
+        };
+
+        window.addEventListener("scroll", handleScroll);
+        return () => window.removeEventListener("scroll", handleScroll);
+    }, []);
 
 
     return (
         <>
             {/* Mobile Navigation bar - fixed at the top of the page, with a semi-transparent background and a blur effect. It is visible on small screens and hidden on medium and larger screens.*/}
-            <nav className="fixed top-0 left-0 right-0 z-50 safe-top transition-all duration-300 md:hidden glass shadow-glass bg-white/95 backdrop-blur-md border-b border-border/50 shadow-lg shadow-border/20">
+            <nav className={`fixed top-0 left-0 right-0 z-50 safe-top transition-all duration-300 md:hidden transition-colors transition-backdrop-blur
+                ${scrolled 
+                    ? "bg-surface/70 backdrop-blur-md backdrop-saturate-150 border-b border-border/30 shadow-border/40 shadow-lg"
+                    : "bg-transparent"
+                }
+                `}
+            >
                 
                 {/* Container for the navigation links, centered horizontally with padding on the sides. It uses flexbox to space the items evenly and align them vertically. */}
                 <div className="px-4 border-none h-16 flex justify-between items-center relative z-50">
