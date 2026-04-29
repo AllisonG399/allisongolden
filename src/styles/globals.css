@@ -180,3 +180,18 @@ body {
 .card, .thickness-layer {
   transform-style: preserve-3d;
 }
+
+.marquee {
+  display: flex;
+  width: max-content;
+  animation: scroll 25s linear infinite reverse;
+}
+
+@keyframes scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
