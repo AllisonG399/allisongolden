@@ -195,3 +195,19 @@ body {
     transform: translateX(-50%);
   }
 }
+
+.opacity-flow {
+  animation: opacityFlow 2s ease-in-out infinite;
+}
+
+@keyframes opacityFlow {
+  0%, 100% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translateY(-4px);
+  }
+}

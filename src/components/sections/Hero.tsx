@@ -60,22 +60,22 @@ export default function Hero() {
                         </div>
                     </div>
 
-                    {/* Row 2 Container - 2 Columns --> GOOD*/}
+                    {/* Row 2 Container - 2 Columns */}
                     <div className="flex flex-col items-center lg:items-start gap-4 lg:flex-row pr-0 pl-0 sm:pr-6 sm:pl-3 w-full">
 
 
-                        {/* Column 1 - Image Card --> GOOD */}
+                        {/* Column 1 - Image Card */}
                         <div className="relative flex lg:flex-col flex-row items-center lg:items-start gap-4 group">
 
-                            {/* Perspective wrapper */}
+                            {/* Perspective Wrapper */}
                             <div className="group perspective flex justify-center md:justify-start ">
 
                                 <div className="relative w-48 h-64 sm:w-64 sm:h-80 md:w-72 md:h-96 lg:w-80 lg:h-[26rem]">
 
-                                    {/* 🔥 THICKNESS LAYER (KEY PART) */}
+                                    {/* Thickness Layer */}
                                     <div className="thickness-layer" />
 
-                                    {/* MAIN CARD */}
+                                    {/* Main Card */}
                                     <div className="card absolute inset-0 rounded-2xl overflow-hidden bg-surface border-2 border-neutral-100 transition-all duration-500 group-hover:border-none ease-in-out shadow-2xl shadow-primaryText/60 group-hover:shadow-accent group-hover:shadow-2xl/30 group-hover:ring-2 group-hover:ring-hover/50">
 
                                         <Image
@@ -86,11 +86,11 @@ export default function Hero() {
                                             priority
                                         />
 
-                                        {/* overlays */}
+                                        {/* Overlays */}
                                         <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent" />
                                         <div className="absolute inset-0 bg-gradient-to-br from-white/5 via-transparent to-black/5" />
 
-                                        {/* shine */}
+                                        {/* Shine */}
                                         <div className="shine" />
                                     </div>
 
@@ -107,7 +107,7 @@ export default function Hero() {
                             </div>
                         </div>
 
-                        {/* Column 2 - About Me Information --> GOOD */}
+                        {/* Column 2 - About Me Information */}
                         <div className="relative flex flex-col w-full lg:w-3/4 rounded-2xl bg-surface mt-10 lg:ml-10 lg:mt-0 overflow-hidden border border-border/30">
 
                             {/* Column 2 - Row 1 - Main 3 Card Container */}
@@ -135,9 +135,9 @@ export default function Hero() {
                                         </span>
 
                                         {/* Description */}
-                                        <span className="text-left text-xs/3 md:text-sm font-body pt-2 text-textMuted pb-[5px]">
-                                            Android (Kotlin), React / Next.js
-                                        </span>
+                                        <p className="text-left text-xs/3 md:text-sm font-body pt-2 text-textMuted pb-[5px]">
+                                            Focus on building high-performance systems with clean architecture and intuitive, user-first UI design.
+                                        </p>
                                     </div>
 
                                     {/* Card 2 */}
@@ -149,9 +149,11 @@ export default function Hero() {
                                         </span>
 
                                         {/* Description */}
-                                        <span className="text-center text-xs/3 md:text-sm font-body pt-2 text-textMuted pb-[5px]">
-                                            Pennsylvania State University | A.S. Information Sciences and Technology
-                                        </span>
+                                        <p className="text-center text-xs/3 md:text-sm font-body pt-2 text-textMuted pb-[5px]">
+                                            Pennsylvania State University <br/> 
+                                            Information Sciences and Technology (Application Developement) <br/>
+                                            GPA: 3.84
+                                        </p>
                                     </div>
 
                                     {/* Card 3 */}
@@ -163,9 +165,9 @@ export default function Hero() {
                                         </span>
 
                                         {/* Description */}
-                                        <span className="text-right text-xs/3 md:text-sm font-body pt-2 text-textMuted pb-[5px]">
-                                            10+ projects, including a mobile app with 1000+ downloads on the Play Store and a web app with 500+ users.
-                                        </span>
+                                        <p className="text-right text-xs/3 md:text-sm font-body pt-2 text-textMuted pb-[5px]">
+                                            5+ production applications built, including BoothBuddy, which increased operational profit by 50% within its first three months.
+                                        </p>
                                     </div>
                                 </div>
                             </div>
@@ -173,7 +175,7 @@ export default function Hero() {
                             {/* Column 2 - Row 2 - Skills Container */}
                             <div className="relative w-full py-2 bg-surface border-y border-border/30 overflow-hidden">
 
-                                {/* fade edges */}
+                                {/* Fade Edges */}
                                 <div className="absolute left-0 top-0 bottom-0 w-10 bg-gradient-to-r from-(--card) to-transparent z-10" />
                                 <div className="absolute right-0 top-0 bottom-0 w-10 bg-gradient-to-l from-(--card) to-transparent z-10" />
                                 <div className="absolute right-0 top-0 bottom-0 w-3/4 bg-gradient-to-l from-accent/30 to-transparent z-10"/>
@@ -220,7 +222,7 @@ export default function Hero() {
                         </div>
                     </div>
 
-                    {/* ROW 3 → CENTER (1 item) */}
+                    {/* ROW 3 - Mouse Scroll Hint */}
                     <div className="flex flex-col items-center justify-center w-full pt-10 invisible lg:visible">
                         <Image
                             src="/mouseIcon.png"
@@ -232,15 +234,11 @@ export default function Hero() {
                         />
 
                         <div className="h-100 w-[20px] flex flex-col justify-center items-center mt-1 gap-1 p-1">
-                            <div className="h-[7px] w-[7px] rounded-full bg-accent/90"/>
-                            <div className="h-[7px] w-[7px] rounded-full bg-accent/70"/>
-                            <div className="h-[7px] w-[7px] rounded-full bg-accent/50"/>
-                            <div className="h-[7px] w-[7px] rounded-full bg-accent/30"/>
+                            <div className="h-[7px] w-[7px] rounded-full bg-accent/90 opacity-flow "/>
+                            <div className="h-[7px] w-[7px] rounded-full bg-accent/70 opacity-flow" style={{ animationDelay: "0.15s" }}/>
+                            <div className="h-[7px] w-[7px] rounded-full bg-accent/50 opacity-flow delay-200" style={{ animationDelay: "0.3s" }}/>
+                            <div className="h-[7px] w-[7px] rounded-full bg-accent/30 opacity-flow delay-300" style={{ animationDelay: "0.45s" }}/>
                         </div>
-
-
-                        
-                    
                     </div>
                 </div>
             </div>
