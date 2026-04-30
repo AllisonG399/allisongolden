@@ -255,23 +255,31 @@ export default function Projects() {
                             className="fixed inset-0 bg-black/80 flex items-center justify-center z-50"
                             onClick={() => setActiveVideo(null)}
                         >
-                            <div className="relative w-[90%] max-w-4xl">
-                            
-                            <video
-                                src={activeVideo}
-                                controls
-                                autoPlay
-                                className="w-full rounded-xl"
-                            />
+                            <div className="w-[90%] max-w-4xl flex justify-center">
 
-                            {/* Close button */}
-                            <button
-                                className="absolute top-2 right-4 text-cardDark text-2xl font-bold"
-                                onClick={() => setActiveVideo(null)}
-                            >
-                                ✕
-                            </button>
+                                {/* Wrap video in relative container */}
+                                <div className="relative inline-block">
 
+                                    <video
+                                    src={activeVideo}
+                                    controls
+                                    autoPlay
+                                    onClick={(e) => e.stopPropagation()}
+                                    className="max-h-[80vh] max-w-full object-contain rounded-xl"
+                                    />
+
+                                    {/* Close button aligned to video */}
+                                    <button
+                                        className="absolute top-2 right-2 text-white text-xl font-bold bg-highlight/50 rounded-full px-2"
+                                        onClick={(e) => {
+                                            e.stopPropagation();
+                                            setActiveVideo(null);
+                                        }}
+                                    >
+                                        ✕
+                                    </button>
+
+                                </div>
                             </div>
                         </div>
                     )}
