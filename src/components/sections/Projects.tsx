@@ -13,11 +13,11 @@ export default function Projects() {
         { name: "test"}
     ]
 
-    const [openIndex, setOpenIndex] = useState(null);
-    const handleToggle = (index) => {
-        setOpenIndex(openIndex === index ? null : index);
+    const [openIndex, setOpenIndex] = useState<number | null>(null);
+    const handleToggle = (index: number) => {
+        setOpenIndex(prev => (prev === index ? null : index));
     };
-
+    
     const [activeVideo, setActiveVideo] = useState<string | null>(null);
 
     const projects = [
