@@ -1,12 +1,285 @@
 "use client";
 
+import { useEffect, useState } from "react";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faGithub } from "@fortawesome/free-brands-svg-icons";
+
 export default function Projects() {
+
+    const boothBuddyTech = [
+        { name: "Kotlin" },
+        { name: "XML" },
+        { name: "Room DB" },
+        { name: "test"}
+    ]
+
+    const [openIndex, setOpenIndex] = useState(null);
+    const handleToggle = (index) => {
+        setOpenIndex(openIndex === index ? null : index);
+    };
+
+    const [activeVideo, setActiveVideo] = useState<string | null>(null);
+
+    const projects = [
+        { name: "BoothBuddy", 
+        type: "Android App", 
+        detailShort: "A booth management system that helps vendors track inventory, optimize pricing, and increase sales through data-driven insights.",
+        detail: "BoothBuddy is a mobile-first booth management system designed to help vendors run their business more efficiently through centralized inventory control, pricing optimization, and sales tracking. Originally built to replace fragmented manual workflows, it evolved into a full operational tool that supports real-time decision-making through data-driven insights, reporting, and financial visibility.", 
+        skills: boothBuddyTech,
+        achievements: [
+            { id: "1" , desc: "Improved vendor decision-making with a pricing system that suggests optimal prices based on cost, profit, and operational factors" },
+            { id: "2" , desc: "Built offline-first architecture using Room Database, enabling reliable inventory and sales tracking without internet access" },
+            { id: "3" , desc: "Optimized app performance and responsiveness using Kotlin Coroutines for asynchronous data operations" },
+            { id: "4" , desc: "Built reporting and analytics features including graph-based insights, filtering, and PDF report generation for business tracking"}
+
+        ],   
+        video: "/test_video.mp4",
+        photo: "/test_img.png",
+        link: "" }
+    ]
 
     return (
 
         // Projects Section
         <section id="projects" className="flex flex-col md:items-center md:justify-center min-h-screen md:mt-16 mt-24">
 
+            {/* Outer Container */}
+            <div className="px-2 md:px-4 w-full max-w-6xl">
+
+                {/* Rows Container */}
+                <div className="flex flex-col items-center gap-10 w-full">
+
+                    {/* Row 1 - Header */}
+                    <div className="flex flex-col items-start w-full">
+
+                        {/* Header Divider */}
+                        <div className="flex flex-row items-center">
+                            <div className="h-0.5 w-10 bg-accent/50 rounded-full"/>
+                            <span className="text-textMuted font-heading1 text-base uppercase pl-4">Experience</span>
+                        </div>
+
+                        {/* Header */}
+                        <span className="text-primaryText font-heading2 text-3xl font-bold mt-2">
+                            Projects
+                        </span>
+                    </div>
+
+                    {/* Projects */}
+                    {projects.map((project, index) => {
+                        const isOpen = openIndex === index;
+
+                        return (
+
+                            // Project Container
+                            <div 
+                                key={index}
+                                className={`group w-full bg-surface rounded-2xl border border-border/30 transition-all duration-500 ease-in-out overflow-hidden mb-4 
+                                ${isOpen ? "max-h-[1200px] shadow-xl shadow-hover/60" : "h-[175px] shadow-lg shadow-accent/10"}
+                                `}
+                            >
+
+                                <button
+                                    onClick={() => handleToggle(index)}
+                                    className="w-full p-5 flex items-start cursor-pointer gap-3"
+                                >
+
+                                    {/* Column 1 - Indicator Dot */}
+                                    <div
+                                        className={`w-[15px] h-[15px] mt-1 rounded-full lg:group-hover:bg-highlight/100 transition-colors duration-300 ease-in-out
+                                        ${isOpen ? "bg-highlight/100" : "bg-highlight/50"}
+                                        `}
+                                    />
+
+                                    {/* Column 2 - Information */}
+                                    <div className="flex flex-col flex-1 text-left">
+
+                                        {/* Title */}
+                                        <div className="flex flex-row gap-2 items-center">
+                                            <span className="text-left font-heading1 text-primaryText font-bold text-base">
+                                                {project.name}
+                                            </span>
+
+                                            <div className="h-0.5 w-5 bg-accent/50 rounded-full"/>
+
+                                            <span className="font-body uppercase text-textMuted text-xs">
+                                                {project.type}
+                                            </span>
+                                        </div>
+
+                                        {/* Purpose */}
+                                        <p className="text-left text-sm text-textMuted font-body mt-2">
+                                            {isOpen ? project.detail : project.detailShort}
+                                        </p>
+
+                                        {/* Tech Stack */}
+                                        <div className={`transition-all duration-300 ease-in-out flex flex-row gap-2 mt-2
+                                            ${isOpen ? "opacity-0 -translate-y-2 pointer-events-none" : "opacity-100 translate-y-0"}
+                                            `}
+                                        >
+
+                                            {project.skills.slice(0, 3).map((tech) => (
+                                                <div
+                                                key={tech.name}
+                                                className="tech-pill"
+                                                >
+                                                    <span className="">
+                                                        {tech.name}
+                                                    </span>
+                                                </div>
+                                            ))}
+
+                                            {project.skills.length > 3 && (
+                                                <div className="tech-pill text-textMuted">
+                                                +{project.skills.length - 3}
+                                                </div>
+                                            )}
+                                        </div>
+
+                                        {/* Hidden Content - Shown on Expansion */}
+                                        <div className={`transition-all duration-300 ease-in-out
+                                            ${isOpen ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-2 pointer-events-none"}
+                                            `}
+                                        >
+                                            {/* Achievements */}
+                                            <div className="mt-2">
+                                                <span className="uppercase font-medium text-textMuted text-sm font-heading1">
+                                                    Key Achievements
+                                                </span>
+
+                                                {project.achievements.map((item) => (
+                                                    <div
+                                                    key={item.id}
+                                                    className="flex flex-row mt-1"
+                                                    >
+                                                        <div className="h-[10px] w-[10px] rounded-full bg-accent/70 mt-[5px] mr-[6px]"/>
+
+                                                        <p className="flex-1 text-sm text-textMuted font-body">
+                                                            {item.desc}
+                                                        </p>
+                                                    </div>
+                                                ))}
+                                            </div>
+
+                                            {/* Video */}
+                                            <div
+                                                className="mt-4 flex justify-center"
+                                            >
+                                                <div className="relative inline-block cursor-pointer"
+                                                    onClick={(e) => {
+                                                        e.stopPropagation();
+                                                        setActiveVideo(project.video);
+                                                    }}
+                                                >
+
+                                                    <img
+                                                        src={project.photo}
+                                                        className="h-[200px] rounded-lg object-cover border border-border/30 p-2"
+                                                    />
+
+                                                    {/* Play icon */}
+                                                    <div className="absolute inset-0 flex items-center justify-center">
+                                                        <span className="text-white text-2xl bg-highlight/40 rounded-full px-3 py-1">
+                                                            ▶
+                                                        </span>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+
+
+                                            {/* Full Tech Stack */}
+                                            <div className="mt-5">
+                                                <div className="h-[1px] w-100 bg-accent/50 rounded-full mb-2"/>
+                                                <span className="uppercase font-medium text-textMuted text-sm font-heading1">
+                                                    Tech Stack
+                                                </span>
+
+                                                <div className="mt-2 flex flex-wrap gap-2">
+                                                    {project.skills.map((tech) => (
+                                                        <div
+                                                        key={tech.name}
+                                                        className="tech-pill"
+                                                        >
+                                                            <span className="">
+                                                                {tech.name}
+                                                            </span>
+                                                        </div>
+                                                    ))}
+                                                </div>
+                                            </div>
+
+                                            {/* Button Link */}
+                                            <div className="w-100 flex justify-center mt-5">
+                                                <a
+                                                    href=""
+                                                    className="inline-flex items-center gap-2 px-6 py-1 bg-highlight text-white rounded-full transition-all transition-color duration-500 ease-in-out hover:bg-hover hover:scale-125 shadow-md shadow-accent/50 hover:shadow-highlightGlow "
+                                                >
+                                                    <FontAwesomeIcon icon={faGithub} className="scale-125"/>
+                                                    <span className="uppercase text-surface font-heading1 text-md">
+                                                        View
+                                                    </span>
+                                                </a>
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                    {/* Column 3 - Down Arrow*/}
+                                    <svg
+                                        className={`w-5 h-5 text-textMuted transition-transform duration-300 ${
+                                            isOpen ? "rotate-180" : ""
+                                        }`}
+                                        fill="none"
+                                        viewBox="0 0 24 24"
+                                        stroke="currentColor"
+                                    >
+                                        <path
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+                                            strokeWidth={2}
+                                            d="M19 9l-7 7-7-7"
+                                        />
+                                    </svg>
+
+
+                            
+                        
+
+                                </button>
+                            </div>
+                        )
+                    })}
+
+                    {activeVideo && (
+                        <div
+                            className="fixed inset-0 bg-black/80 flex items-center justify-center z-50"
+                            onClick={() => setActiveVideo(null)}
+                        >
+                            <div className="relative w-[90%] max-w-4xl">
+                            
+                            <video
+                                src={activeVideo}
+                                controls
+                                autoPlay
+                                className="w-full rounded-xl"
+                            />
+
+                            {/* Close button */}
+                            <button
+                                className="absolute top-2 right-4 text-cardDark text-2xl font-bold"
+                                onClick={() => setActiveVideo(null)}
+                            >
+                                ✕
+                            </button>
+
+                            </div>
+                        </div>
+                    )}
+
+                
+
+                </div>
+            </div>
         </section>
 
     );

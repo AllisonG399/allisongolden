@@ -38,6 +38,10 @@ body {
     @apply relative flex h-11 items-center gap-1 rounded-full border border-border/60 bg-surface/60 p-1.5;
   }
 
+  .tech-pill {
+    @apply relative inline-flex h-5 items-center justify-center rounded-full px-3 text-xs font-heading1 bg-hover/10 border border-border/10 text-textMuted
+  }
+
   .shimmer {
     @apply absolute inset-0 rounded-full;
 

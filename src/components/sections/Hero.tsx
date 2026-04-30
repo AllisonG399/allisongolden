@@ -222,7 +222,7 @@ export default function Hero() {
                         </div>
                     </div>
 
-                    {/* ROW 3 - Mouse Scroll Hint */}
+                    {/* Row 3 - Mouse Scroll Hint */}
                     <div className="flex flex-col items-center justify-center w-full pt-10 invisible lg:visible">
                         <Image
                             src="/mouseIcon.png"
