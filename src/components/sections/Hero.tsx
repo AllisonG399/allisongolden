@@ -1,6 +1,7 @@
 "use client";
 import { TypeAnimation } from "react-type-animation";
 import Image from "next/image";
+import { useMemo } from "react";
 
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faGithub, faSquareLinkedin } from "@fortawesome/free-brands-svg-icons";
@@ -9,7 +10,7 @@ import TapHint from "../TapHint";
 
 export default function Hero() {
 
-    const skills = [
+    const skills = useMemo(() => [
         { name: "Next.js", img: "/next-js.svg"},
         { name: "Kotlin", img: "/kotlin-2.svg"},
         { name: "Java", img: "/java-14.svg"},
@@ -22,9 +23,9 @@ export default function Hero() {
         { name: "Android Studio", img: "/android-studio-1.svg"},
         { name: "TypeScript", img: "/typescript.svg"},
         { name: "Node", img: "nodejs-icon.svg"}
-    ]
+    ], []);
 
-    const loopSkills = [...skills, ...skills];
+    const loopSkills = useMemo(() => [...skills, ...skills], [skills]);
 
 
     return (

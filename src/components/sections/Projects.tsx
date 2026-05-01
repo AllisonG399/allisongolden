@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faGithub } from "@fortawesome/free-brands-svg-icons";
+import { useMemo } from "react";
 
 export default function Projects() {
 
@@ -20,7 +21,7 @@ export default function Projects() {
     
     const [activeVideo, setActiveVideo] = useState<string | null>(null);
 
-    const projects = [
+    const projects = useMemo(() => [
         { name: "BoothBuddy", 
         type: "Android App", 
         detailShort: "A booth management system that helps vendors track inventory, optimize pricing, and increase sales through data-driven insights.",
@@ -35,8 +36,9 @@ export default function Projects() {
         ],   
         video: "/test_video.mp4",
         photo: "/test_img.png",
-        link: "" }
-    ]
+        link: "" },
+
+    ], []);
 
     return (
 
@@ -106,89 +108,176 @@ export default function Projects() {
                                             </span>
                                         </div>
 
-                                        {/* Purpose */}
-                                        <p className="text-left text-sm text-textMuted font-body mt-2">
-                                            {isOpen ? project.detail : project.detailShort}
-                                        </p>
+                                        
+                                        {/* Row 2 - Purpose, Tech, & Hidden Content (Achievements & Video) - Small: Column - Md: Row */}
+                                        <div className="flex flex-col md:flex-row md:gap-3">
 
-                                        {/* Tech Stack */}
-                                        <div className={`transition-all duration-300 ease-in-out flex flex-row gap-2 mt-2
-                                            ${isOpen ? "opacity-0 -translate-y-2 pointer-events-none" : "opacity-100 translate-y-0"}
-                                            `}
-                                        >
 
-                                            {project.skills.slice(0, 3).map((tech) => (
-                                                <div
-                                                key={tech.name}
-                                                className="tech-pill"
+                                            {/* Small: Row 1 - Md: Column 1 */}
+                                            <div className="flex flex-col">
+
+                                                {/* Purpose */}
+                                                <p className="text-left text-sm text-textMuted font-body mt-2">
+                                                    {isOpen ? project.detail : project.detailShort}
+                                                </p>
+
+                                                {/* Tech Stack */}
+                                                <div className={`transition-all duration-300 ease-in-out flex flex-row gap-2 mt-2
+                                                    ${isOpen ? "opacity-0 -translate-y-2 pointer-events-none" : "opacity-100 translate-y-0"}
+                                                    `}
                                                 >
-                                                    <span className="">
-                                                        {tech.name}
-                                                    </span>
-                                                </div>
-                                            ))}
 
-                                            {project.skills.length > 3 && (
-                                                <div className="tech-pill text-textMuted">
-                                                +{project.skills.length - 3}
+                                                    {project.skills.slice(0, 3).map((tech) => (
+                                                        <div
+                                                        key={tech.name}
+                                                        className="tech-pill"
+                                                        >
+                                                            <span className="">
+                                                                {tech.name}
+                                                            </span>
+                                                        </div>
+                                                    ))}
+
+                                                    {project.skills.length > 3 && (
+                                                        <div className="tech-pill text-textMuted">
+                                                        +{project.skills.length - 3}
+                                                        </div>
+                                                    )}
                                                 </div>
-                                            )}
+
+                                                {/* Hidden Content - Row 3 - Achievements - Shown on Expansion */}
+                                                <div className={`transition-all duration-300 ease-in-out
+                                                    ${isOpen ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-2 pointer-events-none"}
+                                                    `}
+                                                >
+
+
+
+                                                    {/* Achievements */}
+                                                    <div className="mt-2">
+                                                        <span className="uppercase font-medium text-textMuted text-sm font-heading1">
+                                                            Key Achievements
+                                                        </span>
+
+                                                        {project.achievements.map((item) => (
+                                                            <div
+                                                            key={item.id}
+                                                            className="flex flex-row mt-1"
+                                                            >
+                                                                <div className="h-[10px] w-[10px] rounded-full bg-accent/70 mt-[5px] mr-[6px]"/>
+
+                                                                <p className="flex-1 text-sm text-textMuted font-body">
+                                                                    {item.desc}
+                                                                </p>
+                                                            </div>
+                                                        ))}
+                                                    </div>
+
+
+
+                                                </div>
+
+                                                {/* Mobile Video (only when open) */}
+                                                {isOpen && (
+                                                    <div
+                                                        className="mt-4 flex justify-center md:hidden"
+                                                    >
+                                                        <div className="relative inline-block cursor-pointer"
+                                                            onClick={(e) => {
+                                                                e.stopPropagation();
+                                                                setActiveVideo(project.video);
+                                                            }}
+                                                        >
+
+
+                                                            <img
+                                                                src={project.photo}
+                                                                className="h-[200px] rounded-lg object-cover border border-border/30 p-2"
+                                                            />
+
+
+                                                            {/* Play icon */}
+                                                            <div className="absolute inset-0 flex items-center justify-center">
+                                                                <img
+                                                                    src={"/play_icon.png"}
+                                                                    className="bg-highlight/70 rounded-xl px-2 py-2 h-10 shadow-lg shadow-cardDark/60  hover:bg-hover/90 hover:scale-125 hover:shadow-highlightGlow"
+                                                                />
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                )}
+
+                                            </div>
+
+
+
+
+
+                                            {/* Small: Row 2 - (Closed - Hidden & Active - Visible) - Md: Column 2 - Photo (on close) & Video (on active) */}
+                                            <div
+                                                className={`
+                                                    w-full md:w-[250px] flex justify-center items-start
+                                                    ${!isOpen ? "hidden md:flex" : "flex"}
+                                                `}
+                                            >
+
+                                                {/* CLOSED STATE */}
+                                                {!isOpen && (
+                                                    <div
+                                                        className="relative inline-block"
+                                                    >
+                                                        <img
+                                                            src={project.photo}
+                                                            className="h-[160px] md:h-[180px] rounded-lg object-cover border border-border/30 p-2"
+                                                        />
+
+                                
+                                                    </div>
+                                                )}
+
+                                                {/* OPEN STATE (INLINE VIDEO for md+) */}
+                                                {isOpen && (
+                                                    <div
+                                                        className="hidden md:flex justify-center"
+                                                    >
+                                                        <div className="relative inline-block cursor-pointer"
+                                                            onClick={(e) => {
+                                                                e.stopPropagation();
+                                                                setActiveVideo(project.video);
+                                                            }}
+                                                        >
+
+
+                                                            <img
+                                                                src={project.photo}
+                                                                className="h-[200px] rounded-lg object-cover border border-border/30 p-2"
+                                                            />
+
+
+                                                            {/* Play icon */}
+                                                            <div className="absolute inset-0 flex items-center justify-center">
+                                                                <img
+                                                                    src={"/play_icon.png"}
+                                                                    className="bg-highlight/70 rounded-xl px-2 py-2 h-10 shadow-lg shadow-cardDark/60  hover:bg-hover/90 hover:scale-125 hover:shadow-highlightGlow"
+                                                                />
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                )}
+                                            </div>
+
+
+
+
                                         </div>
 
-                                        {/* Hidden Content - Shown on Expansion */}
+
+
+                                        {/* Hidden Content - Row 4 - Tech Stack & Button - Shown on Expansion */}
                                         <div className={`transition-all duration-300 ease-in-out
                                             ${isOpen ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-2 pointer-events-none"}
                                             `}
                                         >
-                                            {/* Achievements */}
-                                            <div className="mt-2">
-                                                <span className="uppercase font-medium text-textMuted text-sm font-heading1">
-                                                    Key Achievements
-                                                </span>
-
-                                                {project.achievements.map((item) => (
-                                                    <div
-                                                    key={item.id}
-                                                    className="flex flex-row mt-1"
-                                                    >
-                                                        <div className="h-[10px] w-[10px] rounded-full bg-accent/70 mt-[5px] mr-[6px]"/>
-
-                                                        <p className="flex-1 text-sm text-textMuted font-body">
-                                                            {item.desc}
-                                                        </p>
-                                                    </div>
-                                                ))}
-                                            </div>
-
-                                            {/* Video */}
-                                            <div
-                                                className="mt-4 flex justify-center"
-                                            >
-                                                <div className="relative inline-block cursor-pointer"
-                                                    onClick={(e) => {
-                                                        e.stopPropagation();
-                                                        setActiveVideo(project.video);
-                                                    }}
-                                                >
-
-                                                    <img
-                                                        src={project.photo}
-                                                        className="h-[200px] rounded-lg object-cover border border-border/30 p-2"
-                                                    />
-
-                                                    {/* Play icon */}
-                                                    <div className="absolute inset-0 flex items-center justify-center">
-                                                        <img 
-                                                            src={"/play_icon.png"}
-                                                            className="bg-highlight/70 rounded-xl px-2 py-2 h-10 shadow-lg shadow-cardDark/60  hover:bg-hover/90 hover:scale-125 hover:shadow-highlightGlow"
-                                                        />
-
-                                        
-                                                    </div>
-
-                                                </div>
-                                            </div>
-
 
                                             {/* Full Tech Stack */}
                                             <div className="mt-5">
@@ -214,7 +303,7 @@ export default function Projects() {
                                             {/* Button Link */}
                                             <div className="w-100 flex justify-center mt-5">
                                                 <a
-                                                    href=""
+                                                    href={project.link}
                                                     className="inline-flex items-center gap-2 px-6 py-1 bg-highlight text-white rounded-full transition-all transition-color duration-500 ease-in-out hover:bg-hover hover:scale-125 shadow-md shadow-accent/50 hover:shadow-highlightGlow "
                                                 >
                                                     <FontAwesomeIcon icon={faGithub} className="scale-125"/>
@@ -225,6 +314,8 @@ export default function Projects() {
                                             </div>
 
                                         </div>
+
+
                                     </div>
 
                                     {/* Column 3 - Down Arrow*/}
