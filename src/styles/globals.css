@@ -39,7 +39,11 @@ body {
   }
 
   .tech-pill {
-    @apply relative inline-flex h-5 items-center justify-center rounded-full px-1 py-2 text-xs font-heading1 bg-hover/10 border border-border/10 text-textMuted
+    @apply shrink-0 inline-flex h-5 items-center justify-center rounded-full px-1 py-2 text-xs font-body bg-hover/10 border border-border/10 text-textMuted
+  }
+
+  .tech-pill-large {
+    @apply shrink-0 inline-flex h-5 items-center justify-center rounded-full px-3 py-3 text-xs font-body bg-hover/10 border border-border/10 text-primaryText
   }
 
   .shimmer {

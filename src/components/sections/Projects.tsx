@@ -178,9 +178,12 @@ export default function Projects() {
 
                                                     {/* Play icon */}
                                                     <div className="absolute inset-0 flex items-center justify-center">
-                                                        <span className="text-white text-2xl bg-highlight/40 rounded-full px-3 py-1">
-                                                            ▶
-                                                        </span>
+                                                        <img 
+                                                            src={"/play_icon.png"}
+                                                            className="bg-highlight/70 rounded-xl px-2 py-2 h-10 shadow-lg shadow-cardDark/60  hover:bg-hover/90 hover:scale-125 hover:shadow-highlightGlow"
+                                                        />
+
+                                        
                                                     </div>
 
                                                 </div>
@@ -198,7 +201,7 @@ export default function Projects() {
                                                     {project.skills.map((tech) => (
                                                         <div
                                                         key={tech.name}
-                                                        className="tech-pill"
+                                                        className="tech-pill-large"
                                                         >
                                                             <span className="">
                                                                 {tech.name}
@@ -226,7 +229,7 @@ export default function Projects() {
 
                                     {/* Column 3 - Down Arrow*/}
                                     <svg
-                                        className={`w-5 h-5 text-textMuted transition-transform duration-300 ${
+                                        className={`w-5 h-5 text-highlight transition-transform duration-300 ${
                                             isOpen ? "rotate-180" : ""
                                         }`}
                                         fill="none"
@@ -270,7 +273,7 @@ export default function Projects() {
 
                                     {/* Close button aligned to video */}
                                     <button
-                                        className="absolute top-2 right-2 text-white text-xl font-bold bg-highlight/50 rounded-full px-2"
+                                        className="absolute top-2 right-2 text-white text-xl font-bold bg-highlight/70 rounded-full px-2"
                                         onClick={(e) => {
                                             e.stopPropagation();
                                             setActiveVideo(null);
