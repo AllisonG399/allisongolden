@@ -39,11 +39,11 @@ body {
   }
 
   .tech-pill {
-    @apply shrink-0 inline-flex h-5 items-center justify-center rounded-full px-1 py-2 text-xs font-body bg-hover/10 border border-border/10 text-textMuted
+    @apply shrink-0 inline-flex h-5 items-center justify-center rounded-full px-1 py-2 text-xs font-body bg-hover/10 border border-border/10 text-textMuted md:text-sm md:px-3 md:py-3 lg:text-base 
   }
 
   .tech-pill-large {
-    @apply shrink-0 inline-flex h-5 items-center justify-center rounded-full px-3 py-3 text-xs font-body bg-hover/10 border border-border/10 text-primaryText
+    @apply shrink-0 inline-flex h-5 items-center justify-center rounded-full px-3 py-3 text-xs font-body bg-hover/10 border border-border/10 text-primaryText md:text-sm lg:text-base md:px-4 md:py-4 
   }
 
   .shimmer {

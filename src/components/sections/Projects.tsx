@@ -57,11 +57,11 @@ export default function Projects() {
                         {/* Header Divider */}
                         <div className="flex flex-row items-center">
                             <div className="h-0.5 w-10 bg-accent/50 rounded-full"/>
-                            <span className="text-textMuted font-heading1 text-base uppercase pl-4">Experience</span>
+                            <span className="text-textMuted font-heading1 text-base md:text-lg lg:text-xl uppercase pl-4">Experience</span>
                         </div>
 
                         {/* Header */}
-                        <span className="text-primaryText font-heading2 text-2xl lg:text-3xl font-bold mt-2">
+                        <span className="text-primaryText font-heading2 text-2xl md:text-3xl lg:text-4xl  font-bold mt-2">
                             Projects
                         </span>
                     </div>
@@ -76,7 +76,7 @@ export default function Projects() {
                             <div 
                                 key={index}
                                 className={`group w-full bg-surface rounded-2xl border border-border/30 transition-all duration-500 ease-in-out overflow-hidden mb-4 
-                                ${isOpen ? "max-h-[1200px] shadow-xl shadow-hover/60" : "h-[175px] md:h-[250px] shadow-lg shadow-accent/10"}
+                                ${isOpen ? "max-h-[1200px] shadow-2xl shadow-hover/60" : "h-[175px] md:h-[250px] shadow-lg shadow-accent/10"}
                                 `}
                             >
 
@@ -97,13 +97,13 @@ export default function Projects() {
 
                                         {/* Title */}
                                         <div className="flex flex-row gap-2 items-center">
-                                            <span className="text-left font-heading1 text-primaryText font-bold text-base md:text-xl">
+                                            <span className="text-left font-heading1 text-primaryText font-bold text-base md:text-xl lg:text-2xl">
                                                 {project.name}
                                             </span>
 
                                             <div className="h-0.5 w-5 bg-accent/50 rounded-full"/>
 
-                                            <span className="font-body uppercase text-textMuted text-xs md:text-base">
+                                            <span className="font-body uppercase text-textMuted text-xs md:text-base lg:text-lg">
                                                 {project.type}
                                             </span>
                                         </div>
@@ -117,12 +117,12 @@ export default function Projects() {
                                             <div className="flex flex-col md:w-1/2">
 
                                                 {/* Purpose */}
-                                                <p className="text-left text-sm text-textMuted font-body mt-2">
+                                                <p className="text-left text-sm text-textMuted font-body mt-2 md:text-base md:pt-4">
                                                     {isOpen ? project.detail : project.detailShort}
                                                 </p>
 
                                                 {/* Tech Stack */}
-                                                <div className={`transition-all duration-300 ease-in-out flex flex-row gap-2 mt-2
+                                                <div className={`transition-all duration-300 ease-in-out flex flex-row gap-2 mt-2 md:pt-4 
                                                     ${isOpen ? "opacity-0 -translate-y-2 pointer-events-none" : "opacity-100 translate-y-0"}
                                                     `}
                                                 >
@@ -155,7 +155,7 @@ export default function Projects() {
 
                                                     {/* Achievements */}
                                                     <div className="mt-2">
-                                                        <span className="uppercase font-medium text-textMuted text-sm font-heading1">
+                                                        <span className="uppercase font-medium text-textMuted text-sm font-heading1 md:text-base lg:text-lg">
                                                             Key Achievements
                                                         </span>
 
@@ -166,7 +166,7 @@ export default function Projects() {
                                                             >
                                                                 <div className="h-[10px] w-[10px] rounded-full bg-accent/70 mt-[5px] mr-[6px]"/>
 
-                                                                <p className="flex-1 text-sm text-textMuted font-body">
+                                                                <p className="flex-1 text-sm text-textMuted font-body md:text-base">
                                                                     {item.desc}
                                                                 </p>
                                                             </div>
@@ -241,9 +241,9 @@ export default function Projects() {
                                                 {/* OPEN STATE (INLINE VIDEO for md+) */}
                                                 {isOpen && (
                                                     <div
-                                                        className="hidden md:flex justify-center md:w-100 h-100 items-center"
+                                                        className="hidden md:flex justify-center items-center h-100"
                                                     >
-                                                        <div className="relative inline-block cursor-pointer h-3/4"
+                                                        <div className="relative inline-block cursor-pointer h-100"
                                                             onClick={(e) => {
                                                                 e.stopPropagation();
                                                                 setActiveVideo(project.video);
@@ -254,7 +254,7 @@ export default function Projects() {
                                                             <img
                                                                 src={project.photo}
                                                                 alt={project.name}
-                                                                className="h-full object-contain rounded-lg object-cover border border-border/30 p-2"
+                                                                className="h-full object-contain rounded-lg border border-border/30 p-2 md:max-h-[400px] lg:max-h-[450px]"
                                                             />
 
 
@@ -263,7 +263,7 @@ export default function Projects() {
                                                                 <img
                                                                     src={"/play_icon.png"}
                                                                     alt={"play video symbol"}
-                                                                    className="bg-highlight/70 rounded-xl px-2 py-2 h-10 shadow-lg shadow-cardDark/60  hover:bg-hover/90 hover:scale-125 hover:shadow-highlightGlow
+                                                                    className="bg-highlight/70 rounded-xl px-2 py-2 h-10 shadow-lg shadow-cardDark/60  hover:bg-hover/90 hover:scale-125 hover:shadow-highlightGlow transition-all transition-color duration-300 ease-in-out
                                                                             md:h-1/5 md:px-4 md:py-4"
                                                                 />
                                                             </div>
@@ -288,7 +288,7 @@ export default function Projects() {
                                             {/* Full Tech Stack */}
                                             <div className="mt-5">
                                                 <div className="h-[1px] w-100 bg-accent/50 rounded-full mb-2"/>
-                                                <span className="uppercase font-medium text-textMuted text-sm font-heading1">
+                                                <span className="uppercase font-medium text-textMuted text-sm font-heading1  md:text-base lg:text-lg">
                                                     Tech Stack
                                                 </span>
 
@@ -310,7 +310,7 @@ export default function Projects() {
                                             <div className="w-100 flex justify-center mt-5">
                                                 <a
                                                     href={project.link}
-                                                    className="inline-flex items-center gap-2 px-6 py-1 bg-highlight text-white rounded-full transition-all transition-color duration-500 ease-in-out hover:bg-hover hover:scale-125 shadow-md shadow-accent/50 hover:shadow-highlightGlow "
+                                                    className="inline-flex items-center gap-2 px-6 py-1 bg-highlight text-white rounded-full transition-all transition-color duration-300 ease-in-out hover:bg-hover hover:scale-125 shadow-md shadow-accent/50 hover:shadow-highlightGlow "
                                                 >
                                                     <FontAwesomeIcon icon={faGithub} className="scale-125"/>
                                                     <span className="uppercase text-surface font-heading1 text-md">
