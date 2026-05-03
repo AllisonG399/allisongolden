@@ -12,7 +12,14 @@ export default function Projects() {
         { name: "XML" },
         { name: "Room DB" },
         { name: "test"}
-    ]
+    ];
+
+    const loveLetterTech = [
+        { name: "React" },
+        { name: "JavaScript" },
+        { name: "HTML" },
+        { name: "CSS" }
+    ];
 
     const [openIndex, setOpenIndex] = useState<number | null>(null);
     const handleToggle = (index: number) => {
@@ -22,21 +29,40 @@ export default function Projects() {
     const [activeVideo, setActiveVideo] = useState<string | null>(null);
 
     const projects = useMemo(() => [
-        { name: "BoothBuddy", 
-        type: "Android App", 
-        detailShort: "A booth management system that helps vendors track inventory, optimize pricing, and increase sales through data-driven insights.",
-        detail: "BoothBuddy is a mobile-first booth management system designed to help vendors run their business more efficiently through centralized inventory control, pricing optimization, and sales tracking. Originally built to replace fragmented manual workflows, it evolved into a full operational tool that supports real-time decision-making through data-driven insights, reporting, and financial visibility.", 
-        skills: boothBuddyTech,
-        achievements: [
-            { id: "1" , desc: "Improved vendor decision-making with a pricing system that suggests optimal prices based on cost, profit, and operational factors" },
-            { id: "2" , desc: "Built offline-first architecture using Room Database, enabling reliable inventory and sales tracking without internet access" },
-            { id: "3" , desc: "Optimized app performance and responsiveness using Kotlin Coroutines for asynchronous data operations" },
-            { id: "4" , desc: "Built reporting and analytics features including graph-based insights, filtering, and PDF report generation for business tracking"}
+        { 
+            name: "BoothBuddy", 
+            type: "Android App", 
+            detailShort: "A booth management system that helps vendors track inventory, optimize pricing, and increase sales through data-driven insights.",
+            detail: "BoothBuddy is a mobile-first booth management system designed to help vendors run their business more efficiently through centralized inventory control, pricing optimization, and sales tracking. Originally built to replace fragmented manual workflows, it evolved into a full operational tool that supports real-time decision-making through data-driven insights, reporting, and financial visibility.", 
+            skills: boothBuddyTech,
+            achievements: [
+                { id: "1" , desc: "Improved vendor decision-making with a pricing system that suggests optimal prices based on cost, profit, and operational factors" },
+                { id: "2" , desc: "Built offline-first architecture using Room Database, enabling reliable inventory and sales tracking without internet access" },
+                { id: "3" , desc: "Optimized app performance and responsiveness using Kotlin Coroutines for asynchronous data operations" },
+                { id: "4" , desc: "Built reporting and analytics features including graph-based insights, filtering, and PDF report generation for business tracking"}
 
-        ],   
-        video: "/test_video.mp4",
-        photo: "/test_img.png",
-        link: "" },
+            ],   
+            video: "/test_video.mp4",
+            photo: "/test_img.png",
+            link: "" 
+        },
+
+        {
+            name: "Love Story",
+            type: "Interactive Web Application",
+            detailShort: "An interactive love letter web application that generates personalized, shareable messages through encoded URLs. Users can customize messages, apply visual themes, set expiration timers, and securely share cards that unlock with passcodes and animated reveals.",
+            detail: `A dynamic platform that transforms simple messages into interactive, shareable digital experiences.
+                    Users create personalized cards with custom styling, passcode protection, and optional expiration, all encoded into a unique URL — eliminating the need for a backend.
+                    On access, the app decodes and validates the message client-side, delivering an animated experience with reveal interactions, envelope effects, and dynamic visuals.
+                    The project highlights advanced front-end problem solving, including state-driven animations, response design, and fully client-side data handling.`,
+            skills: loveLetterTech,
+            achievements: [
+
+            ],
+            video: "",
+            photo: "",
+            link: ""
+        },
 
     ], []);
 
