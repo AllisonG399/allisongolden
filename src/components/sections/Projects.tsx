@@ -61,7 +61,7 @@ export default function Projects() {
                         </div>
 
                         {/* Header */}
-                        <span className="text-primaryText font-heading2 text-3xl font-bold mt-2">
+                        <span className="text-primaryText font-heading2 text-2xl lg:text-3xl font-bold mt-2">
                             Projects
                         </span>
                     </div>
@@ -76,7 +76,7 @@ export default function Projects() {
                             <div 
                                 key={index}
                                 className={`group w-full bg-surface rounded-2xl border border-border/30 transition-all duration-500 ease-in-out overflow-hidden mb-4 
-                                ${isOpen ? "max-h-[1200px] shadow-xl shadow-hover/60" : "h-[175px] shadow-lg shadow-accent/10"}
+                                ${isOpen ? "max-h-[1200px] shadow-xl shadow-hover/60" : "h-[175px] md:h-[250px] shadow-lg shadow-accent/10"}
                                 `}
                             >
 
@@ -97,24 +97,24 @@ export default function Projects() {
 
                                         {/* Title */}
                                         <div className="flex flex-row gap-2 items-center">
-                                            <span className="text-left font-heading1 text-primaryText font-bold text-base">
+                                            <span className="text-left font-heading1 text-primaryText font-bold text-base md:text-xl">
                                                 {project.name}
                                             </span>
 
                                             <div className="h-0.5 w-5 bg-accent/50 rounded-full"/>
 
-                                            <span className="font-body uppercase text-textMuted text-xs">
+                                            <span className="font-body uppercase text-textMuted text-xs md:text-base">
                                                 {project.type}
                                             </span>
                                         </div>
 
                                         
                                         {/* Row 2 - Purpose, Tech, & Hidden Content (Achievements & Video) - Small: Column - Md: Row */}
-                                        <div className="flex flex-col md:flex-row md:gap-3">
+                                        <div className="flex flex-col md:flex-row md:gap-3 md:w-100">
 
 
                                             {/* Small: Row 1 - Md: Column 1 */}
-                                            <div className="flex flex-col">
+                                            <div className="flex flex-col md:w-1/2">
 
                                                 {/* Purpose */}
                                                 <p className="text-left text-sm text-textMuted font-body mt-2">
@@ -177,7 +177,7 @@ export default function Projects() {
 
                                                 </div>
 
-                                                {/* Mobile Video (only when open) */}
+                                                {/* Hidden Content - Row 4 - Photo/Video only visible on SM */}
                                                 {isOpen && (
                                                     <div
                                                         className="mt-4 flex justify-center md:hidden"
@@ -192,6 +192,7 @@ export default function Projects() {
 
                                                             <img
                                                                 src={project.photo}
+                                                                alt={project.name}
                                                                 className="h-[200px] rounded-lg object-cover border border-border/30 p-2"
                                                             />
 
@@ -200,6 +201,7 @@ export default function Projects() {
                                                             <div className="absolute inset-0 flex items-center justify-center">
                                                                 <img
                                                                     src={"/play_icon.png"}
+                                                                    alt={"video play symbol"}
                                                                     className="bg-highlight/70 rounded-xl px-2 py-2 h-10 shadow-lg shadow-cardDark/60  hover:bg-hover/90 hover:scale-125 hover:shadow-highlightGlow"
                                                                 />
                                                             </div>
@@ -216,7 +218,7 @@ export default function Projects() {
                                             {/* Small: Row 2 - (Closed - Hidden & Active - Visible) - Md: Column 2 - Photo (on close) & Video (on active) */}
                                             <div
                                                 className={`
-                                                    w-full md:w-[250px] flex justify-center items-start
+                                                    flex justify-center items-stretch w-full md:w-1/2 h-full items-center
                                                     ${!isOpen ? "hidden md:flex" : "flex"}
                                                 `}
                                             >
@@ -228,7 +230,8 @@ export default function Projects() {
                                                     >
                                                         <img
                                                             src={project.photo}
-                                                            className="h-[160px] md:h-[180px] rounded-lg object-cover border border-border/30 p-2"
+                                                            alt={project.name}
+                                                            className="h-full max-h-[200px] md:max-h-[180px] w-auto object-contain rounded-lg border border-border/30 p-2"
                                                         />
 
                                 
@@ -238,9 +241,9 @@ export default function Projects() {
                                                 {/* OPEN STATE (INLINE VIDEO for md+) */}
                                                 {isOpen && (
                                                     <div
-                                                        className="hidden md:flex justify-center"
+                                                        className="hidden md:flex justify-center md:w-100 h-100 items-center"
                                                     >
-                                                        <div className="relative inline-block cursor-pointer"
+                                                        <div className="relative inline-block cursor-pointer h-3/4"
                                                             onClick={(e) => {
                                                                 e.stopPropagation();
                                                                 setActiveVideo(project.video);
@@ -250,7 +253,8 @@ export default function Projects() {
 
                                                             <img
                                                                 src={project.photo}
-                                                                className="h-[200px] rounded-lg object-cover border border-border/30 p-2"
+                                                                alt={project.name}
+                                                                className="h-full object-contain rounded-lg object-cover border border-border/30 p-2"
                                                             />
 
 
@@ -258,7 +262,9 @@ export default function Projects() {
                                                             <div className="absolute inset-0 flex items-center justify-center">
                                                                 <img
                                                                     src={"/play_icon.png"}
-                                                                    className="bg-highlight/70 rounded-xl px-2 py-2 h-10 shadow-lg shadow-cardDark/60  hover:bg-hover/90 hover:scale-125 hover:shadow-highlightGlow"
+                                                                    alt={"play video symbol"}
+                                                                    className="bg-highlight/70 rounded-xl px-2 py-2 h-10 shadow-lg shadow-cardDark/60  hover:bg-hover/90 hover:scale-125 hover:shadow-highlightGlow
+                                                                            md:h-1/5 md:px-4 md:py-4"
                                                                 />
                                                             </div>
                                                         </div>
