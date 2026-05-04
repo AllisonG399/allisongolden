@@ -15,10 +15,15 @@ export default function Projects() {
     ];
 
     const loveLetterTech = [
-        { name: "React" },
         { name: "JavaScript" },
         { name: "HTML" },
-        { name: "CSS" }
+        { name: "CSS" },
+        { name: "React" },
+        { name: "Vite" },
+        { name: "Client-side data encoding/decoding" },
+        { name: "Custom hash routing" },
+        { name: "Responsive design" },
+        { name: "Animation systems"}
     ];
 
     const [openIndex, setOpenIndex] = useState<number | null>(null);
@@ -44,24 +49,31 @@ export default function Projects() {
             ],   
             video: "/test_video.mp4",
             photo: "/test_img.png",
-            link: "" 
+            link: "https://github.com/AllisonG399/BoothBuddy" 
         },
 
         {
             name: "Love Story",
             type: "Interactive Web Application",
-            detailShort: "An interactive love letter web application that generates personalized, shareable messages through encoded URLs. Users can customize messages, apply visual themes, set expiration timers, and securely share cards that unlock with passcodes and animated reveals.",
-            detail: `A dynamic platform that transforms simple messages into interactive, shareable digital experiences.
-                    Users create personalized cards with custom styling, passcode protection, and optional expiration, all encoded into a unique URL — eliminating the need for a backend.
-                    On access, the app decodes and validates the message client-side, delivering an animated experience with reveal interactions, envelope effects, and dynamic visuals.
-                    The project highlights advanced front-end problem solving, including state-driven animations, response design, and fully client-side data handling.`,
+            detailShort: `An intereactive web application that allows users to create personalized, shareable love letters with custom styling, animations, and security features.
+                    Each letter is encoded into a unique URL, enabling secure, time-limited access without requiring a backend.`,
+            detail: `This project is a dynamic web application designed to transform simple messages into personalized, interactive experiences. 
+                    Users can create either static cards or fully interactive story-style letters, customizing content, visual themes, animations, and emotional tone. 
+                    The application encodes all letter data—including content, styling, expiration settings, and password protection—directly into a shareable URL, eliminating the need for server-side storage. 
+                    A custom hash-based routing system enables seamless navigation and decoding of encoded data on load. 
+                    The interface is fully responsive, supporting both desktop and mobile interactions with smooth animations and transitions. 
+                    The result is a lightweight yet feature-rich platform that combines personalization, privacy, and creative expression.`,
             skills: loveLetterTech,
             achievements: [
-
+                { id: "1" , desc: "Build a fully client-side application that encodes and decodes user-generated content into secure, shareable URLs without backend infrastructure" },
+                { id: "2" , desc: "Designed a dynamic UI supporting both static and interactive 'story' modes with customizable animations, themes, and user inputs" },
+                { id: "3" , desc: "Implemented password protection and expiration logic within encoded data for secure, time-limited access" },
+                { id: "4" , desc: "Developed custom hash-based routing to manage navigation and state without traditional routing libraries" },
+                { id: "5" , desc: "Created a responsive, animation-rich experience optimized for both desktop and mobile devices" }
             ],
-            video: "",
-            photo: "",
-            link: ""
+            video: "/test_video_2.mp4",
+            photo: "/test_img_2.png",
+            link: "https://github.com/AllisonG399/valentines-story"
         },
 
     ], []);
@@ -143,7 +155,10 @@ export default function Projects() {
                                             <div className="flex flex-col md:w-1/2">
 
                                                 {/* Purpose */}
-                                                <p className="text-left text-sm text-textMuted font-body mt-2 md:text-base md:pt-4">
+                                                <p className={`text-left text-sm text-textMuted font-body mt-2 lg:text-base md:pt-2 lg:pt-4
+                                                
+                                                    `}
+                                                >
                                                     {isOpen ? project.detail : project.detailShort}
                                                 </p>
 
@@ -290,7 +305,7 @@ export default function Projects() {
                                                                     src={"/play_icon.png"}
                                                                     alt={"play video symbol"}
                                                                     className="bg-highlight/70 rounded-xl px-2 py-2 h-10 shadow-lg shadow-cardDark/60  hover:bg-hover/90 hover:scale-125 hover:shadow-highlightGlow transition-all transition-color duration-300 ease-in-out
-                                                                            md:h-1/5 md:px-4 md:py-4"
+                                                                            md:h-[80px] md:w-[80px] md:px-4 md:py-4"
                                                                 />
                                                             </div>
                                                         </div>
@@ -336,6 +351,8 @@ export default function Projects() {
                                             <div className="w-100 flex justify-center mt-5">
                                                 <a
                                                     href={project.link}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
                                                     className="inline-flex items-center gap-2 px-6 py-1 bg-highlight text-white rounded-full transition-all transition-color duration-300 ease-in-out hover:bg-hover hover:scale-125 shadow-md shadow-accent/50 hover:shadow-highlightGlow "
                                                 >
                                                     <FontAwesomeIcon icon={faGithub} className="scale-125"/>
