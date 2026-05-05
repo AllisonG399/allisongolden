@@ -6,9 +6,9 @@ export default function Navbar() {
 
     const navLinks = [
         { label: "Home", href: "#hero", active: true },
+        { label: "Expertise", href: "#expertise" },
         { label: "Projects", href: "#projects" },
         { label: "Education", href: "#education" },
-        { label: "Expertise", href: "#expertise" },
         { label: "Resume", href: "#resume" },
     ]
 

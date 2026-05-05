@@ -99,7 +99,7 @@ export default function Projects() {
                         </div>
 
                         {/* Header */}
-                        <span className="text-primaryText font-heading2 text-2xl md:text-3xl lg:text-4xl  font-bold mt-2">
+                        <span className="text-primaryText font-heading2 text-4xl md:text-5xl lg:text-6xl  font-bold mt-2">
                             Projects
                         </span>
                     </div>
@@ -114,7 +114,7 @@ export default function Projects() {
                             <div 
                                 key={index}
                                 className={`group w-full bg-surface rounded-2xl border border-border/30 transition-all duration-500 ease-in-out overflow-hidden mb-4 
-                                ${isOpen ? "max-h-[1200px] shadow-2xl shadow-hover/60" : "h-[175px] md:h-[250px] shadow-lg shadow-accent/10"}
+                                ${isOpen ? "max-h-[2000px] shadow-2xl shadow-hover/60" : "h-[275px] sm:h-[200px] md:h-[250px] shadow-lg shadow-accent/10"}
                                 `}
                             >
 
@@ -135,13 +135,13 @@ export default function Projects() {
 
                                         {/* Title */}
                                         <div className="flex flex-row gap-2 items-center">
-                                            <span className="text-left font-heading1 text-primaryText font-bold text-base md:text-xl lg:text-2xl">
+                                            <span className="text-left font-heading1 text-primaryText font-bold text-base md:text-xl lg:text-2xl whitespace-nowrawp flex-shrink-0">
                                                 {project.name}
                                             </span>
 
-                                            <div className="h-0.5 w-5 bg-accent/50 rounded-full"/>
+                                            <div className="h-0.5 w-5 bg-accent/50 rounded-full flex-shrink-0"/>
 
-                                            <span className="font-body uppercase text-textMuted text-xs md:text-base lg:text-lg">
+                                            <span className="font-body uppercase text-textMuted text-xs md:text-base lg:text-lg flex-wrap">
                                                 {project.type}
                                             </span>
                                         </div>
@@ -155,8 +155,8 @@ export default function Projects() {
                                             <div className="flex flex-col md:w-1/2">
 
                                                 {/* Purpose */}
-                                                <p className={`text-left text-sm text-textMuted font-body mt-2 lg:text-base md:pt-2 lg:pt-4
-                                                
+                                                <p className={`text-left text-sm text-textMuted font-body mt-2 lg:text-base md:pt-2
+                                                    ${isOpen ? "md:text-base" : "md:text-sm" }
                                                     `}
                                                 >
                                                     {isOpen ? project.detail : project.detailShort}
