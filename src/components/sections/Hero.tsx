@@ -31,7 +31,7 @@ export default function Hero() {
     return (
 
         // Hero Section
-        <section id="hero" className="flex flex-col md:items-center md:justify-center min-h-screen md:mt-16 mt-24">
+        <section id="hero" className="flex flex-col md:items-center md:justify-center min-h-screen md:mt-16 mt-24 cursor-default">
             
             {/* Outer Container */}
             <div className="px-2 md:px-4 w-full max-w-6xl">
@@ -66,7 +66,7 @@ export default function Hero() {
 
 
                         {/* Column 1 - Image Card */}
-                        <div className="relative flex lg:flex-col flex-row items-center lg:items-start gap-4 group">
+                        <div className="relative flex lg:flex-col flex-row items-center lg:items-start gap-4 group cursor-pointer">
 
                             {/* Perspective Wrapper */}
                             <div className="group perspective flex justify-center md:justify-start ">
@@ -101,7 +101,7 @@ export default function Hero() {
                             </div>
 
                             {/* Links */}
-                            <div className="flex gap-4 items-center lg:justify-center flex-col lg:flex-row w-full lg:mt-2">
+                            <div className="flex gap-4 items-center lg:justify-center flex-col lg:flex-row w-full lg:mt-2 cursor-pointer">
                                 <FontAwesomeIcon icon={faGithub} className="px-4 py-2 text-3xl text-highlight hover:text-hover hover:scale-125 transition-transform duration-300"/>
                                 <FontAwesomeIcon icon={faSquareLinkedin} className="px-4 py-2 text-3xl text-highlight hover:text-hover hover:scale-125 transition-transform duration-300"/>
                                 <FontAwesomeIcon icon={faDownload} className="px-4 py-2 text-3xl text-highlight hover:text-hover hover:scale-125 transition-transform duration-300"/>
@@ -128,7 +128,7 @@ export default function Hero() {
                                 <div className="flex justify-center pt-4 pl-2 pr-2 lg:pt-0 overflow-visible lg:min-h-[200px]">
 
                                     {/* Card 1 */}
-                                    <div className="card-container items-start z-10 pl-2 pr-4 transform -rotate-3 translate-y-2 lg:translate-y-1/2 lg:hover:translate-y-2 lg:transition-transform lg:duration-500 lg:ease-in-out">
+                                    <div className="cursor-pointer card-container items-start z-10 pl-2 pr-4 transform -rotate-3 translate-y-2 lg:translate-y-1/2 lg:hover:translate-y-2 lg:transition-transform lg:duration-500 lg:ease-in-out">
 
                                         {/* Title */}
                                         <span className="text-left text-sm md:text-base font-heading2 font-semibold">
@@ -142,7 +142,7 @@ export default function Hero() {
                                     </div>
 
                                     {/* Card 2 */}
-                                    <div className="card-container items-center z-20 -mx-2 md:-mx-6 pl-1 pr-1 transform translate-y-1 lg:translate-y-1/4 lg:hover:translate-y-1 lg:transition-transform lg:duration-500 lg:ease-in-out">
+                                    <div className="cursor-pointer card-container items-center z-20 -mx-2 md:-mx-6 pl-1 pr-1 transform translate-y-1 lg:translate-y-1/4 lg:hover:translate-y-1 lg:transition-transform lg:duration-500 lg:ease-in-out">
 
                                         {/* Title */}
                                         <span className="text-center text-sm md:text-base font-heading2 font-semibold">
@@ -158,7 +158,7 @@ export default function Hero() {
                                     </div>
 
                                     {/* Card 3 */}
-                                    <div className="card-container items-end z-10 pl-4 pr-2 transform rotate-3 translate-y-2 lg:translate-y-1/2 lg:hover:translate-y-2 lg:transition-transform lg:duration-500 lg:ease-in-out">
+                                    <div className="cursor-pointer card-container items-end z-10 pl-4 pr-2 transform rotate-3 translate-y-2 lg:translate-y-1/2 lg:hover:translate-y-2 lg:transition-transform lg:duration-500 lg:ease-in-out">
 
                                         {/* Title */}
                                         <span className="text-right text-sm md:text-base font-heading2 font-semibold">
@@ -224,7 +224,7 @@ export default function Hero() {
                     </div>
 
                     {/* Row 3 - Mouse Scroll Hint */}
-                    <div className="flex flex-col items-center justify-center w-full pt-10 invisible lg:visible">
+                    <div className="flex flex-col items-center justify-center w-full pt-10">
                         <Image
                             src="/mouseIcon.png"
                             alt="Computer Mouse" 

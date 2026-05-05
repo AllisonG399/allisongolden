@@ -42,7 +42,7 @@ export default function Projects() {
             skills: boothBuddyTech,
             achievements: [
                 { id: "1" , desc: "Improved vendor decision-making with a pricing system that suggests optimal prices based on cost, profit, and operational factors" },
-                { id: "2" , desc: "Built offline-first architecture using Room Database, enabling reliable inventory and sales tracking without internet access" },
+                { id: "2" , desc: "Implemented offline-first data persistence using Room (SQLite ORM) with a structured Entity-DAO architecture for scalable and efficient local data management" },
                 { id: "3" , desc: "Optimized app performance and responsiveness using Kotlin Coroutines for asynchronous data operations" },
                 { id: "4" , desc: "Built reporting and analytics features including graph-based insights, filtering, and PDF report generation for business tracking"}
 
@@ -81,7 +81,7 @@ export default function Projects() {
     return (
 
         // Projects Section
-        <section id="projects" className="flex flex-col md:items-center md:justify-center min-h-screen md:mt-16 mt-24">
+        <section id="projects" className="flex flex-col md:items-center md:justify-center min-h-screen md:mt-16 mt-24 cursor-default">
 
             {/* Outer Container */}
             <div className="px-2 md:px-4 w-full max-w-6xl">
