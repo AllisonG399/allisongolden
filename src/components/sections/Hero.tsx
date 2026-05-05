@@ -131,7 +131,7 @@ export default function Hero() {
                                     <div className="cursor-pointer card-container items-start z-10 pl-2 pr-4 transform -rotate-3 translate-y-2 lg:translate-y-1/2 lg:hover:translate-y-2 lg:transition-transform lg:duration-500 lg:ease-in-out">
 
                                         {/* Title */}
-                                        <span className="text-left text-sm md:text-base font-heading2 font-semibold">
+                                        <span className="text-left text-sm md:text-base font-heading2 font-semibold text-primaryText">
                                             Expertise 
                                         </span>
 
@@ -145,7 +145,7 @@ export default function Hero() {
                                     <div className="cursor-pointer card-container items-center z-20 -mx-2 md:-mx-6 pl-1 pr-1 transform translate-y-1 lg:translate-y-1/4 lg:hover:translate-y-1 lg:transition-transform lg:duration-500 lg:ease-in-out">
 
                                         {/* Title */}
-                                        <span className="text-center text-sm md:text-base font-heading2 font-semibold">
+                                        <span className="text-center text-sm md:text-base font-heading2 font-semibold text-primaryText">
                                             Education
                                         </span>
 
@@ -161,7 +161,7 @@ export default function Hero() {
                                     <div className="cursor-pointer card-container items-end z-10 pl-4 pr-2 transform rotate-3 translate-y-2 lg:translate-y-1/2 lg:hover:translate-y-2 lg:transition-transform lg:duration-500 lg:ease-in-out">
 
                                         {/* Title */}
-                                        <span className="text-right text-sm md:text-base font-heading2 font-semibold">
+                                        <span className="text-right text-sm md:text-base font-heading2 font-semibold text-primaryText">
                                             Projects
                                         </span>
 
