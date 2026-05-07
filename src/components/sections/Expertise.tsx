@@ -5,17 +5,22 @@ import { useMemo } from "react";
 export default function Expertise() {
 
     const frontEnd = useMemo(() => [
-        { name: "HTML" },
-        { name: "CSS" },
-        { name: "JavaScript" },
         { name: "React" },
         { name: "Next.js" },
+        { name: "JavaScript" },
+        { name: "TypeScript" },
+        { name: "HTML5" },
+        { name: "CSS3" },
+        { name: "Tailwind CSS" },
+        { name: "Bootstrap" },
+        { name: "Vite" },
+        
     ], []);
 
     const backEnd = useMemo(() => [
         { name: "Node.js" },
         { name: "Express" },
-        { name: "REST APIs" },
+        { name: "RESTful APIs" },
     ], []);
 
     const mobileDev = useMemo(() => [
@@ -36,13 +41,17 @@ export default function Expertise() {
     const architecture = useMemo(() => [
         { name: "MVVM" },
         { name: "Clean Architecture" },
-        { name: "Object-Oriented Programming (OOP)" },
+        { name: "OOP Principles" },
         { name: "MVC" },
         { name: "Agile Development" },
     ], []);
 
     const tools = useMemo(() => [
         { name: "Git" },
+        { name: "GitHub" },
+        { name: "Android Studio" },
+        { name: "IntelliJ IDEA"},
+        { name: "VS Code" },
     ], []);
 
     return (
