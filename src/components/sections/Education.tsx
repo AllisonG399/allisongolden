@@ -13,7 +13,7 @@ export default function Education() {
             <div className="px-2 md:px-4 w-full max-w-6xl">
 
                 {/* Rows Container */}
-                <div className="flex flex-col items-center gap-10 w-full">
+                <div className="relative flex flex-col items-center gap-10 w-full">
 
                     {/* Row 1 - Header */}
                     <div className="flex flex-col items-start w-full">
@@ -30,8 +30,27 @@ export default function Education() {
                         </span>
                     </div>
 
+                    {/* Vertical Timeline Line */}
+                    <div className="absolute left-2 top-[110px] h-full w-[2px] bg-accent"/>
+
+                    {/* Row 2 - Item 1 - College */}
+                    <div className="relative flex w-full">
+
+                        {/* Timeline Dot */}
+                        <div className="relative z-10 mt-6">
+                            <div className="h-4 w-4 rounded-full bg-hover shadow-lg shadow-highlightGlow"/>
+                        </div>
+
+                        {/* Item 1 - Card */}
+                        <div className="w-full bg-surface px-6 py-6 ms-4 rounded-2xl shadow-lg shadow-accent/10 border border-border/20">
+
+                        </div>
+
+                    </div>
 
                 </div>
+
+
             </div>
         </section>
     );
