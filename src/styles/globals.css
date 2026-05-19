@@ -270,3 +270,12 @@ body {
   transform: scaleX(1);
 }
 
+@keyframes pulseGlow {
+    0%, 100% {
+        box-shadow: 0 0 10px rgba(116,48,20,0.75);
+    }
+
+    50% {
+        box-shadow: 0 0 20px rgba(116,48,20,1);
+    }
+}
