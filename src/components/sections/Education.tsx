@@ -267,7 +267,7 @@ export default function Education() {
                             {/* Column 1 - Image - Medium to Large Screen Only */}
                             <div className="shrink-0">
                                 <img 
-                                    src="/pennstate.png"
+                                    src="/pennState.png"
                                     alt="Penn State University Logo"
                                     className="
                                         hidden md:block
@@ -312,7 +312,7 @@ export default function Education() {
                                     {/* Column 1 - Image --> Small Screen Only*/}
                                     <div className="shrink-0">
                                         <img 
-                                            src="/pennstate.png"
+                                            src="/pennState.png"
                                             alt="Penn State University Logo"
                                             className="
                                                 block md:hidden
