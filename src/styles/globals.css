@@ -294,3 +294,31 @@ body {
     left: 90%;
   }
 }
+
+/* Scroll Bar - Used in: Education */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(255,255,255,0.03);
+  border-radius: 999px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(116,48,20, 0.45);
+  border-radius: 999px;
+
+  border: 1px solid rgba(255,255,255,0.05);
+
+  transition: background 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(116,48,20, 0.75);
+
+  box-shadow:
+    0 0 10px rgba(116,48,20,0.45),
+    0 0 20px rgba(116,48,20,0.25);
+}

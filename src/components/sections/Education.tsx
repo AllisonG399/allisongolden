@@ -1,7 +1,6 @@
 "use client";
 
-import { use, useMemo } from "react";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 export default function Education() {
 
@@ -11,6 +10,19 @@ export default function Education() {
     };
     const [selectedCourse, setSelectedCourse] = useState<any | null>(null);
         
+    // Lock background scroll when modal is open
+    useEffect(() => {
+        if (selectedCourse) {
+            document.body.style.overflow = "hidden";
+        } else {
+            document.body.style.overflow = "auto";
+        }
+
+        return () => {
+            document.body.style.overflow = "auto";
+        };
+    }, [selectedCourse]);
+
     // College - Penn State - Software Development Coursework
     const pennSoftwareDevelopment = [
         {
@@ -230,7 +242,7 @@ export default function Education() {
         <section id="education" className="flex flex-col md:items-center md:justify-center min-h-screen md:mt-16 mt-24 cursor-default">
 
             {/* Outer Container */}
-            <div className="px-2 md:px-8 lg:px-2 w-full max-w-6xl">
+            <div className="px-2 md:px-4 w-full max-w-6xl">
 
                 {/* Rows Container */}
                 <div className="relative flex flex-col items-center gap-10 w-full">
@@ -564,56 +576,91 @@ export default function Education() {
                                                 className="
                                                     relative z-10
                                                     bg-surface border border-border/20
-                                                    rounded-2xl p-6 w-full max-w-2xl
+                                                    rounded-2xl w-full max-w-2xl min-h-[50vh] max-h-[75vh]
                                                     shadow-2xl
+                                                    flex flex-col
                                                     animate-in fade-in zoom-in-95 duration-300
+                                                    overflow-hidden
                                                 "
                                                 onClick={(e) => e.stopPropagation()}
                                             >
+                                                {/* Scrollable Content */}
+                                                <div className="flex-1 overflow-y-auto p-6 custom-scrollbar">
 
-                                                {/* Header */}
-                                                <div className="flex items-start justify-between gap-4">
-                                                    <div>
-                                                        <h2 className="font-heading2 text-primaryText text-lg font-bold
-                                                                        md:text-xl lg:text-2xl">
-                                                            {selectedCourse.name}
-                                                        </h2>
+                                                    {/* Header */}
+                                                    <div className="flex items-start justify-between gap-4">
+                                                        <div>
+                                                            <h2 className="font-heading2 text-primaryText text-lg font-bold
+                                                                            md:text-xl lg:text-2xl">
+                                                                {selectedCourse.name}
+                                                            </h2>
+                                                        </div>
+
+                                                        <button
+                                                            onClick={() => setSelectedCourse(null)}
+                                                            className="text-highlight text-xl
+                                                                    transition-colors transition-all ease-in-out duration-300
+                                                                    hover:text-hover hover:text-bold
+                                                                    md:text-2xl lg:text-3xl"
+                                                        >
+                                                            ✕
+                                                        </button>
                                                     </div>
 
-                                                    <button
-                                                        onClick={() => setSelectedCourse(null)}
-                                                        className="text-textMuted hover:text-primaryText transition-colors text-xl
-                                                                md:text-2xl lg:text-3xl"
+                                                    {/* Animated Divider */}
+                                                    <div
+                                                        className={`
+                                                            relative w-full h-[2.5px] md:h-[3.5px] overflow-hidden
+                                                            transition-opacity duration-100 mt-2
+                                                        `}
                                                     >
-                                                        ✕
-                                                    </button>
-                                                </div>
 
-                                                {/* Description */}
-                                                <div className="mt-4">
-                                                    <p className="font-body text-textMuted leading-relaxed text-sm
-                                                                md:text-base">
-                                                        {selectedCourse.description}
-                                                    </p>
-                                                </div>
+                                                        {/* Base Line */}
+                                                        <div className="absolute inset-0 bg-border/20" />
 
-                                                {/* Concepts */}
-                                                <div className="mt-6 flex flex-wrap gap-2 md:gap-4">
-                                                    {selectedCourse.concepts.map(
-                                                        (concept: string, idx: number) => (
-                                                            <span
-                                                                key={idx}
-                                                                className="
-                                                                    py-1 px-3 rounded-full
-                                                                    bg-hover/10 border border-border/20
-                                                                    text-xs text-primaryText
-                                                                    md:text-sm 
-                                                                "
-                                                            >
-                                                                {concept}
-                                                            </span>
-                                                        )
-                                                    )}
+                                                        {/* Moving Shine */}
+                                                        <div
+                                                            className="
+                                                                absolute top-0 left-[-30%]
+                                                                h-full w-1/2
+                                                                bg-gradient-to-r
+                                                                from-transparent
+                                                                via-accent/40
+                                                                to-transparent
+                                                                blur-[1px]
+                                                                animate-[dividerSlide_2.5s_ease-in-out_infinite_alternate]
+                                                                md:animate-[dividerSlide_4s_ease-in-out_infinite_alternate]
+                                                            "
+                                                        />
+
+                                                    </div>
+
+                                                    {/* Description */}
+                                                    <div className="mt-4">
+                                                        <p className="font-body text-textMuted leading-relaxed text-sm
+                                                                    md:text-base">
+                                                            {selectedCourse.description}
+                                                        </p>
+                                                    </div>
+
+                                                    {/* Concepts */}
+                                                    <div className="mt-6 flex flex-wrap gap-2 md:gap-4">
+                                                        {selectedCourse.concepts.map(
+                                                            (concept: string, idx: number) => (
+                                                                <span
+                                                                    key={idx}
+                                                                    className="
+                                                                        py-1 px-3 rounded-full
+                                                                        bg-hover/10 border border-border/20
+                                                                        text-xs text-primaryText
+                                                                        md:text-sm 
+                                                                    "
+                                                                >
+                                                                    {concept}
+                                                                </span>
+                                                            )
+                                                        )}
+                                                    </div>
                                                 </div>
 
                                             </div>
