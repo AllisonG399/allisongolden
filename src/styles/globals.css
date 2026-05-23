@@ -121,6 +121,12 @@ body {
       transition-all duration-300 ease-in-out
   }
 
+  .course-pill-noClick {
+    @apply py-1 px-3 bg-hover/10 border border-border/20 rounded-full font-body text-textMuted text-xs
+    md:text-sm lg:text-base 
+    cursor-default
+  }
+
   
 }
 

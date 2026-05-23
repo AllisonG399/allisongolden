@@ -9,6 +9,12 @@ export default function Education() {
         setOpenIndex(prev => (prev === index ? null : index));
     };
     const [selectedCourse, setSelectedCourse] = useState<any | null>(null);
+
+    const [openCodecademyIndex, setOpenCodecademyIndex] = useState<number | null>(null);
+    const handleCodecademyToggle = (index: number) => {
+        setOpenCodecademyIndex(prev => (prev === index ? null : index));
+    };
+
         
     // Lock background scroll when modal is open
     useEffect(() => {
@@ -232,6 +238,78 @@ export default function Education() {
             img: "/Icons/design_symb.png",
             numOfCourses: "2",
             courseList: pennDesign
+        }
+    ], []);
+
+    const codecademyFullStackCoursework = useMemo(() => [
+        {
+            name: "Web Development Foundations",
+            concepts: [
+                "HTML & CSS",
+                "Responsive Web Design",
+                "Website Deployment",
+                "Accessibility Fundamentals"
+            ],
+            img: "/Icons/web_sym.png"
+        },
+        {
+            name: "Building Interactive Websites",
+            concepts: [
+                "JavaScript Fundamentals",
+                "Functions, Scope, & Data Structures",
+                "DOM Manipulation & Events",
+                "Forms & Interactive UI",
+                "Error Handling & Debugging",
+                "Git & GitHub Workflows",
+                "Web Accessibility",
+            ],
+            img: "/Icons/responsive_sym.png"
+        },
+        {
+            name: "Front-End Development",
+            concepts: [
+                "Object-Oriented JavaScript",
+                "Async JavaScript & APIs",
+                "React & Component Architecture",
+                "Hooks & State Management",
+                "React Router & SPA Development",
+                "Redux & Global State",
+                "Testing with Jest & Mocha",
+                "Frontend Deployment",
+                "Coollaborative Git Workflows",
+            ],
+            img: "/Icons/frontend_sym.png"
+        },
+        {
+            name: "Back-End Development",
+            concepts: [
+                "Node.js & Express.js",
+                "REST API Development",
+                "Middleware & Routing",
+                "Authentication & Authorization",
+                "PostgreSQL & SQL",
+                "Relational Database Design",
+                "Database Optimization & Normalization",
+                "ORMs & Query Builders",
+                "Backend Testing",
+                "API Documentation with Swagger / OpenAPI",
+            ],
+            img: "/Icons/backend_sym.png"
+        },
+        {
+            name: "Full-Stack Development",
+            concepts: [
+                "Frontend-to-Backend Integration",
+                "MVC Architecture",
+                "PERN Stack Development",
+                "Web Security Fundamentals",
+                "TLS & RBAC Security",
+                "XSS, CSRF & SQL Injection Prevention",
+                "Environment Variables & API Security",
+                "Operating System Fundamentals",
+                "DevOps & Deployment Workflows",
+            ],
+            img: "/Icons/fullstack_sym.png"
         }
     ], []);
 
@@ -667,6 +745,287 @@ export default function Education() {
                                         </div>
                                     )}
 
+
+                                </div>
+
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    {/* Row 3 - Item 2 - CodeCademy Full Stack */}
+                    <div className="relative flex w-full">
+
+                        {/* Timeline Dot */}
+                        <div className="relative z-10 mt-2">
+                            <div className="h-[12px] w-[12px] rounded-full bg-accent animate-[pulseGlow_3s_ease-in-out_infinite] z-10"/>
+                        </div>
+
+                        {/* Item 1 - Card */}
+                        <div className="w-full bg-surface px-2 py-2 ms-3 md:py-4 md:px-4 rounded-2xl shadow-lg shadow-accent/10 border border-border/20 md:flex md:flex-row">
+
+                            {/* Column 1 - Image - Medium to Large Screen Only */}
+                            <div className="shrink-0">
+                                <img 
+                                    src="/codecademy.png"
+                                    alt="CodeCademy Logo"
+                                    className="
+                                        hidden md:block
+                                        h-[80px] w-[80px]
+                                        object-contain
+                                        border border-border/20
+                                        rounded-lg
+                                        p-1
+                                        bg-surface
+                                        me-4
+                                    "
+                                />
+                            </div>
+
+                            {/* Card Content - Small Screen --> Full Width - Medium to Large Screen --> Column 2 */}
+                            <div className="w-full">
+
+                                {/* Status --> Small Screen ONLY */}
+                                <div className="flex justify-end mb-2 block md:hidden">
+                                    <div className="flex flex-row py-1 px-2 rounded-lg border border-border/20 items-center bg-accent/10">
+
+                                        {/* Animated Loader */}
+                                        <div
+                                            className="
+                                                h-4 w-4
+                                                rounded-full
+                                                border-2 border-accent/30
+                                                border-t-accent
+                                                animate-[spin_2s_linear_infinite]
+                                            "
+                                        />
+
+                                        <span className="text-xs font-body text-accent font-bold ps-2">
+                                            In Progress
+                                        </span>
+                                    </div>
+                                </div>
+
+                                {/* Row 1 - Image + Location / Title + Status */}
+                                <div className="flex items-start w-full">
+
+                                    {/* Column 1 - Image --> Small Screen Only*/}
+                                    <div className="shrink-0">
+                                        <img 
+                                            src="/codecademy.png"
+                                            alt="CodeCademy Logo"
+                                            className="
+                                                block md:hidden
+                                                h-[60px] w-[60px]
+                                                object-contain
+                                                border border-border/20
+                                                rounded-lg
+                                                p-1
+                                                bg-surface
+                                                me-2
+                                            "
+                                        />
+                                    </div>
+
+                                    {/* Column 2 - Content */}
+                                    <div className="flex-1 min-w-0 ">
+
+                                        {/* Location */}
+                                        <div>
+                                            <span className="font-heading2 text-primaryText font-black text-base 
+                                                            md:text-2xl lg:text-3xl">
+                                                Codecademy
+                                            </span>
+                                        </div>
+
+                                        {/* Title */}
+                                        <div>
+                                            <span className="font-body font-semibold text-highlight text-xs leading-none
+                                                            md:text-base lg:text-lg">
+                                                Full-Stack Engineer Career Path Certificate
+                                            </span>
+                                        </div>
+
+                                        {/* Expected Date and GPA*/}
+                                        <div>
+                                            <span className="font-body text-primaryText text-xs
+                                                            md:text-sm lg:text-base">
+                                                Completed: 
+                                            </span>
+                                        </div>
+
+                                        {/* Description --> Medium to Large Screen ONLY */}
+                                        <div className="mt-3 hidden md:block">
+                                            <p className="font-body text-primaryText text-xs
+                                                        md:text-sm lg:text-base">
+                                                Comprehensive training in full-stack web development, including modern JavaScript, front-end frameworks, back-end development, and databases.
+                                            </p>
+                                        </div>
+
+                                    </div>
+
+                                    {/* Column 3 - Status --> Medium to Large Screen ONLY */}
+                                    <div className="hidden md:flex ml-auto shrink-0 items-start ps-8 lg:ps-12">
+
+                                        <div className="flex items-center py-1 px-2 rounded-lg border border-border/20 bg-accent/10">
+
+                                            {/* Animated Loader */}
+                                            <div
+                                                className="
+                                                    h-5 w-5
+                                                    rounded-full
+                                                    border-2 border-accent/30
+                                                    border-t-accent
+                                                    animate-[spin_2s_linear_infinite]
+                                                "
+                                            />
+
+                                            <span className="text-sm font-body text-accent font-bold ps-2">
+                                                In Progress
+                                            </span>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                                {/* Row 2 - Description --> Small Screens ONLY*/}
+                                <div className="mt-3 block md:hidden">
+                                    <p className="font-body text-primaryText text-xs">
+                                        Comprehensive training in full-stack web development, including modern JavaScript, front-end frameworks, back-end development, and databases.
+                                    </p>
+                                </div>
+
+                                {/* Row 3 - Curriculum Highlights Container */}
+                                <div className="mt-4 flex flex-col gap-2">
+                                    <span className="font-heading1 text-primaryText font-bold text-sm
+                                                    md:text-base lg:text-lg">
+                                        Curriculum Highlights
+                                    </span>
+
+                                    {/* CodeCademy - Full Stack Engineer - Coursework Items */}
+                                    {codecademyFullStackCoursework.map((coursework, index) => {
+                                        const isCodecademyOpen = openCodecademyIndex === index;
+
+                                        return (
+                                            <div
+                                                key={index}
+                                                className={`bg-surface border border-border/40 rounded-lg flex flex-col w-full py-2 px-3 justify-center
+                                                    overflow-hidden transition-all duration-500 ease-in-out
+                                                    ${isCodecademyOpen ? "max-h-[500px] shadow-2xl shadow-hover/60" : "h-[40px] md:h-[50px]" }
+                                                `}
+                                            >
+                                                <button 
+                                                    onClick={() => handleCodecademyToggle(index)}
+                                                    className="transition-transform duration-300 ease-in-out"
+                                                >
+
+                                                    <div className="flex flex-row items-center gap-2 w-full">
+                                                        {/* Coursework Image */}
+                                                        <div>
+                                                            <img 
+                                                                src={coursework.img}
+                                                                alt={coursework.name}
+                                                                className="h-5 w-5
+                                                                        md:h-7 md:w-7"/>
+                                                        </div>
+
+                                                        {/* Coursework Category */}
+                                                        <div>
+                                                            <span className="font-heading1 text-primaryText font-bold text-xs
+                                                                            md:text-sm lg:text-base md:ps-3">
+                                                                {coursework.name}
+                                                            </span>
+                                                        </div>
+
+                                                        {/* Right Side - Courses + Arrow */}
+                                                        <div className="ml-auto flex items-center gap-2">
+
+                                                            {/* Number of Courses */}
+                                                            <span className="font-body text-textMuted text-xs
+                                                                            md:text-sm lg:text-base">
+                                                                {coursework.concepts.length} Topics
+                                                            </span>
+
+                                                            {/* Down Arrow Icon */}
+                                                            <svg
+                                                                className={`w-4 h-4 md:w-6 md:h-6 text-highlight transition-transform duration-300 ${
+                                                                    isCodecademyOpen ? "rotate-180" : ""
+                                                                }`}
+                                                                fill="none"
+                                                                viewBox="0 0 24 24"
+                                                                stroke="currentColor"
+                                                            >
+                                                                <path
+                                                                    strokeLinecap="round"
+                                                                    strokeLinejoin="round"
+                                                                    strokeWidth={2}
+                                                                    d="M19 9l-7 7-7-7"
+                                                                />
+                                                            </svg>
+
+                                                        </div>
+                                                    </div>
+
+                                                </button>
+
+                                                {/* Hidden Content - Coursework List */}
+                                                <div 
+                                                    className={`transition-all duration-500 ease-in-out
+                                                        overflow-hidden
+                                                        ${isCodecademyOpen ? "opacity-100 translate-y-0 mt-2 pb-2" : "opacity-0 -translate-y-3 max-h-0"}
+                                                    `}
+                                                >
+
+                                                    {/* Animated Divider */}
+                                                    <div
+                                                        className={`
+                                                            relative w-full h-[1.5px] md:h-[2.5px] overflow-hidden
+                                                            transition-opacity duration-100
+                                                            ${isCodecademyOpen ? "opacity-100" : "opacity-0"}
+                                                        `}
+                                                    >
+
+                                                        {/* Base Line */}
+                                                        <div className="absolute inset-0 bg-border/20" />
+
+                                                        {/* Moving Shine */}
+                                                        <div
+                                                            className="
+                                                                absolute top-0 left-[-30%]
+                                                                h-full w-1/2
+                                                                bg-gradient-to-r
+                                                                from-transparent
+                                                                via-accent/40
+                                                                to-transparent
+                                                                blur-[1px]
+                                                                animate-[dividerSlide_2.5s_ease-in-out_infinite_alternate]
+                                                                md:animate-[dividerSlide_4s_ease-in-out_infinite_alternate]
+                                                            "
+                                                        />
+
+                                                    </div>
+
+                                                    <div className="flex flex-wrap gap-3 mt-4">
+                                                        {codecademyFullStackCoursework[index].concepts.map((concept, courseIndex) => (
+                                                            
+                                                            <span 
+                                                                className="course-pill-noClick"
+                                                                key={courseIndex}>
+                                                                {concept}
+                                                            </span>
+                                                        ))}
+                                                    </div>
+
+            
+                                                </div>
+
+                                            </div>
+                                        )
+                                    })}
 
                                 </div>
 
