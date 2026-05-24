@@ -501,7 +501,8 @@ export default function Education() {
                                         return (
                                             <div
                                                 key={index}
-                                                className={`bg-surface border border-border/40 rounded-lg flex flex-col w-full py-2 px-3 justify-center
+                                                className={`bg-surface border border-border/40 rounded-lg flex flex-col w-full py-2 px-2 justify-center
+                                                    md:px-3
                                                     overflow-hidden transition-all duration-500 ease-in-out
                                                     ${isOpen ? "max-h-[500px] shadow-2xl shadow-hover/60" : "h-[40px] md:h-[50px]" }
                                                 `}
@@ -523,14 +524,14 @@ export default function Education() {
 
                                                         {/* Coursework Category */}
                                                         <div>
-                                                            <span className="font-heading1 text-primaryText font-bold text-xs
+                                                            <span className="font-heading1 text-primaryText font-semibold text-xs
                                                                             md:text-sm lg:text-base md:ps-3">
                                                                 {coursework.name}
                                                             </span>
                                                         </div>
 
                                                         {/* Right Side - Courses + Arrow */}
-                                                        <div className="ml-auto flex items-center gap-2">
+                                                        <div className="ml-auto flex items-center gap-1 md:gap-2">
 
                                                             {/* Number of Courses */}
                                                             <span className="font-body text-textMuted text-xs
@@ -913,7 +914,8 @@ export default function Education() {
                                         return (
                                             <div
                                                 key={index}
-                                                className={`bg-surface border border-border/40 rounded-lg flex flex-col w-full py-2 px-3 justify-center
+                                                className={`bg-surface border border-border/40 rounded-lg flex flex-col w-full py-2 px-2 justify-center
+                                                    md:px-3
                                                     overflow-hidden transition-all duration-500 ease-in-out
                                                     ${isCodecademyOpen ? "max-h-[500px] shadow-2xl shadow-hover/60" : "h-[40px] md:h-[50px]" }
                                                 `}
@@ -935,14 +937,14 @@ export default function Education() {
 
                                                         {/* Coursework Category */}
                                                         <div>
-                                                            <span className="font-heading1 text-primaryText font-bold text-xs
+                                                            <span className="font-heading1 text-primaryText font-semibold text-xs
                                                                             md:text-sm lg:text-base md:ps-3">
                                                                 {coursework.name}
                                                             </span>
                                                         </div>
 
                                                         {/* Right Side - Courses + Arrow */}
-                                                        <div className="ml-auto flex items-center gap-2">
+                                                        <div className="ml-auto flex items-center gap-1 md:gap-2">
 
                                                             {/* Number of Courses */}
                                                             <span className="font-body text-textMuted text-xs
@@ -1009,6 +1011,7 @@ export default function Education() {
 
                                                     </div>
 
+                                                    {/* Curriculum Key Concepts */}
                                                     <div className="flex flex-wrap gap-3 mt-4">
                                                         {codecademyFullStackCoursework[index].concepts.map((concept, courseIndex) => (
                                                             
