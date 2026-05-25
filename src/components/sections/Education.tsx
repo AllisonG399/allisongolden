@@ -341,7 +341,7 @@ export default function Education() {
                     </div>
 
                     {/* Vertical Timeline Line */}
-                    <div className="absolute left-[5px] top-[110px] h-full w-[2px] bg-accent/40 rounded-full"/>
+                    <div className="absolute left-[5px] top-[110px] h-[calc(100%-110px)] w-[2px] bg-accent/40 rounded-full"/>
 
                     {/* Row 2 - Item 1 - College */}
                     <div className="relative flex w-full">

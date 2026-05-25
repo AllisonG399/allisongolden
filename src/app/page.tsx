@@ -2,6 +2,7 @@ import Hero from "@/components/sections/Hero";
 import Expertise from "@/components/sections/Expertise";
 import Projects from "@/components/sections/Projects";
 import Education from "@/components/sections/Education";
+import Resume from "@/components/sections/Resume";
 
 export default function page() {
   return (
@@ -11,6 +12,7 @@ export default function page() {
         <Expertise />
         <Projects />
         <Education />
+        <Resume />
       </main>
       
     </>
