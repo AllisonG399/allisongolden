@@ -75,8 +75,8 @@ export default function Resume() {
 
                                 {/* Download */}
                                 <a
-                                    href="/Golden_Allison_Resume.pdf"
-                                    download
+                                    href="/resume.pdf"
+                                    download="Golden_Allison_Resume.pdf"
                                     className="
                                         py-2 px-4
                                         rounded-2xl
@@ -95,12 +95,39 @@ export default function Resume() {
                             {/* PDF Viewer */}
                             <div className="h-[85vh] md:h-[50vh] w-full overflow-hidden bg-[#2b2b31] p-4">
 
-                                <iframe
-                                    src="/Golden_Allison_Resume.pdf#view=FitH"
-                                    className="w-full h-full overflow-hidden
-                                    rounded-xl bg-white 
+                                <object
+                                    data="/resume.pdf#view=FitH"
+                                    type="application/pdf"
+                                    className="
+                                        w-full h-full
+                                        rounded-xl
+                                        bg-white
                                     "
-                                />
+                                >
+
+                                    {/* Fallback */}
+                                    <div className="flex flex-col items-center justify-center h-full text-center p-6">
+                                        <p className="text-primaryText mb-4">
+                                            Unable to preview PDF in this browser.
+                                        </p>
+
+                                        <a
+                                            href="/resume.pdf"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="
+                                                py-2 px-4
+                                                rounded-xl
+                                                bg-highlight
+                                                text-surface
+                                                font-semibold
+                                            "
+                                        >
+                                            Open Resume
+                                        </a>
+                                    </div>
+
+                                </object>
 
                             </div>
                         </div>
