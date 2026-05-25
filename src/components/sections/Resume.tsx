@@ -96,7 +96,7 @@ export default function Resume() {
                             <div className="h-[85vh] md:h-[50vh] w-full overflow-hidden bg-[#2b2b31] p-4">
 
                                 <iframe
-                                    src="/Golden_Allison_Resume.pdf"
+                                    src="/Golden_Allison_Resume.pdf#view=FitH"
                                     className="w-full h-full overflow-hidden
                                     rounded-xl bg-white 
                                     "
