@@ -93,7 +93,7 @@ export default function Resume() {
                             </div>
 
                             {/* PDF Viewer */}
-                            <div className="h-[85vh] lg:h-[50vh] w-full overflow-hidden bg-[#2b2b31] p-4">
+                            <div className="h-[75vh] lg:h-[50vh] w-full overflow-hidden bg-[#2b2b31] p-4">
 
                                 <object
                                     data="/resume.pdf#view=FitH"

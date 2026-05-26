@@ -243,7 +243,7 @@ export default function Education() {
 
     const codecademyFullStackCoursework = useMemo(() => [
         {
-            name: "Web Development Foundations",
+            name: "Web Foundations",
             concepts: [
                 "HTML & CSS",
                 "Responsive Web Design",
