@@ -93,7 +93,7 @@ export default function Resume() {
                             </div>
 
                             {/* PDF Viewer */}
-                            <div className="h-[85vh] md:h-[50vh] w-full overflow-hidden bg-[#2b2b31] p-4">
+                            <div className="h-[85vh] lg:h-[50vh] w-full overflow-hidden bg-[#2b2b31] p-4">
 
                                 <object
                                     data="/resume.pdf#view=FitH"
@@ -107,7 +107,10 @@ export default function Resume() {
 
                                     {/* Fallback */}
                                     <div className="flex flex-col items-center justify-center h-full text-center p-6">
-                                        <p className="text-primaryText mb-4">
+                                        <p className="text-primaryText mb-4 font-body text-sm 
+                                                    md:text-base
+                                            "
+                                        >
                                             Unable to preview PDF in this browser.
                                         </p>
 
@@ -117,7 +120,7 @@ export default function Resume() {
                                             rel="noopener noreferrer"
                                             className="
                                                 py-2 px-4
-                                                rounded-xl
+                                                rounded-2xl
                                                 bg-highlight
                                                 text-surface
                                                 font-semibold
