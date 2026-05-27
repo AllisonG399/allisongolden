@@ -1,5 +1,6 @@
 "use client";
-import React, { useState } from "react";
+import React, { useState  } from "react";
+import emailjs from "@emailjs/browser";
 
 export default function Contact() {
 
@@ -10,6 +11,14 @@ export default function Contact() {
         message: "",
     });
 
+    const [isSending, setIsSending] = useState(false);
+
+    const isFormValid =
+        formData.name.trim() &&
+        formData.email.trim() &&
+        formData.message.trim()
+    ;
+
     const handleChange = (
         e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
     ) => {
@@ -19,11 +28,57 @@ export default function Contact() {
         });
     };
 
-    const handleSubmit = (e: React.FormEvent) => {
+    const sendEmail = async (e: React.SyntheticEvent) => {
         e.preventDefault();
 
-        console.log(formData);
-    }
+        const isValidEmail = (email: string) => {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        };
+
+        const isFormValid =
+            formData.name.trim().length > 0 &&
+            formData.email.trim().length > 0 &&
+            formData.message.trim().length > 0 &&
+            isValidEmail(formData.email) &&
+            formData.message.trim().length <= 1000
+        ;
+
+        if (!isFormValid) {
+            alert("Please enter a valid name, email, and message (max 1000 characters).");
+            return;
+        }
+
+        setIsSending(true);
+
+        try {
+            await emailjs.send(
+                "service_uufcl0f",
+                "template_xz6w3wf",
+                {
+                    from_name: formData.name,
+                    from_email: formData.email,
+                    subject: formData.subject,
+                    message: formData.message,
+                },
+                "z7_lorSzGgf0Gmi4y"
+            );
+
+            alert("Message sent!");
+
+            setFormData({
+                name: "",
+                email: "",
+                subject: "",
+                message: "",
+            });
+
+        } catch (error) {
+            console.error(error);
+            alert("Failed to send message.");
+        } finally {
+            setIsSending(false);
+        }
+    };
 
     return (
 
@@ -347,7 +402,7 @@ export default function Contact() {
 
                         {/* Form */}
                         <form
-                            onSubmit={handleSubmit}
+                            onSubmit={sendEmail}
                             className="mt-8 flex flex-col gap-6"
                         >
 
@@ -496,6 +551,7 @@ export default function Contact() {
                                 {/* Submit */}
                                 <button
                                     type="submit"
+                                    disabled={isSending || !isFormValid}
                                     className="
                                         flex items-center justify-center gap-3
                                         py-4 px-6
@@ -508,33 +564,20 @@ export default function Contact() {
                                         hover:bg-hover
                                         transition-all duration-300
                                         shadow-lg shadow-accent/20
+                                        disabled:opacity-50
+                                        disabled:cursor-not-allowed
                                     "
                                 >
-
                                     <img
                                         src="/Icons/send_sym.png"
                                         alt="Send"
                                         className="w-5 h-5"
                                     />
 
-                                    Send Message
-
+                                    {isSending ? "Sending..." : "Send Message"}
                                 </button>
 
-                                {/* Security */}
-                                <div className="flex items-center gap-2">
-
-                                    <img
-                                        src="/Icons/security_sym.png"
-                                        alt="Security"
-                                        className="w-5 h-5 opacity-70"
-                                    />
-
-                                    <span className="text-sm text-textMuted">
-                                        Your information is safe and secure.
-                                    </span>
-
-                                </div>
+                    
 
                             </div>
 
