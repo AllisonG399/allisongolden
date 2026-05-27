@@ -1,6 +1,29 @@
 "use client";
+import React, { useState } from "react";
 
 export default function Contact() {
+
+    const [formData, setFormData] = useState({
+        name: "",
+        email: "",
+        subject: "",
+        message: "",
+    });
+
+    const handleChange = (
+        e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+    ) => {
+        setFormData({
+            ...formData,
+            [e.target.name]: e.target.value,
+        });
+    };
+
+    const handleSubmit = (e: React.FormEvent) => {
+        e.preventDefault();
+
+        console.log(formData);
+    }
 
     return (
 
@@ -129,9 +152,7 @@ export default function Contact() {
 
                             {/* Email */}
                             <button className="
-                                flex flex-row justify-start items-center
-                                w-full p-2 rounded-lg
-                                bg-surface border border-border/40
+                                contact-card
                                 "
                             >
 
@@ -168,55 +189,117 @@ export default function Contact() {
                             </button>
 
                             {/* LinkedIn */}
-                            <button>
+                            <button className="
+                                contact-card
+                                "
+                            >
 
                                 {/* Icon */}
                                 <img
                                     src="/Icons/linkedin_link_sym.png"
                                     alt="LinkedIn Icon"
                                     className=" 
-                                        w-6 h-6
+                                        w-7 h-7
                                     "
                                 />
 
                                 {/* LinkedIn URL */}
-                                <div>
+                                <div className="
+                                    flex flex-col items-start
+                                    ms-4 w-full
+                                    "
+                                >
+
+                                    <span className="
+                                        text-primaryText text-xs font-heading1 font-bold
+                                        "
+                                    >
+                                        LinkedIn
+                                    </span>
+
+                                    <span className="
+                                        text-highlight text-xs font-body font-semibold
+                                        "
+                                    >
+                                        www.linkedin.com/in/allison-golden301
+                                    </span>
 
                                 </div>
                             </button>
 
                             {/* Git Hub */}
-                            <button>
+                            <button className="
+                                contact-card
+                                "
+                            >
 
                                 {/* Icon */}
                                 <img
                                     src="/Icons/github_link_sym.png"
                                     alt="GitHub Icon"
                                     className=" 
-                                        w-6 h-6
+                                        w-7 h-7
                                     "
                                 />
 
                                 {/* Git Hub URL */}
-                                <div>
+                                <div className="
+                                    flex flex-col items-start
+                                    ms-4 w-full
+                                    "
+                                >
 
+                                    <span className="
+                                        text-primaryText text-xs font-heading1 font-bold
+                                        "
+                                    >
+                                        GitHub
+                                    </span>
+
+                                    <span className="
+                                        text-highlight text-xs font-body font-semibold
+                                        "
+                                    >
+                                        https://github.com/AllisonG399
+                                    </span>
                                 </div>
                             </button>
 
                             {/* Location */}
-                            <button>
+                            <button className="
+                                contact-card
+                                "
+                            >
 
                                 {/* Icon */}
                                 <img
                                     src="/Icons/location_link_sym.png"
                                     alt="Location Icon"
                                     className=" 
-                                        w-6 h-6
+                                        w-7 h-7
                                     "
                                 />
 
                                 {/* Location */}
-                                <div>
+                                <div className="
+                                    flex flex-col items-start
+                                    ms-4 w-full
+                                    "
+                                >
+
+                                    <span className="
+                                        text-primaryText text-xs font-heading1 font-bold
+                                        "
+                                    >
+                                        Located
+                                    </span>
+
+                                    <span className="
+                                        text-highlight text-xs font-body font-semibold
+                                        "
+                                    >
+                                        Saint Robert, Missouri
+                                    </span>
 
                                 </div>
                             </button>
@@ -225,12 +308,237 @@ export default function Contact() {
                     </div>
 
                     {/* Contact Vertical Divider */}
-                    <div>
-
-                    </div>
+                    <div className="hidden md:block w-0.5 h-10 bg-accent/50 rounded-full" />
 
                     {/* Contact Form - Column 2 */}
-                    <div>
+                    <div
+                        className="
+                            w-full
+                            rounded-2xl
+                            border border-border/20
+                            bg-surface
+                            p-6 md:p-8
+                        "
+                    >
+
+                        {/* Header */}
+                        <div>
+                            <h2
+                                className="
+                                    font-heading2
+                                    text-primaryText
+                                    text-2xl md:text-3xl
+                                    font-bold
+                                "
+                            >
+                                Send a Message
+                            </h2>
+
+                            <p
+                                className="
+                                    mt-2
+                                    text-textMuted
+                                    font-body
+                                "
+                            >
+                                Fill out the form below and I’ll get back to you shortly.
+                            </p>
+                        </div>
+
+                        {/* Form */}
+                        <form
+                            onSubmit={handleSubmit}
+                            className="mt-8 flex flex-col gap-6"
+                        >
+
+                            {/* Row */}
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+                                {/* Name */}
+                                <div>
+                                    <label className="contact-label">
+                                        Name
+                                    </label>
+
+                                    <div className="contact-input-container">
+
+                                        <img
+                                            src="/Icons/person_sym.png"
+                                            alt="Name Icon"
+                                            className="contact-input-icon"
+                                        />
+
+                                        <input
+                                            type="text"
+                                            name="name"
+                                            value={formData.name}
+                                            onChange={handleChange}
+                                            placeholder="Your name"
+                                            className="contact-input"
+                                        />
+
+                                    </div>
+                                </div>
+
+                                {/* Email */}
+                                <div>
+                                    <label className="contact-label">
+                                        Email
+                                    </label>
+
+                                    <div className="contact-input-container">
+
+                                        <img
+                                            src="/Icons/email_link_sym.png"
+                                            alt="Email Icon"
+                                            className="contact-input-icon"
+                                        />
+
+                                        <input
+                                            type="email"
+                                            name="email"
+                                            value={formData.email}
+                                            onChange={handleChange}
+                                            placeholder="Your email"
+                                            className="contact-input"
+                                        />
+
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            {/* Subject */}
+                            <div>
+
+                                <label className="contact-label">
+                                    Subject
+                                </label>
+
+                                <div className="contact-input-container">
+
+                                    <img
+                                        src="/Icons/tag_sym.png"
+                                        alt="Subject Icon"
+                                        className="contact-input-icon"
+                                    />
+
+                                    <input
+                                        type="text"
+                                        name="subject"
+                                        value={formData.subject}
+                                        onChange={handleChange}
+                                        placeholder="Subject"
+                                        className="contact-input"
+                                    />
+
+                                </div>
+
+                            </div>
+
+                            {/* Message */}
+                            <div>
+
+                                <label className="contact-label">
+                                    Message
+                                </label>
+
+                                <div
+                                    className="
+                                        flex items-start
+                                        rounded-2xl
+                                        border border-border/20
+                                        bg-hover/5
+                                        px-4 py-4
+                                        transition-all duration-300
+                                        focus-within:border-accent
+                                        focus-within:shadow-lg
+                                        focus-within:shadow-accent/10
+                                    "
+                                >
+
+                                    <img
+                                        src="/Icons/message_sym.png"
+                                        alt="Message Icon"
+                                        className="contact-input-icon mt-1"
+                                    />
+
+                                    <textarea
+                                        name="message"
+                                        value={formData.message}
+                                        onChange={handleChange}
+                                        placeholder="Your message"
+                                        rows={7}
+                                        className="
+                                            w-full
+                                            bg-transparent
+                                            outline-none
+                                            resize-none
+                                            font-body
+                                            text-primaryText
+                                            placeholder:text-textMuted
+                                            ms-3
+                                        "
+                                    />
+
+                                </div>
+
+                            </div>
+
+                            {/* Bottom Row */}
+                            <div
+                                className="
+                                    flex flex-col gap-4
+                                    md:flex-row md:items-center md:justify-between
+                                "
+                            >
+
+                                {/* Submit */}
+                                <button
+                                    type="submit"
+                                    className="
+                                        flex items-center justify-center gap-3
+                                        py-4 px-6
+                                        rounded-2xl
+                                        bg-highlight
+                                        text-surface
+                                        font-heading1
+                                        font-bold
+                                        hover:scale-[1.02]
+                                        hover:bg-hover
+                                        transition-all duration-300
+                                        shadow-lg shadow-accent/20
+                                    "
+                                >
+
+                                    <img
+                                        src="/Icons/send_sym.png"
+                                        alt="Send"
+                                        className="w-5 h-5"
+                                    />
+
+                                    Send Message
+
+                                </button>
+
+                                {/* Security */}
+                                <div className="flex items-center gap-2">
+
+                                    <img
+                                        src="/Icons/security_sym.png"
+                                        alt="Security"
+                                        className="w-5 h-5 opacity-70"
+                                    />
+
+                                    <span className="text-sm text-textMuted">
+                                        Your information is safe and secure.
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        </form>
 
                     </div>
 

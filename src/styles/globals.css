@@ -127,6 +127,40 @@ body {
     cursor-default
   }
 
+  .contact-card {
+    @apply flex flex-row justify-start items-center 
+    w-full p-2 rounded-lg
+    bg-surface border border-border/40
+  }
+
+  .contact-label {
+    @apply block mb-2
+    font-heading1 font-bold
+    text-primaryText text-sm md:text-base;
+  }
+
+  .contact-input-container {
+      @apply flex items-center
+      rounded-2xl
+      border border-border/20
+      bg-hover/5
+      px-4 py-4
+      transition-all duration-300
+      focus-within:border-accent
+      focus-within:shadow-lg
+      focus-within:shadow-accent/10;
+  }
+
+  .contact-input {
+      @apply w-full bg-transparent outline-none
+      font-body text-primaryText
+      placeholder:text-textMuted
+      ms-3;
+  }
+
+  .contact-input-icon {
+      @apply w-5 h-5 opacity-70 shrink-0;
+  }
   
 }
 
