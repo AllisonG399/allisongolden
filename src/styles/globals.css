@@ -143,10 +143,11 @@ body {
       @apply flex items-center
       rounded-2xl
       border border-border/20
-      bg-hover/5
-      px-4 py-4
+      bg-highlight/5
+      px-3 py-3
       transition-all duration-300
-      focus-within:border-accent
+      focus-within:border-hover
+      focus-within:bg-hover/5
       focus-within:shadow-lg
       focus-within:shadow-accent/10;
   }

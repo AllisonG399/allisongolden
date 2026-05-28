@@ -9,6 +9,7 @@ export default function Contact() {
         email: "",
         subject: "",
         message: "",
+        honeypot: "", // Honey Pot
     });
 
     const [isSending, setIsSending] = useState(false);
@@ -28,9 +29,19 @@ export default function Contact() {
         });
     };
 
+    // Rate Limiter for sending an email
+    const [lastSentTime, setLastSentTime] = useState<number | null>(null);
+
+    // Sending an email from the contact me form
     const sendEmail = async (e: React.SyntheticEvent) => {
         e.preventDefault();
 
+        // Checking HoneyPot
+        if (formData.honeypot) {
+            return;
+        }
+
+        // Verifying the form is filled out and valid
         const isValidEmail = (email: string) => {
             return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
         };
@@ -48,20 +59,30 @@ export default function Contact() {
             return;
         }
 
+        // Rate Limiter
+        const COOLDOWN = 10000; // 10 seconds
+
+        if (lastSentTime && Date.now() - lastSentTime < COOLDOWN) {
+            alert("Please wait a few seconds before sending another message.");
+            return;
+        }
+
         setIsSending(true);
 
         try {
             await emailjs.send(
-                "service_uufcl0f",
-                "template_xz6w3wf",
+                process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID!,
+                process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID!,
                 {
                     from_name: formData.name,
                     from_email: formData.email,
                     subject: formData.subject,
                     message: formData.message,
                 },
-                "z7_lorSzGgf0Gmi4y"
+                process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY!
             );
+
+            setLastSentTime(Date.now());
 
             alert("Message sent!");
 
@@ -70,6 +91,7 @@ export default function Contact() {
                 email: "",
                 subject: "",
                 message: "",
+                honeypot: "",
             });
 
         } catch (error) {
@@ -79,6 +101,7 @@ export default function Contact() {
             setIsSending(false);
         }
     };
+
 
     return (
 
@@ -190,7 +213,8 @@ export default function Contact() {
                             </span>
 
                             <p className="
-                                text-primaryText text-xs font-body
+                                mt-1
+                                text-textMuted text-xs font-body
                                 "
                             >
                                 I'm currently seeking opportunities in software engineering and open to internships, full-time roles, and collaborative projects.
@@ -380,10 +404,7 @@ export default function Contact() {
                         <div>
                             <h2
                                 className="
-                                    font-heading2
-                                    text-primaryText
-                                    text-2xl md:text-3xl
-                                    font-bold
+                                    text-primaryText text-base font-heading1 font-bold
                                 "
                             >
                                 Send a Message
@@ -391,9 +412,8 @@ export default function Contact() {
 
                             <p
                                 className="
-                                    mt-2
-                                    text-textMuted
-                                    font-body
+                                    mt-1
+                                    text-textMuted text-xs font-body
                                 "
                             >
                                 Fill out the form below and I’ll get back to you shortly.
@@ -430,6 +450,8 @@ export default function Contact() {
                                             onChange={handleChange}
                                             placeholder="Your name"
                                             className="contact-input"
+                                            required
+                                            maxLength={100}
                                         />
 
                                     </div>
@@ -456,6 +478,8 @@ export default function Contact() {
                                             onChange={handleChange}
                                             placeholder="Your email"
                                             className="contact-input"
+                                            required
+                                            maxLength={255}
                                         />
 
                                     </div>
@@ -485,6 +509,7 @@ export default function Contact() {
                                         onChange={handleChange}
                                         placeholder="Subject"
                                         className="contact-input"
+                                        maxLength={150}
                                     />
 
                                 </div>
@@ -534,11 +559,24 @@ export default function Contact() {
                                             placeholder:text-textMuted
                                             ms-3
                                         "
+                                        required
+                                        maxLength={1000}
                                     />
 
                                 </div>
 
                             </div>
+
+                            {/* Honey Pot */}
+                            <input
+                                type="text"
+                                name="honeypot"
+                                value={formData.honeypot}
+                                onChange={handleChange}
+                                className="hidden"
+                                tabIndex={-1}
+                                autoComplete="off"
+                            />
 
                             {/* Bottom Row */}
                             <div
