@@ -82,6 +82,7 @@ export default function Resume() {
                                         rounded-2xl
                                         bg-highlight
                                         text-surface text-sm font-semibold font-heading1
+                                        shadow-md shadow-accent/20
                                         hover:border hover:border-accent hover:bg-hover hover:scale-[1.02]
                                         transition-all duration-300 ease-in-out
                                     "
@@ -93,7 +94,7 @@ export default function Resume() {
                             </div>
 
                             {/* PDF Viewer */}
-                            <div className="h-[75vh] lg:h-[50vh] w-full overflow-hidden bg-[#2b2b31] p-4">
+                            <div className="h-[75vh] w-full overflow-hidden bg-[#2b2b31] p-4">
 
                                 <object
                                     data="/resume.pdf#view=FitH"

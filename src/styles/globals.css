@@ -136,7 +136,8 @@ body {
   .contact-label {
     @apply block mb-2
     font-heading1 font-bold
-    text-primaryText text-sm md:text-base;
+    text-primaryText text-sm 
+    md:text-base;
   }
 
   .contact-input-container {
@@ -154,13 +155,15 @@ body {
 
   .contact-input {
       @apply w-full bg-transparent outline-none
-      font-body text-primaryText
+      font-body text-primaryText text-sm
       placeholder:text-textMuted
+      md:text-base
       ms-3;
   }
 
   .contact-input-icon {
-      @apply w-5 h-5 opacity-70 shrink-0;
+      @apply w-5 h-5 opacity-70 shrink-0
+      lg:w-6 lg:h-6;
   }
   
 }
@@ -181,7 +184,6 @@ body {
 
 
 
-/* perspective (critical) */
 /* perspective */
 .perspective {
   perspective: 1000px;
@@ -200,7 +202,6 @@ body {
   transform: rotateX(0deg) rotateY(0deg);
 }
 
-/* 🔥 THICKNESS LAYER (this creates the "stacked shadow edge") */
 .thickness-layer {
   position: absolute;
   inset: 0;
@@ -215,7 +216,6 @@ body {
   transform: translate(2px, 2px);
   opacity: 1;
 
-  /* 🔥 smoother easing (this is the key) */
   transition:
     transform 1800ms cubic-bezier(0.22, 1, 0.36, 1),
     opacity 1800ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -224,7 +224,7 @@ body {
   z-index: 0;
 }
 
-/* when hover → thickness disappears */
+/* when hover -> thickness disappears */
 .group:hover .thickness-layer {
   transform: translate(0px, 0px);
   opacity: 0;

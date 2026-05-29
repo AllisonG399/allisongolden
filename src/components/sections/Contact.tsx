@@ -110,7 +110,7 @@ export default function Contact() {
             className="
                 flex flex-col 
                 min-h-screen mt-24
-                md:items-center md:justify-center md:mt-16
+                md:items-center md:justify-center md:mt-16 md:mb-20
                 cursor-default
             "
         >
@@ -120,6 +120,8 @@ export default function Contact() {
 
                 {/* Contact Card */}
                 <div className="
+                    flex flex-col
+                    md:flex-row md:gap-3 md:py-8
                     w-full px-2 py-2 
                     bg-surface rounded-2xl 
                     border border-border/30
@@ -128,7 +130,10 @@ export default function Contact() {
                 >
 
                     {/* Contact Info & Links - Column 1 */}
-                    <div>
+                    <div className="
+                        md:w-[80%] md:px-2
+                        "
+                    >
 
                         {/* Contact Header */}
                         <div className="
@@ -138,7 +143,9 @@ export default function Contact() {
                         >
 
                             {/* Contact Symbol */}
-                            <div className="shrink-0">
+                            <div className="shrink-0
+                                "
+                            >
                                 <img
                                     src="/Icons/contact_sym.png"
                                     alt="Contact Symbol"
@@ -207,6 +214,7 @@ export default function Contact() {
 
                             <span className="
                                 text-primaryText text-base font-heading1 font-bold
+                                md:text-lg lg:text-xl
                                 "
                             >
                                 Get in Touch
@@ -215,6 +223,7 @@ export default function Contact() {
                             <p className="
                                 mt-1
                                 text-textMuted text-xs font-body
+                                md:text-sm lg:text-base
                                 "
                             >
                                 I'm currently seeking opportunities in software engineering and open to internships, full-time roles, and collaborative projects.
@@ -230,9 +239,9 @@ export default function Contact() {
                         >
 
                             {/* Email */}
-                            <button className="
-                                contact-card
-                                "
+                            <a 
+                                className="contact-card"
+                                href="mailto:adgolden301@gmail.com"
                             >
 
                                 {/* Icon */}
@@ -241,6 +250,7 @@ export default function Contact() {
                                     alt="Email Icon"
                                     className=" 
                                         w-7 h-7
+                                        lg:w-9 lg:h-9
                                     "
                                 />
 
@@ -252,6 +262,7 @@ export default function Contact() {
                                 >
                                     <span className="
                                         text-primaryText text-xs font-heading1 font-bold
+                                        lg:text-base
                                         "
                                     >
                                         Email
@@ -259,18 +270,21 @@ export default function Contact() {
 
                                     <span className="
                                         text-highlight text-xs font-body font-semibold
+                                        lg:text-base
                                         "
                                     >
                                         adgolden301@gmail.com
                                     </span>
 
                                 </div>
-                            </button>
+                            </a>
 
                             {/* LinkedIn */}
-                            <button className="
-                                contact-card
-                                "
+                            <a 
+                                className="contact-card"
+                                href="https://www.linkedin.com/in/allison-golden301"
+                                target="_blank"
+                                rel="noopener noreferrer"
                             >
 
                                 {/* Icon */}
@@ -279,6 +293,7 @@ export default function Contact() {
                                     alt="LinkedIn Icon"
                                     className=" 
                                         w-7 h-7
+                                        lg:w-9 lg:h-9
                                     "
                                 />
 
@@ -291,6 +306,7 @@ export default function Contact() {
 
                                     <span className="
                                         text-primaryText text-xs font-heading1 font-bold
+                                        lg:text-base
                                         "
                                     >
                                         LinkedIn
@@ -298,18 +314,22 @@ export default function Contact() {
 
                                     <span className="
                                         text-highlight text-xs font-body font-semibold
+                                        w-full text-start
+                                        lg:text-base
                                         "
                                     >
                                         www.linkedin.com/in/allison-golden301
                                     </span>
 
                                 </div>
-                            </button>
+                            </a>
 
                             {/* Git Hub */}
-                            <button className="
-                                contact-card
-                                "
+                            <a 
+                                className="contact-card"
+                                href="https://github.com/AllisonG399"
+                                target="_blank"
+                                rel="noopener noreferrer"
                             >
 
                                 {/* Icon */}
@@ -318,6 +338,7 @@ export default function Contact() {
                                     alt="GitHub Icon"
                                     className=" 
                                         w-7 h-7
+                                        lg:w-9 lg:h-9
                                     "
                                 />
 
@@ -330,6 +351,7 @@ export default function Contact() {
 
                                     <span className="
                                         text-primaryText text-xs font-heading1 font-bold
+                                        lg:text-base
                                         "
                                     >
                                         GitHub
@@ -337,17 +359,20 @@ export default function Contact() {
 
                                     <span className="
                                         text-highlight text-xs font-body font-semibold
+                                        lg:text-base
                                         "
                                     >
                                         https://github.com/AllisonG399
                                     </span>
                                 </div>
-                            </button>
+                            </a>
 
                             {/* Location */}
-                            <button className="
-                                contact-card
-                                "
+                            <a 
+                                className="contact-card"
+                                href="https://www.google.com/maps/place/St+Robert,+MO/@37.8249831,-92.1443954,12z/data=!3m1!4b1!4m6!3m5!1s0x87dadd7b8de6051b:0xc662e12992dc3554!8m2!3d37.8280961!4d-92.1776664!16zL20vMHd6aG4?entry=ttu&g_ep=EgoyMDI2MDUyNi4wIKXMDSoASAFQAw%3D%3D"
+                                target="_blank"
+                                rel="noopener noreferrer"
                             >
 
                                 {/* Icon */}
@@ -356,6 +381,7 @@ export default function Contact() {
                                     alt="Location Icon"
                                     className=" 
                                         w-7 h-7
+                                        lg:w-9 lg:h-9
                                     "
                                 />
 
@@ -368,6 +394,7 @@ export default function Contact() {
 
                                     <span className="
                                         text-primaryText text-xs font-heading1 font-bold
+                                        lg:text-base
                                         "
                                     >
                                         Located
@@ -375,28 +402,29 @@ export default function Contact() {
 
                                     <span className="
                                         text-highlight text-xs font-body font-semibold
+                                        lg:text-base
                                         "
                                     >
-                                        Saint Robert, Missouri
+                                        St Robert, Missouri
                                     </span>
 
                                 </div>
-                            </button>
+                            </a>
                         </div>
 
                     </div>
 
                     {/* Contact Vertical Divider */}
-                    <div className="hidden md:block w-0.5 h-10 bg-accent/50 rounded-full" />
+                    <div className="hidden md:block md:shrink-0 w-0.5 h-100 bg-accent/50 rounded-full" />
 
                     {/* Contact Form - Column 2 */}
                     <div
                         className="
-                            w-full
+                            w-full p-6
                             rounded-2xl
                             border border-border/20
                             bg-surface
-                            p-6 md:p-8
+                            md:border-hidden md:p-3
                         "
                     >
 
@@ -405,6 +433,7 @@ export default function Contact() {
                             <h2
                                 className="
                                     text-primaryText text-base font-heading1 font-bold
+                                    md:text-lg lg:text-xl
                                 "
                             >
                                 Send a Message
@@ -414,6 +443,7 @@ export default function Contact() {
                                 className="
                                     mt-1
                                     text-textMuted text-xs font-body
+                                    md:text-sm lg:text-base
                                 "
                             >
                                 Fill out the form below and I’ll get back to you shortly.
@@ -423,7 +453,7 @@ export default function Contact() {
                         {/* Form */}
                         <form
                             onSubmit={sendEmail}
-                            className="mt-8 flex flex-col gap-6"
+                            className="mt-6 flex flex-col gap-6"
                         >
 
                             {/* Row */}
@@ -438,7 +468,7 @@ export default function Contact() {
                                     <div className="contact-input-container">
 
                                         <img
-                                            src="/Icons/person_sym.png"
+                                            src="/Icons/name_sym.png"
                                             alt="Name Icon"
                                             className="contact-input-icon"
                                         />
@@ -466,7 +496,7 @@ export default function Contact() {
                                     <div className="contact-input-container">
 
                                         <img
-                                            src="/Icons/email_link_sym.png"
+                                            src="/Icons/envelope_sym.png"
                                             alt="Email Icon"
                                             className="contact-input-icon"
                                         />
@@ -528,19 +558,20 @@ export default function Contact() {
                                         flex items-start
                                         rounded-2xl
                                         border border-border/20
-                                        bg-hover/5
-                                        px-4 py-4
+                                        bg-highlight/5
+                                        px-3 py-3
                                         transition-all duration-300
-                                        focus-within:border-accent
+                                        focus-within:border-hover
+                                        focus-within:bg-hover/5
                                         focus-within:shadow-lg
                                         focus-within:shadow-accent/10
                                     "
                                 >
 
                                     <img
-                                        src="/Icons/message_sym.png"
+                                        src="/Icons/chat_sym.png"
                                         alt="Message Icon"
-                                        className="contact-input-icon mt-1"
+                                        className="contact-input-icon"
                                     />
 
                                     <textarea
@@ -554,10 +585,10 @@ export default function Contact() {
                                             bg-transparent
                                             outline-none
                                             resize-none
-                                            font-body
-                                            text-primaryText
+                                            font-body text-primaryText text-sm
                                             placeholder:text-textMuted
                                             ms-3
+                                            md:text-base
                                         "
                                         required
                                         maxLength={1000}
@@ -571,6 +602,7 @@ export default function Contact() {
                             <input
                                 type="text"
                                 name="honeypot"
+                                placeholder="Type Here"
                                 value={formData.honeypot}
                                 onChange={handleChange}
                                 className="hidden"
@@ -581,8 +613,8 @@ export default function Contact() {
                             {/* Bottom Row */}
                             <div
                                 className="
-                                    flex flex-col gap-4
-                                    md:flex-row md:items-center md:justify-between
+                                    flex flex-col
+                                    md:flex-row md:justify-center
                                 "
                             >
 
@@ -592,24 +624,23 @@ export default function Contact() {
                                     disabled={isSending || !isFormValid}
                                     className="
                                         flex items-center justify-center gap-3
-                                        py-4 px-6
-                                        rounded-2xl
+                                        py-4 px-6 rounded-2xl
                                         bg-highlight
-                                        text-surface
-                                        font-heading1
-                                        font-bold
-                                        hover:scale-[1.02]
-                                        hover:bg-hover
+                                        text-surface text-sm font-heading1 font-bold
+                                        hover:scale-[1.02] hover:bg-hover
                                         transition-all duration-300
                                         shadow-lg shadow-accent/20
                                         disabled:opacity-50
                                         disabled:cursor-not-allowed
+                                        md:text-base
                                     "
                                 >
                                     <img
                                         src="/Icons/send_sym.png"
                                         alt="Send"
-                                        className="w-5 h-5"
+                                        className="w-5 h-5
+                                            lg:w-6 lg:h-6
+                                        "
                                     />
 
                                     {isSending ? "Sending..." : "Send Message"}
