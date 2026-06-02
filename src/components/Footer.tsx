@@ -1,11 +1,15 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { TypeAnimation } from "react-type-animation";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faGithub, faSquareLinkedin } from "@fortawesome/free-brands-svg-icons";
 import { faEnvelope, faFileArrowDown, faBars, faBookOpen, faLocationArrow } from "@fortawesome/free-solid-svg-icons";
 
 export default function Footer() {
+
+    const [isNavOpen, setIsNavOpen] = useState(false)
+
     return (
         <>
             {/* Footer - fixed at the bottom of the page, with a semi-transparent background and a blur effect. It is visible on all screen sizes. */}
@@ -154,8 +158,138 @@ export default function Footer() {
 
 
                     {/* Column 2 - Navigation */}
-                    <div>
+                    <div className="
+                        mt-6 px-6
+                        "
+                    >
+                        <button
+                            onClick={() => setIsNavOpen(!isNavOpen)}
+                            className="
+                                w-full
+                            "
+                        >
 
+                            <div className="
+                                    flex flex-row items-center justify-between
+                                    w-full
+                                "
+                            >
+
+                                {/* Start of Container */}
+                                <div className="
+                                        flex gap-3 justify-start items-center
+                                    "
+                                >
+                                    {/* Image */}
+                                    <FontAwesomeIcon
+                                        icon={faBars}
+                                        className="
+                                            text-xl text-highlight
+                                        "
+                                    />
+
+                                    {/* Header */}
+                                    <span className="
+                                            text-primaryText text-base font-heading1 font-bold uppercase
+                                        "
+                                    >
+                                        Navigation
+                                    </span>
+                                </div>
+
+                                {/* Down Arrow */}
+                                <svg
+                                    className={`w-5 h-5 text-highlight transition-transform duration-300
+                                        
+                                        ${isNavOpen ? "rotate-180" : ""
+                                    }`}
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke="currentColor"
+                                >
+                                    <path
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                        strokeWidth={2}
+                                        d="M19 9l-7 7-7-7"
+                                    />
+                                </svg>
+                            </div>
+                        </button>
+
+                        {/* Divider Line */}
+                        <div className="h-0.5 w-full bg-accent/50 rounded-full mt-2"/>
+
+                        {/* Hidden Content */}
+                        <div className={`
+                                flex flex-col gap-2
+                                overflow-hidden ps-8
+                                transition-all duration-300
+                                ${isNavOpen ? "max-h-64 mt-3" : "max-h-0"}
+                            `}
+                        >
+
+                            {/* Home */}
+                            <a
+                                href="#hero"
+                                className="
+                                "
+                                onClick={() => setIsNavOpen(false)}
+                            >
+                                Home
+                            </a>
+
+                            {/* Expertise */}
+                            <a
+                                href="#expertise"
+                                className="
+                                "
+                                onClick={() => setIsNavOpen(false)}
+                            >
+                                Expertise
+                            </a>
+
+                            {/* Projects */}
+                            <a
+                                href="#projects"
+                                className="
+                                "
+                                onClick={() => setIsNavOpen(false)}
+                            >
+                                Projects
+                            </a>
+
+                            {/* Education */}
+                            <a
+                                href="#education"
+                                className="
+                                "
+                                onClick={() => setIsNavOpen(false)}
+                            >
+                                Education
+                            </a>
+
+                            {/* Resume */}
+                            <a
+                                href="#resume"
+                                className="
+                                "
+                                onClick={() => setIsNavOpen(false)}
+                            >
+                                Resume
+                            </a>
+
+                            {/* Contact */}
+                            <a
+                                href="#contact"
+                                className="
+                                "
+                                onClick={() => setIsNavOpen(false)}
+                            >
+                                Contact
+                            </a>
+
+                        </div>
                         
                     </div>
 
