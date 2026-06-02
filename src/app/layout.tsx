@@ -3,6 +3,7 @@ import "../styles/globals.css";
 import { Caudex, Hind_Vadodara, Raleway } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import MobileNavbar from "@/components/MobileNavbar";
+import Footer from "@/components/Footer";
 
 import { config } from "@fortawesome/fontawesome-svg-core";
 import "@fortawesome/fontawesome-svg-core/styles.css";
@@ -59,6 +60,8 @@ export default function RootLayout({
         <MobileNavbar />
 
         {children}
+
+        <Footer />
 
       </body>
     </html>

@@ -53,6 +53,7 @@ export default function Hero() {
                                 sequence={[
                                 "a Web Developer.", 2000,
                                 "an Android Developer.", 2000,
+                                "a Software Engineer.", 2000,
                                 ]}
                                 speed={50}
                                 repeat={Infinity}
