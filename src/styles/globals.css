@@ -2,6 +2,11 @@
 @tailwind components;
 @tailwind utilities;
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
 
 :root {
   --background: #f9f5f1;
@@ -166,6 +171,13 @@ body {
       lg:w-6 lg:h-6;
   }
   
+  .nav-headers {
+    @apply text-primaryText text-sm font-heading1 font-bold uppercase;
+  }
+
+  .nav-links {
+    @apply text-textMuted text-sm font-body;
+  }
 }
 
 .canvas {

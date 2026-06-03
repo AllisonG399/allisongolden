@@ -26,15 +26,28 @@ export default function Projects() {
         { name: "Animation systems"}
     ];
 
-    const [openIndex, setOpenIndex] = useState<number | null>(null);
-    const handleToggle = (index: number) => {
-        setOpenIndex(prev => (prev === index ? null : index));
+    const [openProjectId, setOpenProjectId] = useState<Set<string>>(new Set());
+
+    const handleToggle = (id: string) => {
+        setOpenProjectId(prev => {
+            const next = new Set(prev);
+
+            if (next.has(id)) {
+                next.delete(id);
+            } else {
+                next.add(id);
+            }
+
+            return next;
+        });
     };
     
     const [activeVideo, setActiveVideo] = useState<string | null>(null);
 
+
     const projects = useMemo(() => [
-        { 
+        {
+            id: "boothbuddy",
             name: "BoothBuddy", 
             type: "Android App", 
             detailShort: "A booth management system that helps vendors track inventory, optimize pricing, and increase sales through data-driven insights.",
@@ -53,6 +66,7 @@ export default function Projects() {
         },
 
         {
+            id: "lovestory",
             name: "Love Story",
             type: "Interactive Web Application",
             detailShort: `An intereactive web application that allows users to create personalized, shareable love letters with custom styling, animations, and security features.
@@ -77,6 +91,8 @@ export default function Projects() {
         },
 
     ], []);
+
+    
 
     return (
 
@@ -105,21 +121,22 @@ export default function Projects() {
                     </div>
 
                     {/* Projects */}
-                    {projects.map((project, index) => {
-                        const isOpen = openIndex === index;
+                    {projects.map((project) => {
+                        const isOpen = openProjectId.has(project.id);
 
                         return (
 
                             // Project Container
                             <div 
-                                key={index}
+                                key={project.id}
+                                id={project.id}
                                 className={`group w-full bg-surface rounded-2xl border border-border/30 transition-all duration-500 ease-in-out overflow-hidden mb-4 
                                 ${isOpen ? "max-h-[2000px] shadow-2xl shadow-hover/60" : "h-[275px] sm:h-[200px] md:h-[250px] shadow-lg shadow-accent/10"}
                                 `}
                             >
 
                                 <button
-                                    onClick={() => handleToggle(index)}
+                                    onClick={() => handleToggle(project.id)}
                                     className="w-full p-5 flex items-start cursor-pointer gap-3"
                                 >
 

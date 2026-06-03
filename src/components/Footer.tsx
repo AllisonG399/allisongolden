@@ -4,12 +4,14 @@ import { useEffect, useState } from "react";
 import { TypeAnimation } from "react-type-animation";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faGithub, faSquareLinkedin } from "@fortawesome/free-brands-svg-icons";
-import { faEnvelope, faFileArrowDown, faBars, faBookOpen, faLocationArrow } from "@fortawesome/free-solid-svg-icons";
+import { faEnvelope, faFileArrowDown, faBars, faBookOpen, faLocationArrow, faCode, faLocationDot, faCalendarDays} from "@fortawesome/free-solid-svg-icons";
 
 export default function Footer() {
 
-    const [isNavOpen, setIsNavOpen] = useState(false)
-
+    const [isNavOpen, setIsNavOpen] = useState(false);
+    const [isProjectsOpen, setIsProjectsOpen] = useState(false);
+    const [isConnectOpen, setIsConnectOpen] = useState(false);
+    
     return (
         <>
             {/* Footer - fixed at the bottom of the page, with a semi-transparent background and a blur effect. It is visible on all screen sizes. */}
@@ -124,33 +126,58 @@ export default function Footer() {
                                 mt-4 flex flex-row gap-5
                                 "
                             >
-                                <FontAwesomeIcon 
-                                    icon={faGithub}
-                                    className="
-                                        text-2xl text-highlight
-                                    "
-                                />
+                                {/* GitHub Page */}
+                                <a
+                                    href="https://github.com/AllisonG399"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    <FontAwesomeIcon 
+                                        icon={faGithub}
+                                        className="
+                                            text-2xl text-highlight
+                                        "
+                                    />
+                                </a>
 
-                                <FontAwesomeIcon
-                                    icon={faSquareLinkedin}
-                                    className="
-                                        text-2xl text-highlight
-                                    "
-                                />
+                                {/* LinkedIn Page */}
+                                <a
+                                    href="https://www.linkedin.com/in/allison-golden301"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    <FontAwesomeIcon
+                                        icon={faSquareLinkedin}
+                                        className="
+                                            text-2xl text-highlight
+                                        "
+                                    />
+                                </a>
 
-                                <FontAwesomeIcon
-                                    icon={faEnvelope}
-                                    className="
-                                        text-2xl text-highlight
-                                    "
-                                />
+                                {/* Email */}
+                                <a
+                                    href="mailto:adgolden301@gmail.com"
+                                >
+                                    <FontAwesomeIcon
+                                        icon={faEnvelope}
+                                        className="
+                                            text-2xl text-highlight
+                                        "
+                                    />
+                                </a>
 
-                                <FontAwesomeIcon
-                                    icon={faFileArrowDown}
-                                    className="
-                                        text-2xl text-highlight
-                                    "
-                                />
+                                {/* Download Resume */}
+                                <a
+                                    href="/resume.pdf"
+                                    download="Golden_Allison_Resume.pdf"
+                                >
+                                    <FontAwesomeIcon
+                                        icon={faFileArrowDown}
+                                        className="
+                                            text-2xl text-highlight
+                                        "
+                                    />
+                                </a>
                             </div>
 
                         </div>
@@ -184,13 +211,13 @@ export default function Footer() {
                                     <FontAwesomeIcon
                                         icon={faBars}
                                         className="
-                                            text-xl text-highlight
+                                            text-lg text-highlight
                                         "
                                     />
 
                                     {/* Header */}
                                     <span className="
-                                            text-primaryText text-base font-heading1 font-bold uppercase
+                                            nav-headers
                                         "
                                     >
                                         Navigation
@@ -218,7 +245,7 @@ export default function Footer() {
                         </button>
 
                         {/* Divider Line */}
-                        <div className="h-0.5 w-full bg-accent/50 rounded-full mt-2"/>
+                        <div className="h-[0.5px] w-full bg-accent/20 rounded-full mt-2"/>
 
                         {/* Hidden Content */}
                         <div className={`
@@ -233,6 +260,7 @@ export default function Footer() {
                             <a
                                 href="#hero"
                                 className="
+                                    nav-links
                                 "
                                 onClick={() => setIsNavOpen(false)}
                             >
@@ -243,6 +271,7 @@ export default function Footer() {
                             <a
                                 href="#expertise"
                                 className="
+                                    nav-links
                                 "
                                 onClick={() => setIsNavOpen(false)}
                             >
@@ -253,6 +282,7 @@ export default function Footer() {
                             <a
                                 href="#projects"
                                 className="
+                                    nav-links
                                 "
                                 onClick={() => setIsNavOpen(false)}
                             >
@@ -263,6 +293,7 @@ export default function Footer() {
                             <a
                                 href="#education"
                                 className="
+                                    nav-links
                                 "
                                 onClick={() => setIsNavOpen(false)}
                             >
@@ -273,6 +304,7 @@ export default function Footer() {
                             <a
                                 href="#resume"
                                 className="
+                                    nav-links
                                 "
                                 onClick={() => setIsNavOpen(false)}
                             >
@@ -283,6 +315,7 @@ export default function Footer() {
                             <a
                                 href="#contact"
                                 className="
+                                    nav-links
                                 "
                                 onClick={() => setIsNavOpen(false)}
                             >
@@ -294,20 +327,271 @@ export default function Footer() {
                     </div>
 
                     {/* Column 3 - Projects */}
-                    <div>
+                    <div className="
+                        mt-3 px-6
+                        "
+                    >
+                        <button
+                            onClick={() => setIsProjectsOpen(!isProjectsOpen)}
+                            className="
+                                w-full
+                            "
+                        >
+                            <div className="
+                                    flex flex-row items-center justify-between
+                                    w-full
+                                "
+                            >
+
+                                {/* Start of Container */}
+                                <div className="
+                                        flex gap-3 justify-start items-center
+                                    "
+                                >
+                                    {/* Image */}
+                                    <FontAwesomeIcon
+                                        icon={faBookOpen}
+                                        className="
+                                            text-lg text-highlight
+                                        "
+                                    />
+
+                                    {/* Header */}
+                                    <span className="
+                                            nav-headers
+                                        "
+                                    >
+                                        Projects
+                                    </span>
+                                </div>
+
+                                {/* Down Arrow */}
+                                <svg
+                                    className={`w-5 h-5 text-highlight transition-transform duration-300
+                                        
+                                        ${isProjectsOpen ? "rotate-180" : ""
+                                    }`}
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke="currentColor"
+                                >
+                                    <path
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                        strokeWidth={2}
+                                        d="M19 9l-7 7-7-7"
+                                    />
+                                </svg>
+                            </div>
+                        </button>
+
+                        {/* Divider Line */}
+                        <div className="h-[0.5px] w-full bg-accent/20 rounded-full mt-2"/>
+
+                        {/* Hidden Content */}
+                        <div className={`
+                                flex flex-col gap-2
+                                overflow-hidden ps-8
+                                transition-all duration-300
+                                ${isProjectsOpen ? "max-h-64 mt-3" : "max-h-0"}
+                            `}
+                        >
+
+                            {/* BoothBuddy */}
+                            <a
+                                href="#boothbuddy"
+                                className="nav-links"
+                            >
+                                BoothBuddy
+                            </a>
+
+                            {/* Love Story */}
+                            <a
+                                href="#lovestory"
+                                className="
+                                    nav-links
+                                "
+                            >
+                                Love Story
+                            </a>
+                        </div>
 
                     </div>
 
                     {/* Column 4 - Connect */}
-                    <div>
+                    <div className="
+                        mt-3 px-6
+                        "
+                    >
+                        <button
+                            onClick={() => setIsConnectOpen(!isConnectOpen)}
+                            className="
+                                w-full
+                            "
+                        >
+                            <div className="
+                                    flex flex-row items-center justify-between
+                                    w-full
+                                "
+                            >
+
+                                {/* Start of Container */}
+                                <div className="
+                                        flex gap-3 justify-start items-center
+                                    "
+                                >
+                                    {/* Image */}
+                                    <FontAwesomeIcon
+                                        icon={faLocationArrow}
+                                        className="
+                                            text-lg text-highlight
+                                        "
+                                    />
+
+                                    {/* Header */}
+                                    <span className="
+                                            nav-headers
+                                        "
+                                    >
+                                        Connect
+                                    </span>
+                                </div>
+
+                                {/* Down Arrow */}
+                                <svg
+                                    className={`w-5 h-5 text-highlight transition-transform duration-300
+                                        
+                                        ${isConnectOpen ? "rotate-180" : ""
+                                    }`}
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke="currentColor"
+                                >
+                                    <path
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                        strokeWidth={2}
+                                        d="M19 9l-7 7-7-7"
+                                    />
+                                </svg>
+                            </div>
+                        </button>
+
+                        {/* Hidden Content */}
+                        <div className={`
+                                flex flex-col gap-2
+                                overflow-hidden ps-8
+                                transition-all duration-300
+                                ${isConnectOpen ? "max-h-64 mt-3" : "max-h-0"}
+                            `}
+                        >
+
+                            {/* Email */}
+                            <div className="flex flex-row gap-2">
+                                <FontAwesomeIcon
+                                    icon={faEnvelope}
+                                    className="
+                                        text-base text-accent/90
+                                    "
+                                />
+
+                                <span className="text-textMuted text-sm font-body">
+                                    adgolden301@gmail.com
+                                </span>
+                            </div>
+
+                            {/* Location */}
+                            <div className="flex flex-row gap-2">
+                                <FontAwesomeIcon
+                                    icon={faLocationDot}
+                                    className="
+                                        text-base text-accent/90
+                                    "
+                                />
+
+                                <span className="text-textMuted text-sm font-body">
+                                    United States, Missouri
+                                </span>
+                            </div>
+
+                            {/* Open Availability */}
+                            <div className="flex flex-row gap-2">
+                                <FontAwesomeIcon
+                                    icon={faCalendarDays}
+                                    className="
+                                        text-base text-accent/90
+                                    "
+                                />
+
+                                <span className="text-textMuted text-sm font-body">
+                                    Open to Opportunities
+                                </span>
+                            </div>
+
+                        </div>
 
                     </div>
 
                 </div>
 
-                {/* Row 2 - Copyright */}
-                <div>
+                {/* Horizontal Divider */}
+                        <div
+                            className={`
+                                relative w-full h-[2.5px] md:h-[2.5px] overflow-hidden
+                                transition-opacity duration-100
+                                mt-2 mb-2
+                            `}
+                        >
 
+                            {/* Base Line */}
+                            <div className="absolute inset-0 bg-border/20" />
+
+                            {/* Moving Shine */}
+                            <div
+                                className="
+                                    absolute top-0 left-[-30%]
+                                    h-full w-1/2
+                                    bg-gradient-to-r
+                                    from-transparent
+                                    via-accent/40
+                                    to-transparent
+                                    blur-[1px]
+                                    animate-[dividerSlide_2.5s_ease-in-out_infinite_alternate]
+                                    md:animate-[dividerSlide_4s_ease-in-out_infinite_alternate]
+                                "
+                            />
+
+                        </div>
+
+                {/* Row 2 - Copyright */}
+                <div className="
+                    flex flex-col items-center
+                    "
+                >
+                    <span className="
+                        text-textMuted text-xs font-body
+                        "
+                    >
+                       © 2026 Allison Golden. All rights reserved.
+                    </span>
+
+                    <div className="flex flex-row gap-1 justify-center items-center">
+                        
+                        <FontAwesomeIcon
+                            icon={faCode}
+                            className="
+                                text-xl text-accent
+                            "
+                        />
+
+                        <span className="
+                            text-accent text-xs font-heading1 uppercase font-semibold
+                            "
+                        >
+                            Built with passion. Coded with purpose.
+                        </span>
+
+                    </div>
                 </div>
 
             </footer>
