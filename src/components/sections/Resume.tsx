@@ -83,8 +83,8 @@ export default function Resume() {
                                         bg-highlight
                                         text-surface text-sm font-semibold font-heading1
                                         shadow-md shadow-accent/20
-                                        hover:border hover:border-accent hover:bg-hover hover:scale-[1.02]
-                                        transition-all duration-300 ease-in-out
+                                        hover:bg-hover/40 hover:text-primaryText hover:shadow-xl
+                                        transition-all duration-500 ease-in-out
                                     "
                                 >
                                     Download

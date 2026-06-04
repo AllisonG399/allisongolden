@@ -131,7 +131,7 @@ export default function Projects() {
                                 key={project.id}
                                 id={project.id}
                                 className={`group w-full bg-surface rounded-2xl border border-border/30 transition-all duration-500 ease-in-out overflow-hidden mb-4 
-                                ${isOpen ? "max-h-[2000px] shadow-2xl shadow-hover/60" : "h-[275px] sm:h-[200px] md:h-[250px] shadow-lg shadow-accent/10"}
+                                ${isOpen ? "max-h-[2000px] shadow-2xl shadow-hover/60" : "h-[275px] sm:h-[200px] md:h-[250px] shadow-lg shadow-accent/10 hover:border-hover/60"}
                                 `}
                             >
 
@@ -386,8 +386,9 @@ export default function Projects() {
 
                                     {/* Column 3 - Down Arrow*/}
                                     <svg
-                                        className={`w-5 h-5 text-highlight transition-transform duration-300 ${
-                                            isOpen ? "rotate-180" : ""
+                                        className={`w-5 h-5 text-highlight transition-transform duration-300 
+                                            md:w-7 md:h-7 lg:w-8 lg:h-8
+                                            ${isOpen ? "rotate-180" : ""
                                         }`}
                                         fill="none"
                                         viewBox="0 0 24 24"

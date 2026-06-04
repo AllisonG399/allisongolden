@@ -179,11 +179,17 @@ export default function Footer() {
                                         href="https://github.com/AllisonG399"
                                         target="_blank"
                                         rel="noopener noreferrer"
+                                        className="
+                                            group
+                                            transition-all duration-500 ease-in-out
+                                        "
                                     >
                                         <FontAwesomeIcon 
                                             icon={faGithub}
                                             className="
                                                 text-2xl text-highlight
+                                                group-hover:text-3xl group-hover:text-hover/40
+                                                transition-all duration-500 ease-in-out
                                             "
                                         />
                                     </a>
@@ -193,11 +199,17 @@ export default function Footer() {
                                         href="https://www.linkedin.com/in/allison-golden301"
                                         target="_blank"
                                         rel="noopener noreferrer"
+                                        className="
+                                            group
+                                            transition-all duration-500 ease-in-out
+                                        "
                                     >
                                         <FontAwesomeIcon
                                             icon={faSquareLinkedin}
                                             className="
                                                 text-2xl text-highlight
+                                                group-hover:text-3xl group-hover:text-hover/40
+                                                transition-all duration-500 ease-in-out
                                             "
                                         />
                                     </a>
@@ -205,11 +217,17 @@ export default function Footer() {
                                     {/* Email */}
                                     <a
                                         href="mailto:adgolden301@gmail.com"
+                                        className="
+                                            group
+                                            transition-all duration-500 ease-in-out
+                                        "
                                     >
                                         <FontAwesomeIcon
                                             icon={faEnvelope}
                                             className="
                                                 text-2xl text-highlight
+                                                group-hover:text-3xl group-hover:text-hover/40
+                                                transition-all duration-500 ease-in-out
                                             "
                                         />
                                     </a>
@@ -218,11 +236,17 @@ export default function Footer() {
                                     <a
                                         href="/resume.pdf"
                                         download="Golden_Allison_Resume.pdf"
+                                        className="
+                                            group
+                                            transition-all duration-500 ease-in-out
+                                        "
                                     >
                                         <FontAwesomeIcon
                                             icon={faFileArrowDown}
                                             className="
                                                 text-2xl text-highlight
+                                                group-hover:text-3xl group-hover:text-hover/40
+                                                transition-all duration-500 ease-in-out
                                             "
                                         />
                                     </a>

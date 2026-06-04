@@ -629,7 +629,7 @@ export default function Contact() {
                                         py-4 px-6 rounded-2xl
                                         bg-highlight
                                         text-surface text-sm font-heading1 font-bold
-                                        hover:scale-[1.02] hover:bg-hover/40 hover:text-primaryText
+                                        hover:scale-[1.02] hover:bg-hover/40 hover:text-primaryText hover:shadow-xl
                                         transition-all duration-500 ease-in-out
                                         shadow-lg shadow-accent/20
                                         disabled:opacity-50

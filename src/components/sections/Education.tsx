@@ -503,13 +503,16 @@ export default function Education() {
                                                 key={index}
                                                 className={`bg-surface border border-border/40 rounded-lg flex flex-col w-full py-2 px-2 justify-center
                                                     md:px-3
-                                                    overflow-hidden transition-all duration-500 ease-in-out
-                                                    ${isOpen ? "max-h-[500px] shadow-2xl shadow-hover/60" : "h-[40px] md:h-[50px]" }
+                                                    overflow-hidden 
+                                                    transition-all duration-500 ease-in-out
+                                                    ${isOpen ? "max-h-[500px] shadow-2xl shadow-hover/60" : "h-[40px] md:h-[50px] hover:bg-hover/10 hover:border-hover/60" }
                                                 `}
                                             >
                                                 <button 
                                                     onClick={() => handleToggle(index)}
-                                                    className="transition-transform duration-300 ease-in-out"
+                                                    className="
+                                                        transition-transform duration-300 ease-in-out
+                                                    "
                                                 >
 
                                                     <div className="flex flex-row items-center gap-2 w-full">
@@ -917,7 +920,7 @@ export default function Education() {
                                                 className={`bg-surface border border-border/40 rounded-lg flex flex-col w-full py-2 px-2 justify-center
                                                     md:px-3
                                                     overflow-hidden transition-all duration-500 ease-in-out
-                                                    ${isCodecademyOpen ? "max-h-[500px] shadow-2xl shadow-hover/60" : "h-[40px] md:h-[50px]" }
+                                                    ${isCodecademyOpen ? "max-h-[500px] shadow-2xl shadow-hover/60" : "h-[40px] md:h-[50px] hover:bg-hover/10 hover:border-hover/60" }
                                                 `}
                                             >
                                                 <button 
