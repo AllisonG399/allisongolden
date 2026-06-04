@@ -34,7 +34,7 @@ export default function Navbar() {
         >
 
             {/* Container for the navigation links, centered horizontally with padding on the sides. It uses flexbox to space the items evenly and align them vertically. */}
-            <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex justify-between items-center relative z-50">
+            <div className="xl:max-w-[80%] mx-auto px-4 sm:px-6 h-16 flex justify-between items-center relative z-50">
 
                 {/*Main Navigation Link - "Meet Allison" - styled with a larger font size, bold weight, and a custom font. It also has a hover effect that underlines the text with a transition.*/}
                 <a className="relative group min-h-[48px] flex items-center">

@@ -136,6 +136,8 @@ body {
     @apply flex flex-row justify-start items-center 
     w-full p-2 rounded-lg
     bg-surface border border-border/40
+    hover:bg-hover/10 hover:border-hover/60
+    transition-colors duration-500 ease-in-out
   }
 
   .contact-label {
@@ -172,7 +174,8 @@ body {
   }
   
   .nav-headers {
-    @apply text-primaryText text-sm font-heading1 font-bold uppercase;
+    @apply text-primaryText text-sm font-heading1 font-bold uppercase
+    md:text-accent/90;
   }
 
   .nav-links {

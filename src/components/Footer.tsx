@@ -18,554 +18,630 @@ export default function Footer() {
             <footer className="
                 bg-surface/70 backdrop-blur-md backdrop-saturate-150 
                 border-t border-border/30 shadow-border/40 shadow-lg
-                px-4 py-4 mt-24
+                px-4 py-4 mt-24 w-full h-full
                 "
             >
 
-                {/* Row 1 - Main Info */}
-                <div>
+                <div className="xl:flex xl:justify-center">
+                    {/* Row 1 - Main Info */}
+                    <div className="
+                        flex flex-col w-full h-full 
+                        md:flex-row md:items-start md:justify-around
+                        xl:max-w-[80%]
+                        "
+                    >
 
-                    {/* Column 1 - Name & Links */}
-                    <div>
-
-                        {/* Photo and Name */}
+                        {/* Column 1 - Name & Links */}
                         <div className="
-                            flex flex-row items-center gap-3
+                            md:basis-1/3 md:min-w-0
                             "
                         >
 
-                            <img 
-                                src="favicon_96x96.png"
-                                alt="Allison Golden's Initials Logo"
-                                className="
-                                    w-[55px] h-[55px]
+                            {/* Photo and Name */}
+                            <div className="
+                                flex flex-row items-center gap-3
+                                md:items-center md:justify-start lg:items-start
                                 "
-                            />
+                            >
 
-                            <div>
-                                <span className="
-                                    text-primaryText text-xl font-heading2 font-bold uppercase
-                                
+                                <img 
+                                    src="favicon_96x96.png"
+                                    alt="Allison Golden's Initials Logo"
+                                    className="
+                                        w-[55px] h-[55px]
+                                        md:w-[45px] md:h-[45px]
+                                    "
+                                />
+
+                                <div className="
                                     "
                                 >
-                                    Allison Golden
+                                    <span className="
+                                        text-primaryText text-xl font-heading2 font-bold uppercase
+                                    
+                                        "
+                                    >
+                                        Allison Golden
+                                    </span>
+
+                                    <div className="flex flex-row items-start gap-1
+                                        md:hidden lg:flex
+                                        "
+                                    >
+                                        <h1 className="
+                                            text-accent text-sm font-heading1 font-semibold uppercase
+                                            "
+                                        >
+                                            Aspiring
+                                        </h1>
+
+                                        <h1 className="
+                                            text-accent text-sm font-heading1 font-semibold uppercase
+                                            "
+                                        >
+                                            <TypeAnimation
+                                                sequence={[
+                                                "Web Developer.", 2000,
+                                                "Android Developer.", 2000,
+                                                "Software Engineer.", 2000,
+                                                ]}
+                                                speed={50}
+                                                repeat={Infinity}
+                                            />
+                                        </h1>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div className="flex flex-row items-start gap-1 mt-3
+                                hidden md:flex lg:hidden
+                                "
+                            >
+                                <h1 className="
+                                    text-accent text-sm font-heading1 font-semibold uppercase
+                                    "
+                                >
+                                    Aspiring
+                                </h1>
+
+                                <h1 className="
+                                    text-accent text-sm font-heading1 font-semibold uppercase
+                                    "
+                                >
+                                    <TypeAnimation
+                                        sequence={[
+                                        "Web Developer.", 2000,
+                                        "Android Developer.", 2000,
+                                        "Software Engineer.", 2000,
+                                        ]}
+                                        speed={50}
+                                        repeat={Infinity}
+                                    />
+                                </h1>
+                            </div>
+
+                            {/* Horizontal Divider */}
+                            <div
+                                className={`
+                                    relative w-full h-[2.5px] md:h-[2.5px] overflow-hidden
+                                    transition-opacity duration-100
+                                    mt-2 mb-2
+                                    md:hidden
+                                `}
+                            >
+
+                                {/* Base Line */}
+                                <div className="absolute inset-0 bg-border/20" />
+
+                                {/* Moving Shine */}
+                                <div
+                                    className="
+                                        absolute top-0 left-[-30%]
+                                        h-full w-1/2
+                                        bg-gradient-to-r
+                                        from-transparent
+                                        via-accent/40
+                                        to-transparent
+                                        blur-[1px]
+                                        animate-[dividerSlide_2.5s_ease-in-out_infinite_alternate]
+                                        md:animate-[dividerSlide_4s_ease-in-out_infinite_alternate]
+                                    "
+                                />
+
+                            </div>
+
+                            {/* Description & Links */}
+                            <div className="
+                                flex flex-col w-full items-center
+                                md:items-start md:mt-4
+                                lg:mt-6
+                                "
+                            >
+
+                                {/* Description */}
+                                <span className="
+                                    text-textMuted text-sm font-body text-center
+                                    w-[70%] 
+                                    md:text-start md:w-[80%]
+                                    "
+                                >
+                                    Passionate about building impactful solutions through code, design, and problem-solving.
                                 </span>
 
-                                <div className="flex flex-row items-start gap-1">
-                                    <h1 className="
-                                        text-accent text-sm font-heading1 font-semibold uppercase
-                                        "
+                                {/* Links */}
+                                <div className="
+                                    mt-4 flex flex-row gap-5
+                                    md:mt-6
+                                    "
+                                >
+                                    {/* GitHub Page */}
+                                    <a
+                                        href="https://github.com/AllisonG399"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
                                     >
-                                        Aspiring
-                                    </h1>
-
-                                    <h1 className="
-                                        text-accent text-sm font-heading1 font-semibold uppercase
-                                        "
-                                    >
-                                        <TypeAnimation
-                                            sequence={[
-                                            "Web Developer.", 2000,
-                                            "Android Developer.", 2000,
-                                            "Software Engineer.", 2000,
-                                            ]}
-                                            speed={50}
-                                            repeat={Infinity}
+                                        <FontAwesomeIcon 
+                                            icon={faGithub}
+                                            className="
+                                                text-2xl text-highlight
+                                            "
                                         />
-                                    </h1>
+                                    </a>
+
+                                    {/* LinkedIn Page */}
+                                    <a
+                                        href="https://www.linkedin.com/in/allison-golden301"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                    >
+                                        <FontAwesomeIcon
+                                            icon={faSquareLinkedin}
+                                            className="
+                                                text-2xl text-highlight
+                                            "
+                                        />
+                                    </a>
+
+                                    {/* Email */}
+                                    <a
+                                        href="mailto:adgolden301@gmail.com"
+                                    >
+                                        <FontAwesomeIcon
+                                            icon={faEnvelope}
+                                            className="
+                                                text-2xl text-highlight
+                                            "
+                                        />
+                                    </a>
+
+                                    {/* Download Resume */}
+                                    <a
+                                        href="/resume.pdf"
+                                        download="Golden_Allison_Resume.pdf"
+                                    >
+                                        <FontAwesomeIcon
+                                            icon={faFileArrowDown}
+                                            className="
+                                                text-2xl text-highlight
+                                            "
+                                        />
+                                    </a>
                                 </div>
+
                             </div>
                         </div>
 
-                        {/* Horizontal Divider */}
-                        <div
-                            className={`
-                                relative w-full h-[2.5px] md:h-[2.5px] overflow-hidden
-                                transition-opacity duration-100
-                                mt-2 mb-2
-                            `}
+                        {/* Vertical Divider */}
+                        <div className="hidden md:block md:shrink-0 w-[1px] self-stretch bg-accent/20 rounded-full" />
+
+
+                        {/* Column 2 - Navigation */}
+                        <div className="
+                            mt-6 px-6
+                            md:mt-0 md:px-0
+                            "
                         >
-
-                            {/* Base Line */}
-                            <div className="absolute inset-0 bg-border/20" />
-
-                            {/* Moving Shine */}
-                            <div
+                            <button
+                                onClick={() => setIsNavOpen(!isNavOpen)}
                                 className="
-                                    absolute top-0 left-[-30%]
-                                    h-full w-1/2
-                                    bg-gradient-to-r
-                                    from-transparent
-                                    via-accent/40
-                                    to-transparent
-                                    blur-[1px]
-                                    animate-[dividerSlide_2.5s_ease-in-out_infinite_alternate]
-                                    md:animate-[dividerSlide_4s_ease-in-out_infinite_alternate]
+                                    w-full
+                                    md:pointer-events-none
                                 "
-                            />
+                            >
+
+                                <div className="
+                                        flex flex-row items-center justify-between
+                                        w-full
+                                    "
+                                >
+
+                                    {/* Start of Container */}
+                                    <div className="
+                                            flex gap-3 justify-start items-center
+                                        "
+                                    >
+                                        {/* Image */}
+                                        <div className="md:hidden">
+                                            <FontAwesomeIcon
+                                                icon={faBars}
+                                                className="
+                                                    text-lg text-highlight
+                                                "
+                                            />
+                                        </div>
+
+                                        {/* Header */}
+                                        <span className="
+                                                nav-headers
+                                            "
+                                        >
+                                            Navigation
+                                        </span>
+                                    </div>
+
+                                    {/* Down Arrow */}
+                                    <svg
+                                        className={`w-5 h-5 text-highlight transition-transform duration-300
+                                            md:hidden
+                                            ${isNavOpen ? "rotate-180" : ""
+                                        }`}
+                                        fill="none"
+                                        viewBox="0 0 24 24"
+                                        stroke="currentColor"
+                                    >
+                                        <path
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+                                            strokeWidth={2}
+                                            d="M19 9l-7 7-7-7"
+                                        />
+                                    </svg>
+                                </div>
+                            </button>
+
+                            {/* Divider Line */}
+                            <div className="h-[0.5px] w-full bg-accent/20 rounded-full mt-2 md:hidden"/>
+
+                            {/* Hidden Content */}
+                            <div className={`
+                                    flex flex-col gap-2
+                                    overflow-hidden ps-8
+                                    transition-all duration-300
+                                    md:max-h-none md:mt-3 md:ps-0
+                                    ${isNavOpen ? "max-h-64 mt-3" : "max-h-0"}
+                                `}
+                            >
+
+                                {/* Home */}
+                                <a
+                                    href="#hero"
+                                    className="
+                                        nav-links
+                                    "
+                                    onClick={() => setIsNavOpen(false)}
+                                >
+                                    Home
+                                </a>
+
+                                {/* Expertise */}
+                                <a
+                                    href="#expertise"
+                                    className="
+                                        nav-links
+                                    "
+                                    onClick={() => setIsNavOpen(false)}
+                                >
+                                    Expertise
+                                </a>
+
+                                {/* Projects */}
+                                <a
+                                    href="#projects"
+                                    className="
+                                        nav-links
+                                    "
+                                    onClick={() => setIsNavOpen(false)}
+                                >
+                                    Projects
+                                </a>
+
+                                {/* Education */}
+                                <a
+                                    href="#education"
+                                    className="
+                                        nav-links
+                                    "
+                                    onClick={() => setIsNavOpen(false)}
+                                >
+                                    Education
+                                </a>
+
+                                {/* Resume */}
+                                <a
+                                    href="#resume"
+                                    className="
+                                        nav-links
+                                    "
+                                    onClick={() => setIsNavOpen(false)}
+                                >
+                                    Resume
+                                </a>
+
+                                {/* Contact */}
+                                <a
+                                    href="#contact"
+                                    className="
+                                        nav-links
+                                    "
+                                    onClick={() => setIsNavOpen(false)}
+                                >
+                                    Contact
+                                </a>
+
+                            </div>
+                            
+                        </div>
+
+                        {/* Vertical Divider */}
+                        <div className="hidden md:block md:shrink-0 w-[1px] self-stretch bg-accent/20 rounded-full" />
+
+                        {/* Column 3 - Projects */}
+                        <div className="
+                            mt-3 px-6
+                            md:mt-0 md:px-0
+                            "
+                        >
+                            <button
+                                onClick={() => setIsProjectsOpen(!isProjectsOpen)}
+                                className="
+                                    w-full
+                                    md:pointer-events-none
+                                "
+                            >
+                                <div className="
+                                        flex flex-row items-center justify-between
+                                        w-full
+                                    "
+                                >
+
+                                    {/* Start of Container */}
+                                    <div className="
+                                            flex gap-3 justify-start items-center
+                                        "
+                                    >
+                                        {/* Image */}
+                                        <div className="md:hidden">
+                                            <FontAwesomeIcon
+                                                icon={faBookOpen}
+                                                className="
+                                                    text-lg text-highlight
+                                                "
+                                            />
+                                        </div>
+
+                                        {/* Header */}
+                                        <span className="
+                                                nav-headers
+                                            "
+                                        >
+                                            Projects
+                                        </span>
+                                    </div>
+
+                                    {/* Down Arrow */}
+                                    <svg
+                                        className={`w-5 h-5 text-highlight transition-transform duration-300
+                                            md:hidden
+                                            ${isProjectsOpen ? "rotate-180" : ""
+                                        }`}
+                                        fill="none"
+                                        viewBox="0 0 24 24"
+                                        stroke="currentColor"
+                                    >
+                                        <path
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+                                            strokeWidth={2}
+                                            d="M19 9l-7 7-7-7"
+                                        />
+                                    </svg>
+                                </div>
+                            </button>
+
+                            {/* Divider Line */}
+                            <div className="h-[0.5px] w-full bg-accent/20 rounded-full mt-2 md:hidden"/>
+
+                            {/* Hidden Content */}
+                            <div className={`
+                                    flex flex-col gap-2
+                                    overflow-hidden ps-8
+                                    transition-all duration-300
+                                    md:max-h-none md:mt-3 md:ps-0
+                                    ${isProjectsOpen ? "max-h-64 mt-3" : "max-h-0"}
+                                `}
+                            >
+
+                                {/* BoothBuddy */}
+                                <a
+                                    href="#boothbuddy"
+                                    className="nav-links"
+                                >
+                                    BoothBuddy
+                                </a>
+
+                                {/* Love Story */}
+                                <a
+                                    href="#lovestory"
+                                    className="
+                                        nav-links
+                                    "
+                                >
+                                    Love Story
+                                </a>
+                            </div>
 
                         </div>
 
-                        {/* Description & Links */}
+                        {/* Vertical Divider */}
+                        <div className="hidden md:block md:shrink-0 w-[1px] self-stretch bg-accent/20 rounded-full" />
+
+                        {/* Column 4 - Connect */}
                         <div className="
-                            flex flex-col w-full items-center
+                            mt-3 px-6
+                            md:mt-0 md:px-0
                             "
                         >
-
-                            {/* Description */}
-                            <span className="
-                                text-textMuted text-sm font-body text-center
-                                w-[70%] 
+                            <button
+                                onClick={() => setIsConnectOpen(!isConnectOpen)}
+                                className="
+                                    w-full
+                                    md:pointer-events-none
                                 "
                             >
-                                Passionate about building impactful solutions through code, design, and problem-solving.
-                            </span>
+                                <div className="
+                                        flex flex-row items-center justify-between
+                                        w-full
+                                    "
+                                >
 
-                            {/* Links */}
-                            <div className="
-                                mt-4 flex flex-row gap-5
-                                "
+                                    {/* Start of Container */}
+                                    <div className="
+                                            flex gap-3 justify-start items-center
+                                        "
+                                    >
+                                        {/* Image */}
+                                        <div className="md:hidden">
+                                            <FontAwesomeIcon
+                                                icon={faLocationArrow}
+                                                className="
+                                                    text-lg text-highlight
+                                                "
+                                            />
+                                        </div>
+
+                                        {/* Header */}
+                                        <span className="
+                                                nav-headers
+                                            "
+                                        >
+                                            Connect
+                                        </span>
+                                    </div>
+
+                                    {/* Down Arrow */}
+                                    <svg
+                                        className={`w-5 h-5 text-highlight transition-transform duration-300
+                                            md:hidden
+                                            ${isConnectOpen ? "rotate-180" : ""
+                                        }`}
+                                        fill="none"
+                                        viewBox="0 0 24 24"
+                                        stroke="currentColor"
+                                    >
+                                        <path
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+                                            strokeWidth={2}
+                                            d="M19 9l-7 7-7-7"
+                                        />
+                                    </svg>
+                                </div>
+                            </button>
+
+                            {/* Hidden Content */}
+                            <div className={`
+                                    flex flex-col gap-2
+                                    overflow-hidden ps-8
+                                    transition-all duration-300
+                                    md:max-h-none md:mt-3 md:ps-0
+                                    ${isConnectOpen ? "max-h-64 mt-3" : "max-h-0"}
+                                `}
                             >
-                                {/* GitHub Page */}
-                                <a
-                                    href="https://github.com/AllisonG399"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                >
-                                    <FontAwesomeIcon 
-                                        icon={faGithub}
-                                        className="
-                                            text-2xl text-highlight
-                                        "
-                                    />
-                                </a>
-
-                                {/* LinkedIn Page */}
-                                <a
-                                    href="https://www.linkedin.com/in/allison-golden301"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                >
-                                    <FontAwesomeIcon
-                                        icon={faSquareLinkedin}
-                                        className="
-                                            text-2xl text-highlight
-                                        "
-                                    />
-                                </a>
 
                                 {/* Email */}
-                                <a
-                                    href="mailto:adgolden301@gmail.com"
-                                >
+                                <div className="flex flex-row gap-2">
                                     <FontAwesomeIcon
                                         icon={faEnvelope}
                                         className="
-                                            text-2xl text-highlight
-                                        "
-                                    />
-                                </a>
-
-                                {/* Download Resume */}
-                                <a
-                                    href="/resume.pdf"
-                                    download="Golden_Allison_Resume.pdf"
-                                >
-                                    <FontAwesomeIcon
-                                        icon={faFileArrowDown}
-                                        className="
-                                            text-2xl text-highlight
-                                        "
-                                    />
-                                </a>
-                            </div>
-
-                        </div>
-                    </div>
-
-
-                    {/* Column 2 - Navigation */}
-                    <div className="
-                        mt-6 px-6
-                        "
-                    >
-                        <button
-                            onClick={() => setIsNavOpen(!isNavOpen)}
-                            className="
-                                w-full
-                            "
-                        >
-
-                            <div className="
-                                    flex flex-row items-center justify-between
-                                    w-full
-                                "
-                            >
-
-                                {/* Start of Container */}
-                                <div className="
-                                        flex gap-3 justify-start items-center
-                                    "
-                                >
-                                    {/* Image */}
-                                    <FontAwesomeIcon
-                                        icon={faBars}
-                                        className="
-                                            text-lg text-highlight
+                                            text-base text-accent/90
                                         "
                                     />
 
-                                    {/* Header */}
-                                    <span className="
-                                            nav-headers
-                                        "
-                                    >
-                                        Navigation
+                                    <span className="text-textMuted text-sm font-body">
+                                        adgolden301@gmail.com
                                     </span>
                                 </div>
 
-                                {/* Down Arrow */}
-                                <svg
-                                    className={`w-5 h-5 text-highlight transition-transform duration-300
-                                        
-                                        ${isNavOpen ? "rotate-180" : ""
-                                    }`}
-                                    fill="none"
-                                    viewBox="0 0 24 24"
-                                    stroke="currentColor"
-                                >
-                                    <path
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                        strokeWidth={2}
-                                        d="M19 9l-7 7-7-7"
-                                    />
-                                </svg>
-                            </div>
-                        </button>
-
-                        {/* Divider Line */}
-                        <div className="h-[0.5px] w-full bg-accent/20 rounded-full mt-2"/>
-
-                        {/* Hidden Content */}
-                        <div className={`
-                                flex flex-col gap-2
-                                overflow-hidden ps-8
-                                transition-all duration-300
-                                ${isNavOpen ? "max-h-64 mt-3" : "max-h-0"}
-                            `}
-                        >
-
-                            {/* Home */}
-                            <a
-                                href="#hero"
-                                className="
-                                    nav-links
-                                "
-                                onClick={() => setIsNavOpen(false)}
-                            >
-                                Home
-                            </a>
-
-                            {/* Expertise */}
-                            <a
-                                href="#expertise"
-                                className="
-                                    nav-links
-                                "
-                                onClick={() => setIsNavOpen(false)}
-                            >
-                                Expertise
-                            </a>
-
-                            {/* Projects */}
-                            <a
-                                href="#projects"
-                                className="
-                                    nav-links
-                                "
-                                onClick={() => setIsNavOpen(false)}
-                            >
-                                Projects
-                            </a>
-
-                            {/* Education */}
-                            <a
-                                href="#education"
-                                className="
-                                    nav-links
-                                "
-                                onClick={() => setIsNavOpen(false)}
-                            >
-                                Education
-                            </a>
-
-                            {/* Resume */}
-                            <a
-                                href="#resume"
-                                className="
-                                    nav-links
-                                "
-                                onClick={() => setIsNavOpen(false)}
-                            >
-                                Resume
-                            </a>
-
-                            {/* Contact */}
-                            <a
-                                href="#contact"
-                                className="
-                                    nav-links
-                                "
-                                onClick={() => setIsNavOpen(false)}
-                            >
-                                Contact
-                            </a>
-
-                        </div>
-                        
-                    </div>
-
-                    {/* Column 3 - Projects */}
-                    <div className="
-                        mt-3 px-6
-                        "
-                    >
-                        <button
-                            onClick={() => setIsProjectsOpen(!isProjectsOpen)}
-                            className="
-                                w-full
-                            "
-                        >
-                            <div className="
-                                    flex flex-row items-center justify-between
-                                    w-full
-                                "
-                            >
-
-                                {/* Start of Container */}
-                                <div className="
-                                        flex gap-3 justify-start items-center
-                                    "
-                                >
-                                    {/* Image */}
+                                {/* Location */}
+                                <div className="flex flex-row gap-2">
                                     <FontAwesomeIcon
-                                        icon={faBookOpen}
+                                        icon={faLocationDot}
                                         className="
-                                            text-lg text-highlight
+                                            text-base text-accent/90
                                         "
                                     />
 
-                                    {/* Header */}
-                                    <span className="
-                                            nav-headers
-                                        "
-                                    >
-                                        Projects
+                                    <span className="text-textMuted text-sm font-body">
+                                        United States, Missouri
                                     </span>
                                 </div>
 
-                                {/* Down Arrow */}
-                                <svg
-                                    className={`w-5 h-5 text-highlight transition-transform duration-300
-                                        
-                                        ${isProjectsOpen ? "rotate-180" : ""
-                                    }`}
-                                    fill="none"
-                                    viewBox="0 0 24 24"
-                                    stroke="currentColor"
-                                >
-                                    <path
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                        strokeWidth={2}
-                                        d="M19 9l-7 7-7-7"
-                                    />
-                                </svg>
-                            </div>
-                        </button>
-
-                        {/* Divider Line */}
-                        <div className="h-[0.5px] w-full bg-accent/20 rounded-full mt-2"/>
-
-                        {/* Hidden Content */}
-                        <div className={`
-                                flex flex-col gap-2
-                                overflow-hidden ps-8
-                                transition-all duration-300
-                                ${isProjectsOpen ? "max-h-64 mt-3" : "max-h-0"}
-                            `}
-                        >
-
-                            {/* BoothBuddy */}
-                            <a
-                                href="#boothbuddy"
-                                className="nav-links"
-                            >
-                                BoothBuddy
-                            </a>
-
-                            {/* Love Story */}
-                            <a
-                                href="#lovestory"
-                                className="
-                                    nav-links
-                                "
-                            >
-                                Love Story
-                            </a>
-                        </div>
-
-                    </div>
-
-                    {/* Column 4 - Connect */}
-                    <div className="
-                        mt-3 px-6
-                        "
-                    >
-                        <button
-                            onClick={() => setIsConnectOpen(!isConnectOpen)}
-                            className="
-                                w-full
-                            "
-                        >
-                            <div className="
-                                    flex flex-row items-center justify-between
-                                    w-full
-                                "
-                            >
-
-                                {/* Start of Container */}
-                                <div className="
-                                        flex gap-3 justify-start items-center
-                                    "
-                                >
-                                    {/* Image */}
+                                {/* Open Availability */}
+                                <div className="flex flex-row gap-2">
                                     <FontAwesomeIcon
-                                        icon={faLocationArrow}
+                                        icon={faCalendarDays}
                                         className="
-                                            text-lg text-highlight
+                                            text-base text-accent/90
                                         "
                                     />
 
-                                    {/* Header */}
-                                    <span className="
-                                            nav-headers
-                                        "
-                                    >
-                                        Connect
+                                    <span className="text-textMuted text-sm font-body">
+                                        Open to Opportunities
                                     </span>
                                 </div>
 
-                                {/* Down Arrow */}
-                                <svg
-                                    className={`w-5 h-5 text-highlight transition-transform duration-300
-                                        
-                                        ${isConnectOpen ? "rotate-180" : ""
-                                    }`}
-                                    fill="none"
-                                    viewBox="0 0 24 24"
-                                    stroke="currentColor"
-                                >
-                                    <path
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                        strokeWidth={2}
-                                        d="M19 9l-7 7-7-7"
-                                    />
-                                </svg>
-                            </div>
-                        </button>
-
-                        {/* Hidden Content */}
-                        <div className={`
-                                flex flex-col gap-2
-                                overflow-hidden ps-8
-                                transition-all duration-300
-                                ${isConnectOpen ? "max-h-64 mt-3" : "max-h-0"}
-                            `}
-                        >
-
-                            {/* Email */}
-                            <div className="flex flex-row gap-2">
-                                <FontAwesomeIcon
-                                    icon={faEnvelope}
-                                    className="
-                                        text-base text-accent/90
-                                    "
-                                />
-
-                                <span className="text-textMuted text-sm font-body">
-                                    adgolden301@gmail.com
-                                </span>
-                            </div>
-
-                            {/* Location */}
-                            <div className="flex flex-row gap-2">
-                                <FontAwesomeIcon
-                                    icon={faLocationDot}
-                                    className="
-                                        text-base text-accent/90
-                                    "
-                                />
-
-                                <span className="text-textMuted text-sm font-body">
-                                    United States, Missouri
-                                </span>
-                            </div>
-
-                            {/* Open Availability */}
-                            <div className="flex flex-row gap-2">
-                                <FontAwesomeIcon
-                                    icon={faCalendarDays}
-                                    className="
-                                        text-base text-accent/90
-                                    "
-                                />
-
-                                <span className="text-textMuted text-sm font-body">
-                                    Open to Opportunities
-                                </span>
                             </div>
 
                         </div>
 
                     </div>
-
                 </div>
 
                 {/* Horizontal Divider */}
-                        <div
-                            className={`
-                                relative w-full h-[2.5px] md:h-[2.5px] overflow-hidden
-                                transition-opacity duration-100
-                                mt-2 mb-2
-                            `}
-                        >
+                <div
+                    className={`
+                        relative w-full h-[2.5px] md:h-[2.5px] overflow-hidden
+                        transition-opacity duration-100
+                        mt-2 mb-2
+                        md:mt-10
+                    `}
+                >
 
-                            {/* Base Line */}
-                            <div className="absolute inset-0 bg-border/20" />
+                    {/* Base Line */}
+                    <div className="absolute inset-0 bg-border/20" />
 
-                            {/* Moving Shine */}
-                            <div
-                                className="
-                                    absolute top-0 left-[-30%]
-                                    h-full w-1/2
-                                    bg-gradient-to-r
-                                    from-transparent
-                                    via-accent/40
-                                    to-transparent
-                                    blur-[1px]
-                                    animate-[dividerSlide_2.5s_ease-in-out_infinite_alternate]
-                                    md:animate-[dividerSlide_4s_ease-in-out_infinite_alternate]
-                                "
-                            />
+                    {/* Moving Shine */}
+                    <div
+                        className="
+                            absolute top-0 left-[-30%]
+                            h-full w-1/2
+                            bg-gradient-to-r
+                            from-transparent
+                            via-accent/40
+                            to-transparent
+                            blur-[1px]
+                            animate-[dividerSlide_2.5s_ease-in-out_infinite_alternate]
+                            md:animate-[dividerSlide_4s_ease-in-out_infinite_alternate]
+                        "
+                    />
 
-                        </div>
+                </div>
 
                 {/* Row 2 - Copyright */}
                 <div className="
                     flex flex-col items-center
+                    md:flex-row md:justify-between md:px-6 md:py-2
+                    xl:px-12
                     "
                 >
                     <span className="

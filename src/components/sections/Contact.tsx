@@ -1,6 +1,8 @@
 "use client";
 import React, { useState  } from "react";
 import emailjs from "@emailjs/browser";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faPaperPlane } from "@fortawesome/free-solid-svg-icons";
 
 export default function Contact() {
 
@@ -623,23 +625,27 @@ export default function Contact() {
                                     type="submit"
                                     disabled={isSending || !isFormValid}
                                     className="
-                                        flex items-center justify-center gap-3
+                                        flex items-center justify-center gap-3 group
                                         py-4 px-6 rounded-2xl
                                         bg-highlight
                                         text-surface text-sm font-heading1 font-bold
-                                        hover:scale-[1.02] hover:bg-hover
-                                        transition-all duration-300
+                                        hover:scale-[1.02] hover:bg-hover/40 hover:text-primaryText
+                                        transition-all duration-500 ease-in-out
                                         shadow-lg shadow-accent/20
                                         disabled:opacity-50
                                         disabled:cursor-not-allowed
                                         md:text-base
                                     "
                                 >
-                                    <img
-                                        src="/Icons/send_sym.png"
-                                        alt="Send"
-                                        className="w-5 h-5
-                                            lg:w-6 lg:h-6
+                    
+
+                                    <FontAwesomeIcon
+                                        icon={faPaperPlane}
+                                        className="
+                                            text-surface text-lg
+                                            group-hover:text-primaryText
+                                            transition-all duration-500 ease-in-out
+                                            lg:text-xl
                                         "
                                     />
 
