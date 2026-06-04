@@ -174,8 +174,8 @@ body {
   }
   
   .nav-headers {
-    @apply text-primaryText text-sm font-heading1 font-bold uppercase
-    md:text-accent/90;
+    @apply text-primaryText text-xs font-heading1 font-bold uppercase
+    md:text-accent/90 md:text-sm;
   }
 
   .nav-links {

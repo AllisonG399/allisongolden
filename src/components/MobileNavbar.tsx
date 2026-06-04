@@ -56,7 +56,9 @@ export default function MobileNavbar() {
                         aria-label="Open menu" 
                         aria-expanded={isMenuOpen}
                         aria-controls="mobile-menu" 
-                        onClick={() => setIsMenuOpen(!isMenuOpen)}>
+                        type="button"
+                        onClick={() => setIsMenuOpen(!isMenuOpen)}
+                    >
                         <div className="relative w-6 h-6">
                             <span className={`absolute left-0 top-1/2 h-0.5 w-6 -translate-y-1/2 rounded-full bg-highlight transition-transform duration-300
                                 ${isMenuOpen ? "rotate-45" : "-translate-y-[-6px]"}
@@ -77,7 +79,9 @@ export default function MobileNavbar() {
 
         
             {/* Mobile Menu - a dropdown menu that appears when the hamburger button is clicked. It contains the same navigation links as the desktop navbar, styled as block elements with padding and rounded corners. The menu has a semi-transparent background and a blur effect, with a transition for smooth opening and closing. */}
-            <div className={`fixed inset-x-0 top-16 z-40 bg-surface/80 backdrop-blur-xl shadow-xl overflow-hidden rounded-b-3xl border-t border-border/50 transition-all duration-300 ${
+            <div 
+                id="mobile-menu"
+                className={`fixed inset-x-0 top-16 z-40 bg-surface/80 backdrop-blur-xl shadow-xl overflow-hidden rounded-b-3xl border-t border-border/50 transition-all duration-300 ${
                 isMenuOpen
                 ? "translate-y-0 opacity-100"
                 : "-translate-y-4 opacity-0 pointer-events-none"
@@ -105,7 +109,8 @@ export default function MobileNavbar() {
                     {/* Call-to-Action Button - "Get in touch" - styled as a block element with padding, rounded corners, and a shadow. It has a hover effect that changes the background color and slightly scales the button down, with a transition for smoothness. */}
                     <div className="w-full mt-2">
                         <a
-                        href=""
+                        href="#contact"
+                        aria-label="Get in touch"
                         className="group relative block w-full text-center py-3 px-6 rounded-2xl text-base font-semibold bg-highlight text-surface shadow-md transition-all font-heading1 duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:text-primaryText hover:bg-hover overflow-hidden"
                         >
                             <span className="wideShimmer"></span>

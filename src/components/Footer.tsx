@@ -48,8 +48,7 @@ export default function Footer() {
                                     src="favicon_96x96.png"
                                     alt="Allison Golden's Initials Logo"
                                     className="
-                                        w-[55px] h-[55px]
-                                        md:w-[45px] md:h-[45px]
+                                        w-[45px] h-[45px]
                                     "
                                 />
 
@@ -57,8 +56,8 @@ export default function Footer() {
                                     "
                                 >
                                     <span className="
-                                        text-primaryText text-xl font-heading2 font-bold uppercase
-                                    
+                                        text-primaryText text-lg font-heading2 font-bold uppercase
+                                        md:text-xl
                                         "
                                     >
                                         Allison Golden
@@ -69,14 +68,16 @@ export default function Footer() {
                                         "
                                     >
                                         <h1 className="
-                                            text-accent text-sm font-heading1 font-semibold uppercase
+                                            text-accent text-xs font-heading1 font-semibold uppercase
+                                            md:text-sm
                                             "
                                         >
                                             Aspiring
                                         </h1>
 
                                         <h1 className="
-                                            text-accent text-sm font-heading1 font-semibold uppercase
+                                            text-accent text-xs font-heading1 font-semibold uppercase
+                                            md:text-sm
                                             "
                                         >
                                             <TypeAnimation
@@ -160,9 +161,9 @@ export default function Footer() {
 
                                 {/* Description */}
                                 <span className="
-                                    text-textMuted text-sm font-body text-center
+                                    text-textMuted text-xs font-body text-center
                                     w-[70%] 
-                                    md:text-start md:w-[80%]
+                                    md:text-start md:w-[80%] md:text-sm
                                     "
                                 >
                                     Passionate about building impactful solutions through code, design, and problem-solving.
@@ -179,6 +180,7 @@ export default function Footer() {
                                         href="https://github.com/AllisonG399"
                                         target="_blank"
                                         rel="noopener noreferrer"
+                                        aria-label="Visit my Github Page"
                                         className="
                                             group
                                             transition-all duration-500 ease-in-out
@@ -199,6 +201,7 @@ export default function Footer() {
                                         href="https://www.linkedin.com/in/allison-golden301"
                                         target="_blank"
                                         rel="noopener noreferrer"
+                                        aria-label="Visit my LinkedIn Page"
                                         className="
                                             group
                                             transition-all duration-500 ease-in-out
@@ -217,6 +220,7 @@ export default function Footer() {
                                     {/* Email */}
                                     <a
                                         href="mailto:adgolden301@gmail.com"
+                                        aria-label="Send an Email"
                                         className="
                                             group
                                             transition-all duration-500 ease-in-out
@@ -236,6 +240,7 @@ export default function Footer() {
                                     <a
                                         href="/resume.pdf"
                                         download="Golden_Allison_Resume.pdf"
+                                        aria-label="Download my Resume"
                                         className="
                                             group
                                             transition-all duration-500 ease-in-out
@@ -289,7 +294,8 @@ export default function Footer() {
                                             <FontAwesomeIcon
                                                 icon={faBars}
                                                 className="
-                                                    text-lg text-highlight
+                                                    text-base text-highlight
+                                                    md:text-lg
                                                 "
                                             />
                                         </div>
@@ -438,7 +444,8 @@ export default function Footer() {
                                             <FontAwesomeIcon
                                                 icon={faBookOpen}
                                                 className="
-                                                    text-lg text-highlight
+                                                    text-base text-highlight
+                                                    md:text-lg
                                                 "
                                             />
                                         </div>
@@ -538,7 +545,8 @@ export default function Footer() {
                                             <FontAwesomeIcon
                                                 icon={faLocationArrow}
                                                 className="
-                                                    text-lg text-highlight
+                                                    text-base text-highlight
+                                                    md:text-lg
                                                 "
                                             />
                                         </div>
@@ -636,7 +644,7 @@ export default function Footer() {
                     className={`
                         relative w-full h-[2.5px] md:h-[2.5px] overflow-hidden
                         transition-opacity duration-100
-                        mt-2 mb-2
+                        mt-6 mb-2
                         md:mt-10
                     `}
                 >
