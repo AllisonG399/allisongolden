@@ -10,6 +10,7 @@ import TapHint from "../TapHint";
 
 export default function Hero() {
 
+    {/* Skills list for loop*/}
     const skills = useMemo(() => [
         { name: "Next.js", img: "/next-js.svg"},
         { name: "Kotlin", img: "/kotlin-2.svg"},
@@ -25,60 +26,121 @@ export default function Hero() {
         { name: "Node", img: "nodejs-icon.svg"}
     ], []);
 
+    {/* Loops through skills list */}
     const loopSkills = useMemo(() => [...skills, ...skills], [skills]);
-
 
     return (
 
         // Hero Section
-        <section id="hero" className="flex flex-col md:items-center md:justify-center min-h-screen md:mt-16 mt-24 cursor-default">
+        <section 
+            id="hero" 
+            className="
+                flex flex-col min-h-screen 
+                md:items-center md:justify-center mt-24 
+                cursor-default
+            "
+        >
             
             {/* Outer Container */}
-            <div className="px-2 md:px-4 w-full max-w-6xl">
+            <div className="
+                px-2 w-full max-w-6xl
+                md:px-4
+                "
+            >
 
                 {/* Rows Container */}
                 <div className="flex flex-col items-center gap-10 w-full">
 
                     {/* Row 1 - Introduction Container */}
                     <div className="flex flex-col items-start w-full">
-                        <span className="text-xl sm:text-2xl lg:text-3xl uppercase tracking-wide text-accent font-heading2 font-semibold">
+                        <span className="
+                            text-xl uppercase tracking-wide text-accent font-heading2 font-semibold
+                            sm:text-2xl
+                            lg:text-3xl
+                            "
+                        >
                             Hi, I'm Allison
                         </span>
 
                         <div className="flex flex-row items-start gap-2">
-                            <h1 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold text-primaryText font-heading1">I'm</h1>
+                            <h1 className="
+                                text-2xl font-bold text-primaryText font-heading1
+                                sm:text-3xl
+                                lg:text-4xl
+                                xl:text-5xl
+                                "
+                            >
+                                I'm
+                            </h1>
 
-                            <h1 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold text-primaryText font-heading1">
-                            <TypeAnimation
-                                sequence={[
-                                "a Web Developer.", 2000,
-                                "an Android Developer.", 2000,
-                                "a Software Engineer.", 2000,
-                                ]}
-                                speed={50}
-                                repeat={Infinity}
-                            />
+                            <h1 className="
+                                text-2xl font-bold text-primaryText font-heading1
+                                sm:text-3xl
+                                lg:text-4xl
+                                xl:text-5xl
+                                "
+                            >
+                                <TypeAnimation
+                                    sequence={[
+                                    "a Web Developer.", 2000,
+                                    "an Android Developer.", 2000,
+                                    "a Software Engineer.", 2000,
+                                    ]}
+                                    speed={50}
+                                    repeat={Infinity}
+                                />
                             </h1>
                         </div>
                     </div>
 
                     {/* Row 2 Container - 2 Columns */}
-                    <div className="flex flex-col items-center lg:items-start gap-4 lg:flex-row pr-0 pl-0 sm:pr-6 sm:pl-3 w-full">
+                    <div className="
+                        flex flex-col items-center 
+                        gap-4 pr-0 pl-0 w-full
+                        sm:pr-6 sm:pl-3
+                        md:pr-0 md:pl-0 md:items-start md:flex-row
+                        "
+                    >
 
 
                         {/* Column 1 - Image Card */}
-                        <div className="relative flex lg:flex-col flex-row items-center lg:items-start gap-4 group cursor-pointer">
+                        <div className="
+                            relative flex flex-row items-center gap-4 
+                            group cursor-pointer
+                            md:flex-col md:items-start
+                            "
+                        >
 
                             {/* Perspective Wrapper */}
-                            <div className="group perspective flex justify-center md:justify-start ">
+                            <div className="
+                                flex justify-center
+                                group perspective 
+                                md:justify-start
+                                "
+                            >
 
-                                <div className="relative w-48 h-64 sm:w-64 sm:h-80 md:w-72 md:h-96 lg:w-80 lg:h-[26rem]">
+                                <div className="
+                                    relative w-48 h-64 
+                                    sm:w-64 sm:h-80 
+                                    md:w-[14rem] md:h-[18rem]
+                                    lg:w-72 lg:h-96 
+                                    xl:w-80 xl:h-[26rem]
+                                    "
+                                >
 
                                     {/* Thickness Layer */}
-                                    <div className="thickness-layer" />
+                                    <div className="thickness-layer"/>
 
                                     {/* Main Card */}
-                                    <div className="card absolute inset-0 rounded-2xl overflow-hidden bg-surface border-2 border-neutral-100 transition-all duration-500 group-hover:border-none ease-in-out shadow-2xl shadow-primaryText/60 group-hover:shadow-accent group-hover:shadow-2xl/30 group-hover:ring-2 group-hover:ring-hover/50">
+                                    <div className="
+                                        card absolute inset-0 overflow-hidden 
+                                        rounded-2xl bg-surface 
+                                        border-2 border-neutral-100 
+                                        shadow-2xl shadow-primaryText/60
+                                        transition-all duration-500 
+                                        group-hover:border-none ease-in-out group-hover:shadow-accent group-hover:shadow-2xl/30 group-hover:ring-2 group-hover:ring-hover/50
+                                        "
+                                    >
 
                                         <Image
                                             src="/headshot.png"
@@ -96,29 +158,84 @@ export default function Hero() {
                                         <div className="shine" />
                                     </div>
 
-                                    <TapHint className="-translate-y-1/4 translate-x-1/4 md:hidden touch-none"/>
+                                    <TapHint className="
+                                        -translate-y-1/4 translate-x-1/4 touch-none
+                                        md:hidden
+                                        "
+                                    />
                                     
                                 </div>
                             </div>
 
                             {/* Links */}
-                            <div className="flex gap-4 items-center lg:justify-center flex-col lg:flex-row w-full lg:mt-2 cursor-pointer">
-                                <FontAwesomeIcon icon={faGithub} className="px-4 py-2 text-3xl text-highlight hover:text-hover hover:scale-125 transition-transform duration-300"/>
-                                <FontAwesomeIcon icon={faSquareLinkedin} className="px-4 py-2 text-3xl text-highlight hover:text-hover hover:scale-125 transition-transform duration-300"/>
-                                <FontAwesomeIcon icon={faDownload} className="px-4 py-2 text-3xl text-highlight hover:text-hover hover:scale-125 transition-transform duration-300"/>
+                            <div className="
+                                w-full flex flex-col items-center gap-4 cursor-pointer
+                                md:justify-between md:flex-row md:mt-2
+                                "
+                            >
+
+                                <FontAwesomeIcon 
+                                    icon={faGithub} 
+                                    className="
+                                        px-4 py-2 
+                                        text-3xl text-highlight 
+                                        hover:text-hover hover:scale-125 
+                                        transition-transform duration-300
+                                    "
+                                />
+
+                                <FontAwesomeIcon 
+                                    icon={faSquareLinkedin} 
+                                    className="
+                                        px-4 py-2 
+                                        text-3xl text-highlight 
+                                        hover:text-hover hover:scale-125 
+                                        transition-transform duration-300
+                                    "
+                                />
+
+                                <FontAwesomeIcon 
+                                    icon={faDownload} 
+                                    className="
+                                        px-4 py-2 
+                                        text-3xl text-highlight 
+                                        hover:text-hover hover:scale-125 
+                                        transition-transform duration-300
+                                    "
+                                />
                             </div>
                         </div>
 
                         {/* Column 2 - About Me Information */}
-                        <div className="relative flex flex-col w-full lg:w-3/4 rounded-2xl bg-surface mt-10 lg:ml-10 lg:mt-0 overflow-hidden border border-border/30">
+                        <div className="
+                            relative flex flex-col w-full mt-10 overflow-hidden 
+                            rounded-2xl bg-surface 
+                            border border-border/30
+                            md:mt-0
+                            lg:w-3/4 lg:ml-10
+                            "
+                        >
 
                             {/* Column 2 - Row 1 - Main 3 Card Container */}
                             <div className=" flex flex-col group overflow-hidden">
 
                                 {/* Hover to Read More */}
-                                <div className="w-full justify-center items-center hidden lg:flex py-4 group-hover:opacity-0 transition-opacity duration-300 ease-in-out">
+                                <div className="
+                                    w-full py-4 
+                                    justify-center items-center
+                                    group-hover:opacity-0 
+                                    transition-opacity duration-300 ease-in-out
+                                    hidden
+                                    md:flex
+                                    "
+                                >
 
-                                    <div className="bg-hover/40 relative inline-flex items-center px-4 py-2 rounded-full shadow-highlightGlow">
+                                    <div className="
+                                        relative inline-flex items-center 
+                                        px-4 py-2 rounded-full 
+                                        bg-hover/40 shadow-highlightGlow
+                                        "
+                                    >
                                         <span className="text-center font-semibold text-sm font-heading1 text-primaryText">
                                             Hover to read more
                                         </span>
@@ -126,32 +243,71 @@ export default function Hero() {
                                 </div>
 
                                 {/* Cards Container */}
-                                <div className="flex justify-center pt-4 pl-2 pr-2 lg:pt-0 overflow-visible lg:min-h-[200px]">
+                                <div className="
+                                    flex justify-center overflow-visible 
+                                    pt-4 pl-2 pr-2
+                                    md:max-h-[180px] md:pt-0
+                                    lg:min-h-[200px] lg:pt-0
+                                    "
+                                >
 
                                     {/* Card 1 */}
-                                    <div className="cursor-pointer card-container items-start z-10 pl-2 pr-4 transform -rotate-3 translate-y-2 lg:translate-y-1/2 lg:hover:translate-y-2 lg:transition-transform lg:duration-500 lg:ease-in-out">
+                                    <div className="
+                                        card-container cursor-pointer
+                                        items-start z-10 pl-2 pr-4 
+                                        transform -rotate-3 translate-y-2 
+                                        md:translate-y-1/2 md:hover:translate-y-2 md:transition-transform md:duration-500 md:ease-in-out
+                                        "
+                                    >
 
                                         {/* Title */}
-                                        <span className="text-left text-sm md:text-base font-heading2 font-semibold text-primaryText">
+                                        <span className="
+                                            text-left text-sm font-heading2 font-semibold text-primaryText
+                                            md:text-base
+                                            "
+                                        >
                                             Expertise 
                                         </span>
 
                                         {/* Description */}
-                                        <p className="text-left text-xs/3 md:text-sm font-body pt-2 text-textMuted pb-[5px]">
+                                        <p className="
+                                            pt-2 pb-[5px]
+                                            text-left text-xs/3 font-body text-textMuted
+                                            md:text-xs
+                                            lg:text-sm
+                                            "
+                                        >
                                             Focus on building high-performance systems with clean architecture and intuitive, user-first UI design.
                                         </p>
                                     </div>
 
                                     {/* Card 2 */}
-                                    <div className="cursor-pointer card-container items-center z-20 -mx-2 md:-mx-6 pl-1 pr-1 transform translate-y-1 lg:translate-y-1/4 lg:hover:translate-y-1 lg:transition-transform lg:duration-500 lg:ease-in-out">
+                                    <div className="
+                                        cursor-pointer card-container 
+                                        items-center z-20 -mx-2 pl-1 pr-1 
+                                        transform translate-y-1
+                                        md:-mx-6
+                                        md:translate-y-1/4 md:hover:translate-y-1 md:transition-transform md:duration-500 md:ease-in-out
+                                        "
+                                    >
 
                                         {/* Title */}
-                                        <span className="text-center text-sm md:text-base font-heading2 font-semibold text-primaryText">
+                                        <span className="
+                                            text-center text-sm font-heading2 font-semibold text-primaryText
+                                            md:text-base
+                                            "
+                                        >
                                             Education
                                         </span>
 
                                         {/* Description */}
-                                        <p className="text-center text-xs/3 md:text-sm font-body pt-2 text-textMuted pb-[5px]">
+                                        <p className="
+                                            pb-[5px] pt-2
+                                            text-center text-xs/3 font-body text-textMuted
+                                            md:text-xs
+                                            lg:text-sm
+                                            "
+                                        >
                                             Pennsylvania State University <br/> 
                                             Information Sciences and Technology (Application Developement) <br/>
                                             GPA: 3.84
@@ -159,15 +315,31 @@ export default function Hero() {
                                     </div>
 
                                     {/* Card 3 */}
-                                    <div className="cursor-pointer card-container items-end z-10 pl-4 pr-2 transform rotate-3 translate-y-2 lg:translate-y-1/2 lg:hover:translate-y-2 lg:transition-transform lg:duration-500 lg:ease-in-out">
+                                    <div className="
+                                        cursor-pointer card-container 
+                                        items-end z-10 pl-4 pr-2 
+                                        transform rotate-3 translate-y-2 
+                                        md:translate-y-1/2 md:hover:translate-y-2 md:transition-transform md:duration-500 md:ease-in-out
+                                        "
+                                    >
 
                                         {/* Title */}
-                                        <span className="text-right text-sm md:text-base font-heading2 font-semibold text-primaryText">
+                                        <span className="
+                                            text-right text-sm font-heading2 font-semibold text-primaryText
+                                            md:text-base
+                                            "
+                                        >
                                             Projects
                                         </span>
 
                                         {/* Description */}
-                                        <p className="text-right text-xs/3 md:text-sm font-body pt-2 text-textMuted pb-[5px]">
+                                        <p className="
+                                            pb-[5px] pt-2
+                                            text-right text-xs/3 font-body text-textMuted
+                                            md:text-xs
+                                            lg:text-sm
+                                            "
+                                        >
                                             5+ production applications built, including BoothBuddy, which increased operational profit by 50% within its first three months.
                                         </p>
                                     </div>
@@ -205,17 +377,27 @@ export default function Hero() {
                             </div>
 
                             {/* Column 2 - Row 3 - Description Container */}
-                            <div className="relative w-full p-3 bg-surface pt-6">
+                            <div className="relative w-full p-3 pt-6 bg-surface">
 
                                 {/* Header */}
-                                <span className="text-base md:text-xl font-heading2 font-bold text-primaryText">
+                                <span className="
+                                    text-base font-heading2 font-bold text-primaryText
+                                    md:text-lg
+                                    lg:text-xl
+                                    "
+                                >
                                     I build beyond the brief — turning simple tools into complete solutions.
                                 </span>
 
                                 <div className="h-0.5 w-1/4 bg-accent/50 rounded-full mt-2"/>
 
                                 {/* Body Text */}
-                                <p className="text-sm md:text-base font-body font-light pt-3 text-textMuted">
+                                <p className="
+                                    pt-3
+                                    text-sm font-body font-light text-textMuted
+                                    lg:text-base
+                                    "
+                                >
                                     I focus on solving real problems with thoughtful, user-first design and attention to detail. What starts as a minimal idea often evolves into something far more impactful — like BoothBuddy, 
                                     which grew from basic inventory tracking into a full booth management system with sales insights, pricing tools, and financial tracking. I do not just build features — I build systems that 
                                     actually help people succeed.
