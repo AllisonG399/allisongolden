@@ -27,7 +27,7 @@ export default function Footer() {
                     <div className="
                         flex flex-col w-full h-full 
                         md:flex-row md:items-start md:justify-around
-                        xl:max-w-[80%]
+                        2xl:max-w-[80%]
                         "
                     >
 

@@ -69,7 +69,7 @@ export default function Navbar() {
         >
 
             {/* Container for the navigation links */}
-            <div className="xl:max-w-[80%] mx-auto px-4 sm:px-6 h-16 flex justify-between items-center relative z-50">
+            <div className="2xl:max-w-[80%] mx-auto px-4 sm:px-6 h-16 flex justify-between items-center relative z-50">
 
                 {/*Main Navigation Link - "Meet Allison" */}
                 <a className="
@@ -77,7 +77,11 @@ export default function Navbar() {
                     "
                     href="#hero"
                 >
-                    <span className="text-xl font-bold tracking-tight text-primaryText font-heading1">
+                    <span className="
+                        text-xl font-bold tracking-tight text-primaryText font-heading1
+                        xl:text-2xl
+                        "
+                    >
                         Meet Allison
                     </span>
                     <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-hover transition-all duration-300 group-hover:w-full"/>
@@ -119,6 +123,7 @@ export default function Navbar() {
                         text-sm font-heading1 text-surface font-bold 
                         transform transition-all duration-300 
                         hover:scale-105 hover:-translate-y-0.5 hover:shadow-lg hover:text-primaryText
+                        xl:text-base
                         " 
                         href="#contact"
                     >

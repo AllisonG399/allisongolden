@@ -1,12 +1,13 @@
 "use client";
 import { TypeAnimation } from "react-type-animation";
 import Image from "next/image";
+import TapHint from "../TapHint";
 import { useMemo } from "react";
+import { motion } from "framer-motion";
 
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faGithub, faSquareLinkedin } from "@fortawesome/free-brands-svg-icons";
-import { faDownload } from "@fortawesome/free-solid-svg-icons";
-import TapHint from "../TapHint";
+import { faFileArrowDown } from "@fortawesome/free-solid-svg-icons";
 
 export default function Hero() {
 
@@ -29,10 +30,69 @@ export default function Hero() {
     {/* Loops through skills list */}
     const loopSkills = useMemo(() => [...skills, ...skills], [skills]);
 
+    const container = {
+        hidden: {},
+        show: {
+            transition: {
+            staggerChildren: 0.12,
+            delayChildren: 0.2,
+            },
+        },
+    };
+    const textContainer = {
+        hidden: {},
+        show: {
+            transition: {
+            staggerChildren: 0.1,
+            delayChildren: 0.2,
+            },
+        },
+    };
+    const mediaContainer = {
+        hidden: {},
+        show: {
+            transition: {
+            delayChildren: 0.4,
+            staggerChildren: 0.08,
+            },
+        },
+    };
+    const bottomContainer = {
+        hidden: {},
+        show: {
+            transition: {
+            delayChildren: 0.8,
+            staggerChildren: 0.1,
+            },
+        },
+    };
+    const item = {
+        hidden: {
+            opacity: 0,
+            y: 16,
+        },
+        show: {
+            opacity: 1,
+            y: 0,
+            transition: {
+            duration: 0.65,
+            ease: [0.22, 1, 0.36, 1] as const,
+            },
+        },
+    };
+    const iconItem = {
+        hidden: { opacity: 0, y: 10 },
+        show: { opacity: 1, y: 0 },
+    };
+
     return (
 
         // Hero Section
-        <section 
+        <motion.section 
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, amount: 0.25 }}
+            variants={container}
             id="hero" 
             className="
                 flex flex-col min-h-screen 
@@ -52,17 +112,29 @@ export default function Hero() {
                 <div className="flex flex-col items-center gap-10 w-full">
 
                     {/* Row 1 - Introduction Container */}
-                    <div className="flex flex-col items-start w-full">
-                        <span className="
-                            text-xl uppercase tracking-wide text-accent font-heading2 font-semibold
-                            sm:text-2xl
-                            lg:text-3xl
+                    <motion.div
+                        variants={textContainer}
+                        className="
+                            flex flex-col items-start w-full
+                        "
+                    >
+                        <motion.span variants={item}
+                            className="
+                                text-xl uppercase tracking-wide text-accent font-heading2 font-semibold
+                                sm:text-2xl
+                                lg:text-3xl
+                                xl:text-4xl
                             "
                         >
                             Hi, I'm Allison
-                        </span>
+                        </motion.span>
 
-                        <div className="flex flex-row items-start gap-2">
+                        <motion.div variants={item}
+                            className="
+                                flex flex-row items-start gap-2
+                                xl:mt-4
+                            "
+                        >
                             <h1 className="
                                 text-2xl font-bold text-primaryText font-heading1
                                 sm:text-3xl
@@ -73,12 +145,17 @@ export default function Hero() {
                                 I'm
                             </h1>
 
+                            <span className="sr-only">
+                                a Web Developer, Android Developer, and Software Engineer
+                            </span>
+
                             <h1 className="
                                 text-2xl font-bold text-primaryText font-heading1
                                 sm:text-3xl
                                 lg:text-4xl
                                 xl:text-5xl
                                 "
+                                aria-hidden="true"
                             >
                                 <TypeAnimation
                                     sequence={[
@@ -90,8 +167,8 @@ export default function Hero() {
                                     repeat={Infinity}
                                 />
                             </h1>
-                        </div>
-                    </div>
+                        </motion.div>
+                    </motion.div>
 
                     {/* Row 2 Container - 2 Columns */}
                     <div className="
@@ -104,18 +181,22 @@ export default function Hero() {
 
 
                         {/* Column 1 - Image Card */}
-                        <div className="
-                            relative flex flex-row items-center gap-4 
-                            group cursor-pointer
-                            md:flex-col md:items-start
+                        <motion.div
+                            variants={mediaContainer} 
+                            className="
+                                relative flex flex-row items-center gap-4 
+                                group cursor-pointer
+                                md:flex-col md:items-start
                             "
                         >
 
                             {/* Perspective Wrapper */}
-                            <div className="
-                                flex justify-center
-                                group perspective 
-                                md:justify-start
+                            <motion.div 
+                                variants={item}
+                                className="
+                                    flex justify-center
+                                    group perspective 
+                                    md:justify-start
                                 "
                             >
 
@@ -144,18 +225,18 @@ export default function Hero() {
 
                                         <Image
                                             src="/headshot.png"
-                                            alt="Allison" 
+                                            alt="Professional headshot of Allison Golden" 
                                             fill
                                             className="object-cover grayscale img "
                                             priority
                                         />
 
                                         {/* Overlays */}
-                                        <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent" />
-                                        <div className="absolute inset-0 bg-gradient-to-br from-white/5 via-transparent to-black/5" />
+                                        <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent" aria-hidden="true" />
+                                        <div className="absolute inset-0 bg-gradient-to-br from-white/5 via-transparent to-black/5" aria-hidden="true"/>
 
                                         {/* Shine */}
-                                        <div className="shine" />
+                                        <div className="shine" aria-hidden="true"/>
                                     </div>
 
                                     <TapHint className="
@@ -165,54 +246,89 @@ export default function Hero() {
                                     />
                                     
                                 </div>
-                            </div>
+                            </motion.div>
 
                             {/* Links */}
                             <div className="
                                 w-full flex flex-col items-center gap-4 cursor-pointer
                                 md:justify-between md:flex-row md:mt-2
+                                lg:mt-4
                                 "
                             >
 
-                                <FontAwesomeIcon 
-                                    icon={faGithub} 
-                                    className="
-                                        px-4 py-2 
-                                        text-3xl text-highlight 
-                                        hover:text-hover hover:scale-125 
-                                        transition-transform duration-300
-                                    "
-                                />
+                                {/* Github */}
+                                <motion.a
+                                    variants={iconItem}
+                                    href="https://github.com/AllisonG399"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label="Visit my Github Page (opens in a new tab)"
+                                >
+                                    <FontAwesomeIcon 
+                                        icon={faGithub} 
+                                        className="
+                                            px-4 py-2 
+                                            text-3xl text-highlight 
+                                            [@media(hover:hover)]:hover:text-hover
+                                            [@media(hover:hover)]:hover:scale-125
+                                            transition-all duration-300
+                                            xl:text-4xl
+                                        "
+                                    />
+                                </motion.a>
 
-                                <FontAwesomeIcon 
-                                    icon={faSquareLinkedin} 
-                                    className="
-                                        px-4 py-2 
-                                        text-3xl text-highlight 
-                                        hover:text-hover hover:scale-125 
-                                        transition-transform duration-300
-                                    "
-                                />
+                                {/* LinkedIn */}
+                                <motion.a
+                                    variants={iconItem}
+                                    href="https://www.linkedin.com/in/allison-golden301"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label="Visit my LinkedIn Page (opens in a new tab)"
+                                >
+                                    <FontAwesomeIcon 
+                                        icon={faSquareLinkedin} 
+                                        className="
+                                            px-4 py-2 
+                                            text-3xl text-highlight 
+                                            [@media(hover:hover)]:hover:text-hover
+                                            [@media(hover:hover)]:hover:scale-125
+                                            transition-all duration-300
+                                            xl:text-4xl
+                                        "
+                                    />
+                                </motion.a>
 
-                                <FontAwesomeIcon 
-                                    icon={faDownload} 
-                                    className="
-                                        px-4 py-2 
-                                        text-3xl text-highlight 
-                                        hover:text-hover hover:scale-125 
-                                        transition-transform duration-300
-                                    "
-                                />
+                                {/* Resume */}
+                                <motion.a
+                                    variants={iconItem}
+                                    href="/resume.pdf"
+                                    download="Golden_Allison_Resume.pdf"
+                                    aria-label="Download my Resume"
+                                >
+                                    <FontAwesomeIcon 
+                                        icon={faFileArrowDown} 
+                                        className="
+                                            px-4 py-2 
+                                            text-3xl text-highlight 
+                                            [@media(hover:hover)]:hover:text-hover
+                                            [@media(hover:hover)]:hover:scale-125
+                                            transition-all duration-300
+                                            xl:text-4xl
+                                        "
+                                    />
+                                </motion.a>
                             </div>
-                        </div>
+                        </motion.div>
 
                         {/* Column 2 - About Me Information */}
-                        <div className="
-                            relative flex flex-col w-full mt-10 overflow-hidden 
-                            rounded-2xl bg-surface 
-                            border border-border/30
-                            md:mt-0
-                            lg:w-3/4 lg:ml-10
+                        <motion.div 
+                            variants={bottomContainer}
+                            className="
+                                relative flex flex-col w-full mt-10 overflow-hidden 
+                                rounded-2xl bg-surface 
+                                border border-border/30
+                                md:mt-0
+                                lg:w-3/4 lg:ml-10
                             "
                         >
 
@@ -264,6 +380,7 @@ export default function Hero() {
                                         <span className="
                                             text-left text-sm font-heading2 font-semibold text-primaryText
                                             md:text-base
+                                            xl:text-lg
                                             "
                                         >
                                             Expertise 
@@ -295,6 +412,7 @@ export default function Hero() {
                                         <span className="
                                             text-center text-sm font-heading2 font-semibold text-primaryText
                                             md:text-base
+                                            xl:text-lg
                                             "
                                         >
                                             Education
@@ -327,6 +445,7 @@ export default function Hero() {
                                         <span className="
                                             text-right text-sm font-heading2 font-semibold text-primaryText
                                             md:text-base
+                                            xl:text-lg
                                             "
                                         >
                                             Projects
@@ -347,11 +466,11 @@ export default function Hero() {
                             </div>
 
                             {/* Column 2 - Row 2 - Skills Container */}
-                            <div className="relative w-full py-2 bg-surface border-y border-border/30 overflow-hidden">
+                            <div className="relative w-full py-2 bg-surface border-y border-border/30 overflow-hidden" aria-hidden="true">
 
                                 {/* Fade Edges */}
-                                <div className="absolute left-0 top-0 bottom-0 w-10 bg-gradient-to-r from-(--card) to-transparent z-10" />
-                                <div className="absolute right-0 top-0 bottom-0 w-10 bg-gradient-to-l from-(--card) to-transparent z-10" />
+                                <div className="absolute left-0 top-0 bottom-0 w-10 bg-gradient-to-r from-(--card) to-transparent z-10"/>
+                                <div className="absolute right-0 top-0 bottom-0 w-10 bg-gradient-to-l from-(--card) to-transparent z-10"/>
                                 <div className="absolute right-0 top-0 bottom-0 w-3/4 bg-gradient-to-l from-accent/30 to-transparent z-10"/>
 
                                 {/* Loop through skills */}
@@ -395,7 +514,8 @@ export default function Hero() {
                                 <p className="
                                     pt-3
                                     text-sm font-body font-light text-textMuted
-                                    lg:text-base
+                                    md:text-base
+                                    xl:text-lg
                                     "
                                 >
                                     I focus on solving real problems with thoughtful, user-first design and attention to detail. What starts as a minimal idea often evolves into something far more impactful — like BoothBuddy, 
@@ -403,14 +523,14 @@ export default function Hero() {
                                     actually help people succeed.
                                 </p>
                             </div>
-                        </div>
+                        </motion.div>
                     </div>
 
                     {/* Row 3 - Mouse Scroll Hint */}
                     <div className="flex flex-col items-center justify-center w-full pt-10">
                         <Image
                             src="/mouseIcon.png"
-                            alt="Computer Mouse" 
+                            alt="Scroll down to view more content" 
                             width="16"
                             height="16"
                             className=""
@@ -426,6 +546,6 @@ export default function Hero() {
                     </div>
                 </div>
             </div>
-        </section>
+        </motion.section>
     );
 }
