@@ -344,7 +344,7 @@ export default function Hero() {
                         <motion.div 
                             initial="hidden"
                             whileInView="show"
-                            viewport={{ once: true, amount: 0.3 }}
+                            viewport={{ once: true, amount: 0.15 }}
                             variants={bottomContainer}
                             className="
                                 relative flex flex-col w-full mt-10 overflow-hidden 
