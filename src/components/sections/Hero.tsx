@@ -3,7 +3,7 @@ import { TypeAnimation } from "react-type-animation";
 import Image from "next/image";
 import TapHint from "../TapHint";
 import { useMemo } from "react";
-import { motion } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faGithub, faSquareLinkedin } from "@fortawesome/free-brands-svg-icons";
@@ -58,11 +58,16 @@ export default function Hero() {
         },
     };
     const bottomContainer = {
-        hidden: {},
+        hidden: {
+            opacity: 0,
+        },
         show: {
+            opacity: 1,
             transition: {
-            delayChildren: 0.8,
-            staggerChildren: 0.1,
+            duration: 1.5,
+            ease: [0.22, 1, 0.36, 1] as const,
+            delayChildren: 0.2,
+            staggerChildren: 0.3,
             },
         },
     };
@@ -84,6 +89,22 @@ export default function Hero() {
         hidden: { opacity: 0, y: 10 },
         show: { opacity: 1, y: 0 },
     };
+    const icon = {
+        hidden: {
+            opacity: 0,
+            y: 30,
+        },
+        show: {
+            opacity: 1,
+            y: 0,
+            transition: {
+                duration: 1.3,
+                type: "spring" as const,
+                stiffness: 80,
+                damping: 12,
+            },
+        },
+    }
 
     return (
 
@@ -92,7 +113,6 @@ export default function Hero() {
             initial="hidden"
             whileInView="show"
             viewport={{ once: true, amount: 0.25 }}
-            variants={container}
             id="hero" 
             className="
                 flex flex-col min-h-screen 
@@ -322,6 +342,9 @@ export default function Hero() {
 
                         {/* Column 2 - About Me Information */}
                         <motion.div 
+                            initial="hidden"
+                            whileInView="show"
+                            viewport={{ once: true, amount: 0.3 }}
                             variants={bottomContainer}
                             className="
                                 relative flex flex-col w-full mt-10 overflow-hidden 
@@ -333,7 +356,10 @@ export default function Hero() {
                         >
 
                             {/* Column 2 - Row 1 - Main 3 Card Container */}
-                            <div className=" flex flex-col group overflow-hidden">
+                            <motion.div 
+                                variants={iconItem}
+                                className=" flex flex-col group overflow-hidden"
+                            >
 
                                 {/* Hover to Read More */}
                                 <div className="
@@ -463,10 +489,14 @@ export default function Hero() {
                                         </p>
                                     </div>
                                 </div>
-                            </div>
+                            </motion.div>
 
                             {/* Column 2 - Row 2 - Skills Container */}
-                            <div className="relative w-full py-2 bg-surface border-y border-border/30 overflow-hidden" aria-hidden="true">
+                            <motion.div
+                                variants={iconItem} 
+                                className="relative w-full py-2 bg-surface border-y border-border/30 overflow-hidden" 
+                                aria-hidden="true"
+                            >
 
                                 {/* Fade Edges */}
                                 <div className="absolute left-0 top-0 bottom-0 w-10 bg-gradient-to-r from-(--card) to-transparent z-10"/>
@@ -493,10 +523,13 @@ export default function Hero() {
                                         ))}
                                     </div>
                                 </div>
-                            </div>
+                            </motion.div>
 
                             {/* Column 2 - Row 3 - Description Container */}
-                            <div className="relative w-full p-3 pt-6 bg-surface">
+                            <motion.div 
+                                variants={iconItem}
+                                className="relative w-full p-3 pt-6 bg-surface"
+                            >
 
                                 {/* Header */}
                                 <span className="
@@ -522,12 +555,18 @@ export default function Hero() {
                                     which grew from basic inventory tracking into a full booth management system with sales insights, pricing tools, and financial tracking. I do not just build features — I build systems that 
                                     actually help people succeed.
                                 </p>
-                            </div>
+                            </motion.div>
                         </motion.div>
                     </div>
 
                     {/* Row 3 - Mouse Scroll Hint */}
-                    <div className="flex flex-col items-center justify-center w-full pt-10">
+                    <motion.div 
+                        variants={icon}
+                        initial="hidden"
+                        whileInView="show"
+                        viewport={{ once: true, amount: 0.2 }}
+                        className="flex flex-col items-center justify-center w-full pt-10"
+                    >
                         <Image
                             src="/mouseIcon.png"
                             alt="Scroll down to view more content" 
@@ -543,7 +582,7 @@ export default function Hero() {
                             <div className="h-[7px] w-[7px] rounded-full bg-accent/50 opacity-flow delay-200" style={{ animationDelay: "0.3s" }}/>
                             <div className="h-[7px] w-[7px] rounded-full bg-accent/30 opacity-flow delay-300" style={{ animationDelay: "0.45s" }}/>
                         </div>
-                    </div>
+                    </motion.div>
                 </div>
             </div>
         </motion.section>
