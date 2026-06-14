@@ -3,7 +3,7 @@ import { TypeAnimation } from "react-type-animation";
 import Image from "next/image";
 import TapHint from "../TapHint";
 import { useMemo } from "react";
-import { motion, type Variants } from "framer-motion";
+import { motion } from "framer-motion";
 
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faGithub, faSquareLinkedin } from "@fortawesome/free-brands-svg-icons";
@@ -30,15 +30,7 @@ export default function Hero() {
     {/* Loops through skills list */}
     const loopSkills = useMemo(() => [...skills, ...skills], [skills]);
 
-    const container = {
-        hidden: {},
-        show: {
-            transition: {
-            staggerChildren: 0.12,
-            delayChildren: 0.2,
-            },
-        },
-    };
+    {/* Motion for framer-motion */}
     const textContainer = {
         hidden: {},
         show: {
@@ -115,8 +107,9 @@ export default function Hero() {
             viewport={{ once: true, amount: 0.25 }}
             id="hero" 
             className="
-                flex flex-col min-h-screen 
-                md:items-center md:justify-center mt-24 
+                flex flex-col min-h-screen mt-24 
+                md:items-center md:justify-center
+                2xl:mt-0
                 cursor-default
             "
         >
@@ -138,7 +131,7 @@ export default function Hero() {
                             flex flex-col items-start w-full
                         "
                     >
-                        <motion.span variants={item}
+                        <motion.h1 variants={item}
                             className="
                                 text-xl uppercase tracking-wide text-accent font-heading2 font-semibold
                                 sm:text-2xl
@@ -147,7 +140,7 @@ export default function Hero() {
                             "
                         >
                             Hi, I'm Allison
-                        </motion.span>
+                        </motion.h1>
 
                         <motion.div variants={item}
                             className="
@@ -155,7 +148,7 @@ export default function Hero() {
                                 xl:mt-4
                             "
                         >
-                            <h1 className="
+                            <span className="
                                 text-2xl font-bold text-primaryText font-heading1
                                 sm:text-3xl
                                 lg:text-4xl
@@ -163,7 +156,7 @@ export default function Hero() {
                                 "
                             >
                                 I'm
-                            </h1>
+                            </span>
 
                             <span className="sr-only">
                                 a Web Developer, Android Developer, and Software Engineer

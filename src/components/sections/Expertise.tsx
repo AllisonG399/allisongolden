@@ -4,6 +4,7 @@ import { useMemo } from "react";
 
 export default function Expertise() {
 
+    {/* Front End Skills */}
     const frontEnd = useMemo(() => [
         { name: "React" },
         { name: "Next.js" },
@@ -17,12 +18,14 @@ export default function Expertise() {
         
     ], []);
 
+    {/* Back End Skills */}
     const backEnd = useMemo(() => [
         { name: "Node.js" },
         { name: "Express" },
         { name: "RESTful APIs" },
     ], []);
 
+    {/* Mobile Development Skills */}
     const mobileDev = useMemo(() => [
         { name: "Kotlin" },
         { name: "Java" },
@@ -32,12 +35,14 @@ export default function Expertise() {
         { name: "Room (SQLite ORM)" },
     ], []);
 
+    {/* Database Skills*/}
     const database = useMemo(() => [
         { name: "MongoDB" },
         { name: "MySQL" },
         { name: "SQLite" },
     ], []);
 
+    {/* Architecture Skills */}
     const architecture = useMemo(() => [
         { name: "MVVM" },
         { name: "Clean Architecture" },
@@ -46,6 +51,7 @@ export default function Expertise() {
         { name: "Agile Development" },
     ], []);
 
+    {/* Tools */}
     const tools = useMemo(() => [
         { name: "Git" },
         { name: "GitHub" },
@@ -57,10 +63,20 @@ export default function Expertise() {
     return (
 
         // Expertise Section
-        <section id="expertise" className="flex flex-col md:items-center md:justify-center min-h-screen md:mt-16 mt-24 cursor-default">
+        <section 
+            id="expertise" 
+            className="
+                flex flex-col items-center
+                mt-24 cursor-default
+            "
+        >
 
             {/* Outer Container */}
-            <div className="px-2 md:px-4 w-full max-w-6xl">
+            <div className="
+                px-2 w-full max-w-6xl
+                md:px-4
+                "
+            >
 
                 {/* Rows Container */}
                 <div className="flex flex-col items-center gap-10 w-full">
@@ -70,166 +86,264 @@ export default function Expertise() {
 
                         {/* Header Divider */}
                         <div className="flex flex-row items-center">
-                            <div className="h-0.5 w-10 bg-accent/50 rounded-full"/>
-                            <span className="text-textMuted font-heading1 text-base md:text-lg lg:text-xl uppercase pl-4">Capabilities</span>
+                            <div className="h-0.5 w-10 bg-accent/50 rounded-full" aria-hidden="true"/>
+                            <h3 className="
+                                pl-4
+                                text-textMuted font-heading1 text-base uppercase
+                                md:text-lg 
+                                lg:text-xl
+                                "
+                            >
+                                Capabilities
+                            </h3>
                         </div>
 
                         {/* Header */}
-                        <span className="text-primaryText font-heading2 text-4xl md:text-5xl lg:text-6xl  font-bold mt-2">
+                        <h2 className="
+                            mt-2
+                            text-primaryText font-heading2 text-4xl font-bold
+                            md:text-5xl 
+                            lg:text-6xl
+                            "
+                        >
                             Expertise
-                        </span>
+                        </h2>
                     </div>
 
                     {/* Row 2 - At a Glance */}
-                    <div className="w-full bg-surface px-6 py-6 rounded-2xl shadow-lg shadow-accent/10 border border-border/20">
-                        <span className="font-heading1 text-primaryText font-bold text-base md:text-xl lg:text-2xl uppercase">At a Glance</span>
+                    <div className="
+                        w-full px-6 py-6 
+                        bg-surface rounded-2xl 
+                        shadow-lg shadow-accent/10 
+                        border border-border/20
+                        "
+                    >
+                        <h4 className="
+                            font-heading1 text-primaryText font-bold text-base uppercase
+                            md:text-xl 
+                            lg:text-2xl
+                            "
+                        >
+                            At a Glance
+                        </h4>
 
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-2 pt-3">
+                        <div className="
+                            grid grid-cols-1 gap-2 pt-3 
+                            md:grid-cols-3
+                            "
+                        >
 
                             {/* Item 1 */}
                             <div className="at-a-glance-card ">
-                                <span className="font-heading2 text-primaryText font-bold text-2xl md:text-3xl">3+</span>
-                                <span className="font-body text-textMuted uppercase text-sm md:text-base">Years building web and mobile applications</span>
+                                <span className="
+                                    font-heading2 text-primaryText font-bold text-2xl 
+                                    md:text-3xl
+                                    "
+                                >
+                                    3+
+                                </span>
+
+                                <span className="
+                                    font-body text-textMuted uppercase text-sm 
+                                    md:text-base
+                                    "
+                                >
+                                    Years building web and mobile applications
+                                </span>
                             </div>
 
                             {/* Item 2 */}
                             <div className="at-a-glance-card">
-                                <span className="font-heading2 text-primaryText font-bold text-2xl md:text-3xl">1+</span>
-                                <span className="font-body text-textMuted uppercase text-sm md:text-base">Real world systems developed</span>
+                                <span className="
+                                    font-heading2 text-primaryText font-bold text-2xl 
+                                    md:text-3xl
+                                    "
+                                >
+                                    1+
+                                </span>
+
+                                <span className="
+                                    font-body text-textMuted uppercase text-sm 
+                                    md:text-base
+                                    "
+                                >
+                                    Real world systems developed
+                                </span>
                             </div>
 
                             {/* Item 3 */}
                             <div className="at-a-glance-card">
-                                <span className="font-heading2 text-primaryText font-bold text-2xl md:text-3xl">10+</span>
-                                <span className="font-body text-textMuted uppercase text-sm md:text-base">Key features shipped</span>
+                                <span className="
+                                    font-heading2 text-primaryText font-bold text-2xl 
+                                    md:text-3xl
+                                    "
+                                >
+                                    10+
+                                </span>
+
+                                <span className="
+                                    font-body text-textMuted uppercase text-sm 
+                                    md:text-base
+                                    "
+                                >
+                                    Key features shipped
+                                </span>
                             </div>
                         </div>
                     </div>
 
                     {/* Row 3 - Core Stack */}
-                    <div className="w-full bg-surface px-6 py-6 rounded-2xl shadow-lg shadow-accent/10 border border-border/20">
+                    <div className="
+                        w-full px-6 py-6
+                        bg-surface rounded-2xl 
+                        shadow-lg shadow-accent/10 
+                        border border-border/20
+                        "
+                    >
 
-                        <span className="font-heading1 text-primaryText font-bold text-base md:text-xl lg:text-2xl uppercase">Core stack</span>
+                        <h4 className="
+                            font-heading1 text-primaryText font-bold text-base uppercase
+                            md:text-xl 
+                            lg:text-2xl
+                            "
+                        >
+                            Core stack
+                        </h4>
 
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 pt-3">
+                        <div className="
+                            grid grid-cols-1 gap-4 pt-3
+                            md:grid-cols-2 
+                            lg:grid-cols-3
+                            "
+                        >
 
                             {/* Item 1 - Frontend*/}
                             <div className="core-stack-card group">
-                                <span className="core-stack-title">Frontend</span>
+                                <h5 className="core-stack-title">Frontend</h5>
 
                                 {/* Front End Tech Pill */}
-                                <div className="core-stack-content">
+                                <ul className="core-stack-content">
                                     {frontEnd.map((tech) => (
-                                        <div
-                                        key={tech.name}
-                                        className="core-stack-pill group-hover:bg-surface  transition-colors duration-300 ease-in-out"
+                                        <li
+                                            key={tech.name}
+                                            className="
+                                                core-stack-pill 
+                                                group-hover:bg-surface 
+                                                transition-colors duration-300 ease-in-out
+                                            "
                                         >
-                                            <span className="">
-                                                {tech.name}
-                                            </span>
-                                        </div>
+                                            {tech.name}
+                                        </li>
                                     ))}
-                                </div>
+                                </ul>
                             </div>
 
                             {/* Item 2 - Backend*/}
                             <div className="core-stack-card group">
-                                <span className="core-stack-title">Backend</span>
+                                <h5 className="core-stack-title">Backend</h5>
 
                                 {/* Back End Tech Pill */}
-                                <div className="core-stack-content">
+                                <ul className="core-stack-content">
                                     {backEnd.map((tech) => (
-                                        <div
-                                        key={tech.name}
-                                        className="core-stack-pill group-hover:bg-surface  transition-colors duration-300 ease-in-out"
+                                        <li
+                                            key={tech.name}
+                                            className="
+                                                core-stack-pill 
+                                                group-hover:bg-surface  
+                                                transition-colors duration-300 ease-in-out
+                                            "
                                         >
-                                            <span className="">
-                                                {tech.name}
-                                            </span>
-                                        </div>
+                                            {tech.name}
+                                        </li>
                                     ))}
-                                </div>
+                                </ul>
                             </div>
 
                             {/* Item 3 - Mobile Dev */}
                             <div className="core-stack-card group">
-                                <span className="core-stack-title">Mobile</span>
+                                <h5 className="core-stack-title">Mobile</h5>
 
                                 {/* Mobile Development Tech Pill */}
-                                <div className="core-stack-content">
+                                <ul className="core-stack-content">
                                     {mobileDev.map((tech) => (
-                                        <div
-                                        key={tech.name}
-                                        className="core-stack-pill group-hover:bg-surface  transition-colors duration-300 ease-in-out"
+                                        <li
+                                            key={tech.name}
+                                            className="
+                                                core-stack-pill 
+                                                group-hover:bg-surface  
+                                                transition-colors duration-300 ease-in-out
+                                            "
                                         >
-                                            <span className="">
-                                                {tech.name}
-                                            </span>
-                                        </div>
+                                            {tech.name}
+                                        </li>
                                     ))}
-                                </div>
+                                </ul>
                             </div>
 
                             {/* Item 4 - Database */}
                             <div className="core-stack-card group">
-                                <span className="core-stack-title">Database</span>
+                                <h5 className="core-stack-title">Database</h5>
 
                                 {/* Database Tech Pill */}
-                                <div className="core-stack-content">
+                                <ul className="core-stack-content">
                                     {database.map((tech) => (
-                                        <div
-                                        key={tech.name}
-                                        className="core-stack-pill group-hover:bg-surface  transition-colors duration-300 ease-in-out"
+                                        <li
+                                            key={tech.name}
+                                            className="
+                                                core-stack-pill 
+                                                group-hover:bg-surface  
+                                                transition-colors duration-300 ease-in-out
+                                            "
                                         >
-                                            <span className="">
-                                                {tech.name}
-                                            </span>
-                                        </div>
+                                            {tech.name}
+                                        </li>
                                     ))}
-                                </div>
+                                </ul>
                             </div>
 
                             {/* Item 5 - Architecture */}
                             <div className="core-stack-card group">
-                                <span className="core-stack-title">Architecture</span>
+                                <h5 className="core-stack-title">Architecture</h5>
 
                                 {/* Architecture Tech Pill */}
-                                <div className="core-stack-content">
+                                <ul className="core-stack-content">
                                     {architecture.map((tech) => (
-                                        <div
-                                        key={tech.name}
-                                        className="core-stack-pill group-hover:bg-surface  transition-colors duration-300 ease-in-out"
+                                        <li
+                                            key={tech.name}
+                                            className="
+                                                core-stack-pill 
+                                                group-hover:bg-surface  
+                                                transition-colors duration-300 ease-in-out
+                                            "
                                         >
-                                            <span className="">
-                                                {tech.name}
-                                            </span>
-                                        </div>
+                                            {tech.name}
+                                        </li>
                                     ))}
-                                </div>
+                                </ul>
                             </div>
 
                             {/* Item 6 - Tools */}
                             <div className="core-stack-card group">
-                                <span className="core-stack-title">Tools</span>
+                                <h5 className="core-stack-title">Tools</h5>
 
                                 {/* Tools Tech Pill */}
-                                <div className="core-stack-content">
+                                <ul className="core-stack-content">
                                     {tools.map((tech) => (
-                                        <div
-                                        key={tech.name}
-                                        className="core-stack-pill group-hover:bg-surface  transition-colors duration-300 ease-in-out"
+                                        <li
+                                            key={tech.name}
+                                            className="
+                                                core-stack-pill 
+                                                group-hover:bg-surface  
+                                                transition-colors duration-300 ease-in-out
+                                            "
                                         >
-                                            <span className="">
-                                                {tech.name}
-                                            </span>
-                                        </div>
+                                            {tech.name}
+                                        </li>
                                     ))}
-                                </div>
+                                </ul>
                             </div>
-
                         </div>
                     </div>
-
                 </div>
             </div>
         </section>
