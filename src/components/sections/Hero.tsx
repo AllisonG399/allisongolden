@@ -96,7 +96,7 @@ export default function Hero() {
                 damping: 12,
             },
         },
-    }
+    };
 
     return (
 

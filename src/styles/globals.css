@@ -28,6 +28,47 @@ body {
 
 @layer components {
 
+  /* H2 */
+  .section-header{
+    @apply mt-2
+    text-primaryText font-heading2 font-bold text-3xl
+    md:text-4xl
+    lg:text-5xl
+    2xl:text-6xl
+  }
+
+  /* H3 */
+  .section-subheader{
+    @apply pl-4
+    text-textMuted font-heading1 uppercase text-base
+    md:text-xl
+    xl:text-2xl
+    2xl:text-3xl
+  }
+
+  /* H4 */
+  .card-header{
+    @apply font-heading1 text-primaryText font-bold text-lg
+    md:text-xl
+    lg:text-2xl
+  }
+
+  /* H5 */
+  .card-section-header {
+    @apply font-heading1 text-textMuted font-bold uppercase text-sm
+    md:text-base
+    xl:text-lg
+  }
+
+  /* Non-Clickable Pill */
+  .pill-noClick {
+    @apply py-1 px-3 rounded-full cursor-default
+    bg-hover/5 border border-border/20
+    font-body text-textMuted text-xs
+    sm:text-sm
+    md:text-base
+  }
+
   /* Navbar */
   .nav-pill {
     @apply relative inline-flex h-8 items-center justify-center rounded-full px-4 

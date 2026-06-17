@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
+import { motion } from "framer-motion";
 
 export default function Expertise() {
 
@@ -60,10 +61,67 @@ export default function Expertise() {
         { name: "VS Code" },
     ], []);
 
+    {/* Motion for framer-motion */}
+    const headerContainer = {
+        hidden: {},
+        show: {
+            transition: {
+                delayChildren: 0.3,
+                staggerChildren: 0.2,
+            },
+        },
+    };
+
+    const item = {
+        hidden: {
+            opacity: 0,
+            y: 10,
+        },
+        show: {
+            opacity: 1,
+            y:0,
+            transition: {
+                duration: 0.65,
+                ease: [0.22, 1, 0.36, 1] as const,
+            },
+        },
+    };
+
+    const atAGlanceContainer = {
+        hidden: {
+            opacity: 0,
+        },
+        show: {
+            opacity: 1,
+            transition: {
+                delayChildren: 0.5,
+                staggerChildren: 0.4,
+            },
+        },
+    };
+
+    const contItem = {
+        hidden: {
+            opacity: 0,
+            y: 10,
+        },
+        show: {
+            opacity: 1,
+            y: 0,
+            transition: {
+                duration: 0.1,
+                ease: [0.22, 1, 0.36, 1] as const,
+            },
+        },
+    };
+
     return (
 
         // Expertise Section
-        <section 
+        <motion.section 
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, amount:0.25 }}
             id="expertise" 
             className="
                 flex flex-col items-center
@@ -82,59 +140,77 @@ export default function Expertise() {
                 <div className="flex flex-col items-center gap-10 w-full">
 
                     {/* Row 1 - Header */}
-                    <div className="flex flex-col items-start w-full">
+                    <motion.div 
+                        variants={headerContainer}
+                        initial="hidden"
+                        whileInView="show"
+                        viewport={{ once: true, amount: 0.2 }}
+                        className="flex flex-col items-start w-full"
+                    >
 
                         {/* Header Divider */}
-                        <div className="flex flex-row items-center">
+                        <motion.div
+                            variants={item} 
+                            className="flex flex-row items-center"
+                        >
                             <div className="h-0.5 w-10 bg-accent/50 rounded-full" aria-hidden="true"/>
                             <h3 className="
-                                pl-4
-                                text-textMuted font-heading1 text-base uppercase
-                                md:text-lg 
-                                lg:text-xl
+                                section-subheader
                                 "
                             >
                                 Capabilities
                             </h3>
-                        </div>
+                        </motion.div>
 
                         {/* Header */}
-                        <h2 className="
-                            mt-2
-                            text-primaryText font-heading2 text-4xl font-bold
-                            md:text-5xl 
-                            lg:text-6xl
-                            "
+                        <motion.h2 
+                            variants={item}
+                            className="section-header"
                         >
                             Expertise
-                        </h2>
-                    </div>
+                        </motion.h2>
+                    </motion.div>
 
                     {/* Row 2 - At a Glance */}
-                    <div className="
-                        w-full px-6 py-6 
-                        bg-surface rounded-2xl 
-                        shadow-lg shadow-accent/10 
-                        border border-border/20
+                    <motion.div 
+                        variants={atAGlanceContainer}
+                        initial="hidden"
+                        whileInView="show"
+                        viewport={{ once: true, amount: 0.2 }}
+                        className="
+                            w-full px-6 py-6 
+                            bg-surface rounded-2xl 
+                            shadow-lg shadow-accent/10 
+                            border border-border/20
                         "
                     >
-                        <h4 className="
-                            font-heading1 text-primaryText font-bold text-base uppercase
-                            md:text-xl 
-                            lg:text-2xl
+                        <motion.h4 
+                            variants={item}
+                            className="
+                                card-header
                             "
                         >
                             At a Glance
-                        </h4>
+                        </motion.h4>
 
-                        <div className="
-                            grid grid-cols-1 gap-2 pt-3 
-                            md:grid-cols-3
+                        <motion.div 
+                            variants={atAGlanceContainer}
+                            initial="hidden"
+                            whileInView="show"
+                            viewport={{ once: true, amount: 0.2 }}
+                            className="
+                                grid grid-cols-1 gap-2 pt-3 
+                                md:grid-cols-3
                             "
                         >
 
                             {/* Item 1 */}
-                            <div className="at-a-glance-card ">
+                            <motion.div
+                                variants={item} 
+                                className="
+                                    at-a-glance-card 
+                                "
+                            >
                                 <span className="
                                     font-heading2 text-primaryText font-bold text-2xl 
                                     md:text-3xl
@@ -150,10 +226,15 @@ export default function Expertise() {
                                 >
                                     Years building web and mobile applications
                                 </span>
-                            </div>
+                            </motion.div>
 
                             {/* Item 2 */}
-                            <div className="at-a-glance-card">
+                            <motion.div 
+                                variants={item}
+                                className="
+                                    at-a-glance-card
+                                "
+                            >
                                 <span className="
                                     font-heading2 text-primaryText font-bold text-2xl 
                                     md:text-3xl
@@ -169,10 +250,15 @@ export default function Expertise() {
                                 >
                                     Real world systems developed
                                 </span>
-                            </div>
+                            </motion.div>
 
                             {/* Item 3 */}
-                            <div className="at-a-glance-card">
+                            <motion.div 
+                                variants={item}
+                                className="
+                                    at-a-glance-card
+                                "
+                            >
                                 <span className="
                                     font-heading2 text-primaryText font-bold text-2xl 
                                     md:text-3xl
@@ -188,27 +274,35 @@ export default function Expertise() {
                                 >
                                     Key features shipped
                                 </span>
-                            </div>
-                        </div>
-                    </div>
+                            </motion.div>
+                        </motion.div>
+                    </motion.div>
 
                     {/* Row 3 - Core Stack */}
-                    <div className="
-                        w-full px-6 py-6
-                        bg-surface rounded-2xl 
-                        shadow-lg shadow-accent/10 
-                        border border-border/20
+                    <motion.div 
+                        variants={item}
+                        initial="hidden"
+                        whileInView="show"
+                        viewport={{ once: true, amount: 0.1 }}
+                        className="
+                            w-full px-6 py-6
+                            bg-surface rounded-2xl 
+                            shadow-lg shadow-accent/10 
+                            border border-border/20
                         "
                     >
 
-                        <h4 className="
-                            font-heading1 text-primaryText font-bold text-base uppercase
-                            md:text-xl 
-                            lg:text-2xl
+                        <motion.h4 
+                            variants={item}
+                            initial="hidden"
+                            whileInView="show"
+                            viewport={{ once: true, amount: 0.2 }}
+                            className="
+                                card-header
                             "
                         >
                             Core stack
-                        </h4>
+                        </motion.h4>
 
                         <div className="
                             grid grid-cols-1 gap-4 pt-3
@@ -218,8 +312,16 @@ export default function Expertise() {
                         >
 
                             {/* Item 1 - Frontend*/}
-                            <div className="core-stack-card group">
-                                <h5 className="core-stack-title">Frontend</h5>
+                            <motion.div 
+                                variants={contItem}
+                                initial="hidden"
+                                whileInView="show"
+                                viewport={{ once: true, amount: 0.5 }}
+                                className="
+                                    core-stack-card group
+                                "
+                            >
+                                <h5 className="card-section-header mb-3">Frontend</h5>
 
                                 {/* Front End Tech Pill */}
                                 <ul className="core-stack-content">
@@ -227,7 +329,7 @@ export default function Expertise() {
                                         <li
                                             key={tech.name}
                                             className="
-                                                core-stack-pill 
+                                                pill-noClick 
                                                 group-hover:bg-surface 
                                                 transition-colors duration-300 ease-in-out
                                             "
@@ -236,11 +338,19 @@ export default function Expertise() {
                                         </li>
                                     ))}
                                 </ul>
-                            </div>
+                            </motion.div>
 
                             {/* Item 2 - Backend*/}
-                            <div className="core-stack-card group">
-                                <h5 className="core-stack-title">Backend</h5>
+                            <motion.div
+                                variants={contItem}
+                                initial="hidden"
+                                whileInView="show"
+                                viewport={{ once: true, amount: 0.5 }} 
+                                className="
+                                    core-stack-card group
+                                "
+                            >
+                                <h5 className="card-section-header mb-3">Backend</h5>
 
                                 {/* Back End Tech Pill */}
                                 <ul className="core-stack-content">
@@ -248,7 +358,7 @@ export default function Expertise() {
                                         <li
                                             key={tech.name}
                                             className="
-                                                core-stack-pill 
+                                                pill-noClick
                                                 group-hover:bg-surface  
                                                 transition-colors duration-300 ease-in-out
                                             "
@@ -257,11 +367,19 @@ export default function Expertise() {
                                         </li>
                                     ))}
                                 </ul>
-                            </div>
+                            </motion.div>
 
                             {/* Item 3 - Mobile Dev */}
-                            <div className="core-stack-card group">
-                                <h5 className="core-stack-title">Mobile</h5>
+                            <motion.div 
+                                variants={contItem}
+                                initial="hidden"
+                                whileInView="show"
+                                viewport={{ once: true, amount: 0.5 }}
+                                className="
+                                    core-stack-card group
+                                "
+                            >
+                                <h5 className="card-section-header mb-3">Mobile</h5>
 
                                 {/* Mobile Development Tech Pill */}
                                 <ul className="core-stack-content">
@@ -269,7 +387,7 @@ export default function Expertise() {
                                         <li
                                             key={tech.name}
                                             className="
-                                                core-stack-pill 
+                                                pill-noClick
                                                 group-hover:bg-surface  
                                                 transition-colors duration-300 ease-in-out
                                             "
@@ -278,11 +396,19 @@ export default function Expertise() {
                                         </li>
                                     ))}
                                 </ul>
-                            </div>
+                            </motion.div>
 
                             {/* Item 4 - Database */}
-                            <div className="core-stack-card group">
-                                <h5 className="core-stack-title">Database</h5>
+                            <motion.div 
+                                variants={contItem}
+                                initial="hidden"
+                                whileInView="show"
+                                viewport={{ once: true, amount: 0.5 }}
+                                className="
+                                    core-stack-card group
+                                "
+                            >
+                                <h5 className="card-section-header mb-3">Database</h5>
 
                                 {/* Database Tech Pill */}
                                 <ul className="core-stack-content">
@@ -290,7 +416,7 @@ export default function Expertise() {
                                         <li
                                             key={tech.name}
                                             className="
-                                                core-stack-pill 
+                                                pill-noClick
                                                 group-hover:bg-surface  
                                                 transition-colors duration-300 ease-in-out
                                             "
@@ -299,11 +425,19 @@ export default function Expertise() {
                                         </li>
                                     ))}
                                 </ul>
-                            </div>
+                            </motion.div>
 
                             {/* Item 5 - Architecture */}
-                            <div className="core-stack-card group">
-                                <h5 className="core-stack-title">Architecture</h5>
+                            <motion.div 
+                                variants={contItem}
+                                initial="hidden"
+                                whileInView="show"
+                                viewport={{ once: true, amount: 0.5 }}
+                                className="
+                                    core-stack-card group
+                                "
+                            >
+                                <h5 className="card-section-header mb-3">Architecture</h5>
 
                                 {/* Architecture Tech Pill */}
                                 <ul className="core-stack-content">
@@ -311,7 +445,7 @@ export default function Expertise() {
                                         <li
                                             key={tech.name}
                                             className="
-                                                core-stack-pill 
+                                                pill-noClick 
                                                 group-hover:bg-surface  
                                                 transition-colors duration-300 ease-in-out
                                             "
@@ -320,11 +454,19 @@ export default function Expertise() {
                                         </li>
                                     ))}
                                 </ul>
-                            </div>
+                            </motion.div>
 
                             {/* Item 6 - Tools */}
-                            <div className="core-stack-card group">
-                                <h5 className="core-stack-title">Tools</h5>
+                            <motion.div 
+                                variants={contItem}
+                                initial="hidden"
+                                whileInView="show"
+                                viewport={{ once: true, amount: 0.5 }}
+                                className="
+                                    core-stack-card group
+                                "
+                            >
+                                <h5 className="card-section-header mb-3">Tools</h5>
 
                                 {/* Tools Tech Pill */}
                                 <ul className="core-stack-content">
@@ -332,7 +474,7 @@ export default function Expertise() {
                                         <li
                                             key={tech.name}
                                             className="
-                                                core-stack-pill 
+                                                pill-noClick
                                                 group-hover:bg-surface  
                                                 transition-colors duration-300 ease-in-out
                                             "
@@ -341,11 +483,11 @@ export default function Expertise() {
                                         </li>
                                     ))}
                                 </ul>
-                            </div>
+                            </motion.div>
                         </div>
-                    </div>
+                    </motion.div>
                 </div>
             </div>
-        </section>
+        </motion.section>
     );
 }
