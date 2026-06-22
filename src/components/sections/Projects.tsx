@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState, useEffect } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faGithub } from "@fortawesome/free-brands-svg-icons";
 import { useMemo } from "react";
 
 export default function Projects() {
 
+    {/* BoothBuddy Tech Stack */}
     const boothBuddyTech = [
         { name: "Kotlin" },
         { name: "XML" },
@@ -14,6 +15,7 @@ export default function Projects() {
         { name: "test"}
     ];
 
+    {/* Love Letter Tech Stack */}
     const loveLetterTech = [
         { name: "JavaScript" },
         { name: "HTML" },
@@ -26,8 +28,8 @@ export default function Projects() {
         { name: "Animation systems"}
     ];
 
+    {/* Handle opening the project card */}
     const [openProjectId, setOpenProjectId] = useState<Set<string>>(new Set());
-
     const handleToggle = (id: string) => {
         setOpenProjectId(prev => {
             const next = new Set(prev);
@@ -42,9 +44,10 @@ export default function Projects() {
         });
     };
     
+    {/* Handle opening the video for the project */}
     const [activeVideo, setActiveVideo] = useState<string | null>(null);
 
-
+    {/* Project details */}
     const projects = useMemo(() => [
         {
             id: "boothbuddy",
@@ -92,15 +95,38 @@ export default function Projects() {
 
     ], []);
 
-    
+    {/* Escape key handler to close video */}
+    useEffect(() => {
+        const handleEscape = (e: KeyboardEvent) => {
+            if (e.key === "Escape") {
+                setActiveVideo(null);
+            }
+        };
+
+        window.addEventListener("keydown", handleEscape);
+
+        return () =>
+            window.removeEventListener("keydown", handleEscape);
+    }, []);    
 
     return (
 
         // Projects Section
-        <section id="projects" className="flex flex-col md:items-center md:justify-center min-h-screen md:mt-16 mt-24 cursor-default">
+        <section 
+            id="projects" 
+            className="
+                flex flex-col items-center
+                mt-24 cursor-default
+            "
+        >
 
             {/* Outer Container */}
-            <div className="px-2 md:px-4 w-full max-w-6xl">
+            <div 
+                className="
+                    px-2 w-full max-w-6xl
+                    md:px-4
+                "
+            >
 
                 {/* Rows Container */}
                 <div className="flex flex-col items-center gap-10 w-full">
@@ -110,14 +136,22 @@ export default function Projects() {
 
                         {/* Header Divider */}
                         <div className="flex flex-row items-center">
-                            <div className="h-0.5 w-10 bg-accent/50 rounded-full"/>
-                            <span className="text-textMuted font-heading1 text-base md:text-lg lg:text-xl uppercase pl-4">Experience</span>
+                            <div className="h-0.5 w-10 bg-accent/50 rounded-full" aria-hidden="true"/>
+                            <h3 
+                                className="
+                                    section-subheader
+                                "
+                            >
+                                Experience
+                            </h3>
                         </div>
 
                         {/* Header */}
-                        <span className="text-primaryText font-heading2 text-4xl md:text-5xl lg:text-6xl  font-bold mt-2">
+                        <h2 
+                            className="section-header"
+                        >
                             Projects
-                        </span>
+                        </h2>
                     </div>
 
                     {/* Projects */}
@@ -130,20 +164,44 @@ export default function Projects() {
                             <div 
                                 key={project.id}
                                 id={project.id}
-                                className={`group w-full bg-surface rounded-2xl border border-border/30 transition-all duration-500 ease-in-out overflow-hidden mb-4 
-                                ${isOpen ? "max-h-[2000px] shadow-2xl shadow-hover/60" : "h-[275px] sm:h-[200px] md:h-[250px] shadow-lg shadow-accent/10 hover:border-hover/60"}
+                                className={`
+                                    group w-full mb-4 overflow-hidden 
+                                    bg-surface rounded-2xl border border-border/30 
+                                    transition-all duration-500 ease-in-out 
+                                    ${isOpen 
+                                        ? "max-h-[2000px] shadow-2xl shadow-hover/60" 
+                                        : `h-[275px] shadow-lg shadow-accent/10 
+                                            hover:border-hover/60 
+                                            sm:h-[200px] 
+                                            md:h-[250px]
+                                        `
+                                    }
                                 `}
                             >
 
                                 <button
+                                    type="button"
                                     onClick={() => handleToggle(project.id)}
-                                    className="w-full p-5 flex items-start cursor-pointer gap-3"
+                                    aria-expanded={isOpen}
+                                    aria-controls={`${project.id}-content`}
+                                    aria-label={`${project.name} project details`}
+                                    className="
+                                        w-full p-5 cursor-pointer 
+                                        flex items-start gap-3
+                                    "
                                 >
 
                                     {/* Column 1 - Indicator Dot */}
                                     <div
-                                        className={`w-[15px] h-[15px] mt-1 rounded-full lg:group-hover:bg-highlight/100 transition-colors duration-300 ease-in-out
-                                        ${isOpen ? "bg-highlight/100" : "bg-highlight/50"}
+                                        aria-hidden="true"
+                                        className={`
+                                            w-[15px] h-[15px] mt-1 rounded-full 
+                                            transition-colors duration-300 ease-in-out
+                                            lg:group-hover:bg-highlight/100 
+                                            ${isOpen 
+                                                ? "bg-highlight/100" 
+                                                : "bg-highlight/50"
+                                            }
                                         `}
                                     />
 
@@ -152,90 +210,130 @@ export default function Projects() {
 
                                         {/* Title */}
                                         <div className="flex flex-row gap-2 items-center">
-                                            <span className="text-left font-heading1 text-primaryText font-bold text-base md:text-xl lg:text-2xl whitespace-nowrawp flex-shrink-0">
+
+                                            {/* Project Name */}
+                                            <h4 className="
+                                                whitespace-nowrawp flex-shrink-0
+                                                text-left font-heading1 text-primaryText font-bold text-base 
+                                                md:text-xl 
+                                                lg:text-2xl
+                                                "
+                                            >
                                                 {project.name}
-                                            </span>
+                                            </h4>
 
                                             <div className="h-0.5 w-5 bg-accent/50 rounded-full flex-shrink-0"/>
 
-                                            <span className="font-body uppercase text-textMuted text-xs md:text-base lg:text-lg flex-wrap">
+                                            {/* Project Type */}
+                                            <h5 className="
+                                                flex-wrap
+                                                font-body uppercase text-textMuted text-xs 
+                                                md:text-base 
+                                                lg:text-lg
+                                                "
+                                            >
                                                 {project.type}
-                                            </span>
+                                            </h5>
                                         </div>
 
-                                        
                                         {/* Row 2 - Purpose, Tech, & Hidden Content (Achievements & Video) - Small: Column - Md: Row */}
-                                        <div className="flex flex-col md:flex-row md:gap-3 md:w-100">
-
+                                        <div className="
+                                            flex flex-col 
+                                            md:flex-row md:gap-3 md:w-100
+                                            "
+                                        >
 
                                             {/* Small: Row 1 - Md: Column 1 */}
                                             <div className="flex flex-col md:w-1/2">
 
                                                 {/* Purpose */}
-                                                <p className={`text-left text-sm text-textMuted font-body mt-2 lg:text-base md:pt-2
-                                                    ${isOpen ? "md:text-base" : "md:text-sm" }
+                                                <p 
+                                                    className={`
+                                                        mt-2
+                                                        text-left text-sm text-textMuted font-body 
+                                                        md:pt-2
+                                                        lg:text-base
+                                                        ${isOpen 
+                                                            ? "md:text-base" 
+                                                            : "md:text-sm" 
+                                                        }
                                                     `}
                                                 >
                                                     {isOpen ? project.detail : project.detailShort}
                                                 </p>
 
                                                 {/* Tech Stack */}
-                                                <div className={`transition-all duration-300 ease-in-out flex flex-row gap-2 mt-2 md:pt-4 
-                                                    ${isOpen ? "opacity-0 -translate-y-2 pointer-events-none" : "opacity-100 translate-y-0"}
+                                                <ul
+                                                    className={`
+                                                        flex flex-row gap-2 mt-2
+                                                        transition-all duration-300 ease-in-out 
+                                                        md:pt-4 
+                                                        ${isOpen 
+                                                            ? "opacity-0 -translate-y-2 pointer-events-none" 
+                                                            : "opacity-100 translate-y-0"
+                                                        }
                                                     `}
                                                 >
 
                                                     {project.skills.slice(0, 3).map((tech) => (
-                                                        <div
+                                                        <li
                                                         key={tech.name}
                                                         className="tech-pill"
                                                         >
-                                                            <span className="">
-                                                                {tech.name}
-                                                            </span>
-                                                        </div>
+                                                            {tech.name}
+                                                        </li>
                                                     ))}
 
                                                     {project.skills.length > 3 && (
-                                                        <div className="tech-pill text-textMuted">
+                                                        <li className="tech-pill text-textMuted">
                                                         +{project.skills.length - 3}
-                                                        </div>
+                                                        </li>
                                                     )}
-                                                </div>
+                                                </ul>
 
                                                 {/* Hidden Content - Row 3 - Achievements - Shown on Expansion */}
-                                                <div className={`transition-all duration-300 ease-in-out
-                                                    ${isOpen ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-2 pointer-events-none"}
+                                                <div 
+                                                    className={`
+                                                        transition-all duration-300 ease-in-out
+                                                        ${isOpen 
+                                                            ? "opacity-100 translate-y-0" 
+                                                            : "opacity-0 -translate-y-2 pointer-events-none"
+                                                        }
                                                     `}
                                                 >
 
-
-
                                                     {/* Achievements */}
                                                     <div className="mt-2">
-                                                        <span className="uppercase font-medium text-textMuted text-sm font-heading1 md:text-base lg:text-lg">
+                                                        <h5 className="
+                                                            uppercase font-medium text-textMuted text-sm font-heading1 
+                                                            md:text-base 
+                                                            lg:text-lg
+                                                            "
+                                                        >
                                                             Key Achievements
-                                                        </span>
+                                                        </h5>
 
                                                         {project.achievements.map((item) => (
                                                             <div
                                                             key={item.id}
                                                             className="flex flex-row mt-1"
                                                             >
-                                                                <div className="h-[10px] w-[10px] rounded-full bg-accent/70 mt-[5px] mr-[6px]"/>
+                                                                <div className="h-[10px] w-[10px] mt-[5px] mr-[6px] rounded-full bg-accent/70"/>
 
-                                                                <p className="flex-1 text-sm text-textMuted font-body md:text-base">
+                                                                <p className="
+                                                                    flex-1 
+                                                                    text-sm text-textMuted font-body 
+                                                                    md:text-base
+                                                                    "
+                                                                >
                                                                     {item.desc}
                                                                 </p>
                                                             </div>
                                                         ))}
                                                     </div>
-
-
-
                                                 </div>
 
-                                                {/* Hidden Content - Row 4 - Photo/Video only visible on SM */}
+                                                {/* Hidden Content - Row 4 - Photo/Video only visible on small screens */}
                                                 {isOpen && (
                                                     <div
                                                         className="mt-4 flex justify-center md:hidden"
@@ -247,37 +345,44 @@ export default function Projects() {
                                                             }}
                                                         >
 
-
                                                             <img
                                                                 src={project.photo}
-                                                                alt={project.name}
-                                                                className="h-[200px] rounded-lg object-cover border border-border/30 p-2"
+                                                                alt={`Image of the ${project.name} application`}
+                                                                className="
+                                                                    h-[200px] p-2 rounded-lg object-cover 
+                                                                    border border-border/30
+                                                                "
                                                             />
-
 
                                                             {/* Play icon */}
                                                             <div className="absolute inset-0 flex items-center justify-center">
                                                                 <img
                                                                     src={"/play_icon.png"}
-                                                                    alt={"video play symbol"}
-                                                                    className="bg-highlight/70 rounded-xl px-2 py-2 h-10 shadow-lg shadow-cardDark/60  hover:bg-hover/90 hover:scale-125 hover:shadow-highlightGlow"
+                                                                    alt={""}
+                                                                    aria-hidden="true"
+                                                                    className="
+                                                                        px-2 py-2 h-10 
+                                                                        bg-highlight/70 rounded-xl
+                                                                        shadow-lg shadow-cardDark/60  
+                                                                        hover:bg-hover/90 hover:scale-125 hover:shadow-highlightGlow
+                                                                    "
                                                                 />
                                                             </div>
                                                         </div>
                                                     </div>
                                                 )}
-
                                             </div>
-
-
-
-
 
                                             {/* Small: Row 2 - (Closed - Hidden & Active - Visible) - Md: Column 2 - Photo (on close) & Video (on active) */}
                                             <div
                                                 className={`
-                                                    flex justify-center items-stretch w-full md:w-1/2 h-full items-center
-                                                    ${!isOpen ? "hidden md:flex" : "flex"}
+                                                    w-full h-full
+                                                    flex justify-center items-stretch items-center
+                                                    md:w-1/2
+                                                    ${!isOpen 
+                                                        ? "hidden md:flex" 
+                                                        : "flex"
+                                                    }
                                                 `}
                                             >
 
@@ -289,10 +394,12 @@ export default function Projects() {
                                                         <img
                                                             src={project.photo}
                                                             alt={project.name}
-                                                            className="h-full max-h-[200px] md:max-h-[180px] w-auto object-contain rounded-lg border border-border/30 p-2"
+                                                            className="
+                                                                h-full max-h-[200px] w-auto p-2 object-contain 
+                                                                rounded-lg border border-border/30
+                                                                md:max-h-[180px]
+                                                            "
                                                         />
-
-                                
                                                     </div>
                                                 )}
 
@@ -301,52 +408,67 @@ export default function Projects() {
                                                     <div
                                                         className="hidden md:flex justify-center items-center h-100"
                                                     >
-                                                        <div className="relative inline-block cursor-pointer h-100"
+                                                        <div 
                                                             onClick={(e) => {
                                                                 e.stopPropagation();
                                                                 setActiveVideo(project.video);
                                                             }}
+                                                            aria-label={`Play ${project.name} demo video`}
+                                                            className="relative inline-block cursor-pointer h-100"
                                                         >
-
 
                                                             <img
                                                                 src={project.photo}
                                                                 alt={project.name}
-                                                                className="h-full object-contain rounded-lg border border-border/30 p-2 md:max-h-[400px] lg:max-h-[450px]"
+                                                                className="
+                                                                    h-full object-contain p-2 
+                                                                    rounded-lg border border-border/30
+                                                                    md:max-h-[400px] 
+                                                                    lg:max-h-[450px]
+                                                                "
                                                             />
-
 
                                                             {/* Play icon */}
                                                             <div className="absolute inset-0 flex items-center justify-center">
                                                                 <img
                                                                     src={"/play_icon.png"}
                                                                     alt={"play video symbol"}
-                                                                    className="bg-highlight/70 rounded-xl px-2 py-2 h-10 shadow-lg shadow-cardDark/60  hover:bg-hover/90 hover:scale-125 hover:shadow-highlightGlow transition-all transition-color duration-300 ease-in-out
-                                                                            md:h-[80px] md:w-[80px] md:px-4 md:py-4"
+                                                                    className="
+                                                                        px-2 py-2 h-10 
+                                                                        bg-highlight/70 rounded-xl
+                                                                        shadow-lg shadow-cardDark/60  
+                                                                        hover:bg-hover/90 hover:scale-125 hover:shadow-highlightGlow 
+                                                                        transition-all transition-color duration-300 ease-in-out
+                                                                        md:h-[80px] md:w-[80px] md:px-4 md:py-4
+                                                                    "
                                                                 />
                                                             </div>
                                                         </div>
                                                     </div>
                                                 )}
                                             </div>
-
-
-
-
                                         </div>
 
-
-
                                         {/* Hidden Content - Row 4 - Tech Stack & Button - Shown on Expansion */}
-                                        <div className={`transition-all duration-300 ease-in-out
-                                            ${isOpen ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-2 pointer-events-none"}
+                                        <div 
+                                            className={`
+                                                transition-all duration-300 ease-in-out
+                                                ${isOpen 
+                                                    ? "opacity-100 translate-y-0" 
+                                                    : "opacity-0 -translate-y-2 pointer-events-none"
+                                                }
                                             `}
                                         >
 
                                             {/* Full Tech Stack */}
                                             <div className="mt-5">
                                                 <div className="h-[1px] w-100 bg-accent/50 rounded-full mb-2"/>
-                                                <span className="uppercase font-medium text-textMuted text-sm font-heading1  md:text-base lg:text-lg">
+                                                <span className="
+                                                    uppercase font-medium text-textMuted text-sm font-heading1 
+                                                    md:text-base 
+                                                    lg:text-lg
+                                                    "
+                                                >
                                                     Tech Stack
                                                 </span>
 
@@ -370,9 +492,21 @@ export default function Projects() {
                                                     href={project.link}
                                                     target="_blank"
                                                     rel="noopener noreferrer"
-                                                    className="inline-flex items-center gap-2 px-6 py-1 bg-highlight text-white rounded-full transition-all transition-color duration-300 ease-in-out hover:bg-hover hover:scale-125 shadow-md shadow-accent/50 hover:shadow-highlightGlow "
+                                                    className="
+                                                        px-6 py-1
+                                                        inline-flex items-center gap-2 
+                                                        bg-highlight rounded-full 
+                                                        text-white
+                                                        shadow-md shadow-accent/50 
+                                                        transition-all transition-color duration-300 ease-in-out
+                                                        hover:shadow-highlightGlow hover:bg-hover hover:scale-125
+                                                    "
                                                 >
-                                                    <FontAwesomeIcon icon={faGithub} className="scale-125"/>
+                                                    <FontAwesomeIcon 
+                                                        icon={faGithub} 
+                                                        className="scale-125"
+                                                    />
+
                                                     <span className="uppercase text-surface font-heading1 text-md">
                                                         View
                                                     </span>
@@ -386,10 +520,18 @@ export default function Projects() {
 
                                     {/* Column 3 - Down Arrow*/}
                                     <svg
-                                        className={`w-5 h-5 text-highlight transition-transform duration-300 
-                                            md:w-7 md:h-7 lg:w-8 lg:h-8
-                                            ${isOpen ? "rotate-180" : ""
-                                        }`}
+                                        aria-hidden="true"
+                                        className={`
+                                            w-5 h-5 
+                                            text-highlight 
+                                            transition-transform duration-300 
+                                            md:w-7 md:h-7 
+                                            lg:w-8 lg:h-8
+                                            ${isOpen 
+                                                ? "rotate-180" 
+                                                : ""
+                                            }
+                                        `}
                                         fill="none"
                                         viewBox="0 0 24 24"
                                         stroke="currentColor"
@@ -401,11 +543,6 @@ export default function Projects() {
                                             d="M19 9l-7 7-7-7"
                                         />
                                     </svg>
-
-
-                            
-                        
-
                                 </button>
                             </div>
                         )
@@ -413,7 +550,11 @@ export default function Projects() {
 
                     {activeVideo && (
                         <div
-                            className="fixed inset-0 bg-black/80 flex items-center justify-center z-50"
+                            className="
+                                fixed inset-0 z-50 
+                                bg-black/80
+                                flex items-center justify-center
+                            "
                             onClick={() => setActiveVideo(null)}
                         >
                             <div className="w-[90%] max-w-4xl flex justify-center">
@@ -431,7 +572,11 @@ export default function Projects() {
 
                                     {/* Close button aligned to video */}
                                     <button
-                                        className="absolute top-2 right-2 text-white text-xl font-bold bg-highlight/70 rounded-full px-2"
+                                        className="
+                                            absolute top-2 right-2 px-2
+                                            bg-highlight/70 rounded-full
+                                            text-white text-xl font-bold
+                                        "
                                         onClick={(e) => {
                                             e.stopPropagation();
                                             setActiveVideo(null);
@@ -439,17 +584,12 @@ export default function Projects() {
                                     >
                                         ✕
                                     </button>
-
                                 </div>
                             </div>
                         </div>
                     )}
-
-                
-
                 </div>
             </div>
         </section>
-
     );
 }
