@@ -125,7 +125,7 @@ export default function Expertise() {
             id="expertise" 
             className="
                 flex flex-col items-center
-                mt-24 cursor-default
+                pt-[150px] cursor-default
             "
         >
 
@@ -154,12 +154,12 @@ export default function Expertise() {
                             className="flex flex-row items-center"
                         >
                             <div className="h-0.5 w-10 bg-accent/50 rounded-full" aria-hidden="true"/>
-                            <h3 className="
+                            <span className="
                                 section-subheader
                                 "
                             >
                                 Capabilities
-                            </h3>
+                            </span>
                         </motion.div>
 
                         {/* Header */}
@@ -184,14 +184,14 @@ export default function Expertise() {
                             border border-border/20
                         "
                     >
-                        <motion.h4 
+                        <motion.h3 
                             variants={item}
                             className="
                                 card-header
                             "
                         >
                             At a Glance
-                        </motion.h4>
+                        </motion.h3>
 
                         <motion.div 
                             variants={atAGlanceContainer}
@@ -292,7 +292,7 @@ export default function Expertise() {
                         "
                     >
 
-                        <motion.h4 
+                        <motion.h3 
                             variants={item}
                             initial="hidden"
                             whileInView="show"
@@ -302,7 +302,7 @@ export default function Expertise() {
                             "
                         >
                             Core stack
-                        </motion.h4>
+                        </motion.h3>
 
                         <div className="
                             grid grid-cols-1 gap-4 pt-3
@@ -321,7 +321,7 @@ export default function Expertise() {
                                     core-stack-card group
                                 "
                             >
-                                <h5 className="card-section-header mb-3">Frontend</h5>
+                                <h4 className="card-section-header mb-3">Frontend</h4>
 
                                 {/* Front End Tech Pill */}
                                 <ul className="core-stack-content">
@@ -350,7 +350,7 @@ export default function Expertise() {
                                     core-stack-card group
                                 "
                             >
-                                <h5 className="card-section-header mb-3">Backend</h5>
+                                <h4 className="card-section-header mb-3">Backend</h4>
 
                                 {/* Back End Tech Pill */}
                                 <ul className="core-stack-content">
@@ -379,7 +379,7 @@ export default function Expertise() {
                                     core-stack-card group
                                 "
                             >
-                                <h5 className="card-section-header mb-3">Mobile</h5>
+                                <h4 className="card-section-header mb-3">Mobile</h4>
 
                                 {/* Mobile Development Tech Pill */}
                                 <ul className="core-stack-content">
@@ -408,7 +408,7 @@ export default function Expertise() {
                                     core-stack-card group
                                 "
                             >
-                                <h5 className="card-section-header mb-3">Database</h5>
+                                <h4 className="card-section-header mb-3">Database</h4>
 
                                 {/* Database Tech Pill */}
                                 <ul className="core-stack-content">
@@ -437,7 +437,7 @@ export default function Expertise() {
                                     core-stack-card group
                                 "
                             >
-                                <h5 className="card-section-header mb-3">Architecture</h5>
+                                <h4 className="card-section-header mb-3">Architecture</h4>
 
                                 {/* Architecture Tech Pill */}
                                 <ul className="core-stack-content">
@@ -466,7 +466,7 @@ export default function Expertise() {
                                     core-stack-card group
                                 "
                             >
-                                <h5 className="card-section-header mb-3">Tools</h5>
+                                <h4 className="card-section-header mb-3">Tools</h4>
 
                                 {/* Tools Tech Pill */}
                                 <ul className="core-stack-content">

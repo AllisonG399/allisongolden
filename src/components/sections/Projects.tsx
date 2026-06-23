@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faGithub } from "@fortawesome/free-brands-svg-icons";
 import { useMemo } from "react";
@@ -46,6 +46,8 @@ export default function Projects() {
     
     {/* Handle opening the video for the project */}
     const [activeVideo, setActiveVideo] = useState<string | null>(null);
+    const previousFocusRef = useRef<HTMLElement | null>(null);
+    const closeButtonRef = useRef<HTMLButtonElement>(null);
 
     {/* Project details */}
     const projects = useMemo(() => [
@@ -107,7 +109,14 @@ export default function Projects() {
 
         return () =>
             window.removeEventListener("keydown", handleEscape);
-    }, []);    
+    }, []);   
+    
+    {/* Move focus modal */}
+    useEffect(() => {
+        if (activeVideo) {
+            closeButtonRef.current?.focus();
+        }
+    }, [activeVideo]);
 
     return (
 
@@ -116,7 +125,7 @@ export default function Projects() {
             id="projects" 
             className="
                 flex flex-col items-center
-                mt-24 cursor-default
+                pt-[150px] cursor-default
             "
         >
 
@@ -137,13 +146,13 @@ export default function Projects() {
                         {/* Header Divider */}
                         <div className="flex flex-row items-center">
                             <div className="h-0.5 w-10 bg-accent/50 rounded-full" aria-hidden="true"/>
-                            <h3 
+                            <span 
                                 className="
                                     section-subheader
                                 "
                             >
                                 Experience
-                            </h3>
+                            </span>
                         </div>
 
                         {/* Header */}
@@ -212,20 +221,20 @@ export default function Projects() {
                                         <div className="flex flex-row gap-2 items-center">
 
                                             {/* Project Name */}
-                                            <h4 className="
-                                                whitespace-nowrawp flex-shrink-0
+                                            <h3 className="
+                                                whitespace-nowrap flex-shrink-0
                                                 text-left font-heading1 text-primaryText font-bold text-base 
                                                 md:text-xl 
                                                 lg:text-2xl
                                                 "
                                             >
                                                 {project.name}
-                                            </h4>
+                                            </h3>
 
-                                            <div className="h-0.5 w-5 bg-accent/50 rounded-full flex-shrink-0"/>
+                                            <div aria-hidden="true" className="h-0.5 w-5 bg-accent/50 rounded-full flex-shrink-0"/>
 
                                             {/* Project Type */}
-                                            <h5 className="
+                                            <p className="
                                                 flex-wrap
                                                 font-body uppercase text-textMuted text-xs 
                                                 md:text-base 
@@ -233,7 +242,7 @@ export default function Projects() {
                                                 "
                                             >
                                                 {project.type}
-                                            </h5>
+                                            </p>
                                         </div>
 
                                         {/* Row 2 - Purpose, Tech, & Hidden Content (Achievements & Video) - Small: Column - Md: Row */}
@@ -263,7 +272,12 @@ export default function Projects() {
                                                 </p>
 
                                                 {/* Tech Stack */}
+                                                <h4 className="sr-only">
+                                                    Technologies Used
+                                                </h4>
+
                                                 <ul
+                                                    aria-hidden={isOpen}
                                                     className={`
                                                         flex flex-row gap-2 mt-2
                                                         transition-all duration-300 ease-in-out 
@@ -293,6 +307,7 @@ export default function Projects() {
 
                                                 {/* Hidden Content - Row 3 - Achievements - Shown on Expansion */}
                                                 <div 
+                                                    aria-hidden={!isOpen}
                                                     className={`
                                                         transition-all duration-300 ease-in-out
                                                         ${isOpen 
@@ -304,32 +319,29 @@ export default function Projects() {
 
                                                     {/* Achievements */}
                                                     <div className="mt-2">
-                                                        <h5 className="
+                                                        <h4 className="
                                                             uppercase font-medium text-textMuted text-sm font-heading1 
                                                             md:text-base 
                                                             lg:text-lg
                                                             "
                                                         >
                                                             Key Achievements
-                                                        </h5>
+                                                        </h4>
 
-                                                        {project.achievements.map((item) => (
-                                                            <div
-                                                            key={item.id}
-                                                            className="flex flex-row mt-1"
-                                                            >
-                                                                <div className="h-[10px] w-[10px] mt-[5px] mr-[6px] rounded-full bg-accent/70"/>
-
-                                                                <p className="
-                                                                    flex-1 
-                                                                    text-sm text-textMuted font-body 
-                                                                    md:text-base
-                                                                    "
+                                                        <ul>
+                                                            {project.achievements.map((item) => (
+                                                                <li
+                                                                    key={item.id}
+                                                                    className="
+                                                                        flex flex-row flex-1 items-center 
+                                                                        mt-1
+                                                                        text-sm text-textMuted font-body
+                                                                        md:text-base"
                                                                 >
-                                                                    {item.desc}
-                                                                </p>
-                                                            </div>
-                                                        ))}
+                                                                    ● {item.desc}
+                                                                </li>
+                                                            ))}
+                                                        </ul>
                                                     </div>
                                                 </div>
 
@@ -393,7 +405,7 @@ export default function Projects() {
                                                     >
                                                         <img
                                                             src={project.photo}
-                                                            alt={project.name}
+                                                            alt={`Screenshot of the ${project.name} application`}
                                                             className="
                                                                 h-full max-h-[200px] w-auto p-2 object-contain 
                                                                 rounded-lg border border-border/30
@@ -419,7 +431,7 @@ export default function Projects() {
 
                                                             <img
                                                                 src={project.photo}
-                                                                alt={project.name}
+                                                                alt={`Screenshot of the ${project.name} application`}
                                                                 className="
                                                                     h-full object-contain p-2 
                                                                     rounded-lg border border-border/30
@@ -432,7 +444,8 @@ export default function Projects() {
                                                             <div className="absolute inset-0 flex items-center justify-center">
                                                                 <img
                                                                     src={"/play_icon.png"}
-                                                                    alt={"play video symbol"}
+                                                                    alt=""
+                                                                    aria-hidden="true"
                                                                     className="
                                                                         px-2 py-2 h-10 
                                                                         bg-highlight/70 rounded-xl
@@ -451,6 +464,7 @@ export default function Projects() {
 
                                         {/* Hidden Content - Row 4 - Tech Stack & Button - Shown on Expansion */}
                                         <div 
+                                            aria-hidden={!isOpen}
                                             className={`
                                                 transition-all duration-300 ease-in-out
                                                 ${isOpen 
@@ -462,34 +476,35 @@ export default function Projects() {
 
                                             {/* Full Tech Stack */}
                                             <div className="mt-5">
-                                                <div className="h-[1px] w-100 bg-accent/50 rounded-full mb-2"/>
-                                                <span className="
+                                                <div className="h-[1px] w-100 bg-accent/50 rounded-full mb-2" aria-hidden="true"/>
+                                                <h4 className="
                                                     uppercase font-medium text-textMuted text-sm font-heading1 
                                                     md:text-base 
                                                     lg:text-lg
                                                     "
                                                 >
                                                     Tech Stack
-                                                </span>
+                                                </h4>
 
-                                                <div className="mt-2 flex flex-wrap gap-2">
+                                                <ul 
+                                                    className="mt-2 flex flex-wrap gap-2"
+                                                >
                                                     {project.skills.map((tech) => (
-                                                        <div
+                                                        <li
                                                         key={tech.name}
                                                         className="tech-pill-large"
                                                         >
-                                                            <span className="">
-                                                                {tech.name}
-                                                            </span>
-                                                        </div>
+                                                            {tech.name}
+                                                        </li>
                                                     ))}
-                                                </div>
+                                                </ul>
                                             </div>
 
                                             {/* Button Link */}
                                             <div className="w-100 flex justify-center mt-5">
                                                 <a
                                                     href={project.link}
+                                                    aria-label={`View ${project.name} source code on GitHub`}
                                                     target="_blank"
                                                     rel="noopener noreferrer"
                                                     className="
@@ -503,7 +518,8 @@ export default function Projects() {
                                                     "
                                                 >
                                                     <FontAwesomeIcon 
-                                                        icon={faGithub} 
+                                                        icon={faGithub}
+                                                        aria-hidden="true" 
                                                         className="scale-125"
                                                     />
 
@@ -550,6 +566,9 @@ export default function Projects() {
 
                     {activeVideo && (
                         <div
+                            role="dialog"
+                            aria-modal="true"
+                            aria-labelledby="video-dialog-title"
                             className="
                                 fixed inset-0 z-50 
                                 bg-black/80
@@ -557,21 +576,32 @@ export default function Projects() {
                             "
                             onClick={() => setActiveVideo(null)}
                         >
+
+                            <h2
+                                id="video-dialog-title"
+                                className="sr-only"
+                            >
+                                Project Demo Video
+                            </h2>
+
                             <div className="w-[90%] max-w-4xl flex justify-center">
 
                                 {/* Wrap video in relative container */}
                                 <div className="relative inline-block">
 
                                     <video
-                                    src={activeVideo}
-                                    controls
-                                    autoPlay
-                                    onClick={(e) => e.stopPropagation()}
-                                    className="max-h-[80vh] max-w-full object-contain rounded-xl"
+                                        src={activeVideo}
+                                        controls
+                                        autoPlay
+                                        onClick={(e) => e.stopPropagation()}
+                                        className="max-h-[80vh] max-w-full object-contain rounded-xl"
                                     />
 
                                     {/* Close button aligned to video */}
                                     <button
+                                        ref={closeButtonRef}
+                                        type="button"
+                                        aria-label="Close video"
                                         className="
                                             absolute top-2 right-2 px-2
                                             bg-highlight/70 rounded-full
