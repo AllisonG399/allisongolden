@@ -37,7 +37,7 @@ body {
     2xl:text-6xl
   }
 
-  /* H3 */
+  
   .section-subheader{
     @apply pl-4
     text-textMuted font-heading1 uppercase text-base
@@ -46,18 +46,25 @@ body {
     2xl:text-3xl
   }
 
-  /* H4 */
+  /* H3 */
   .card-header{
     @apply font-heading1 text-primaryText font-bold text-lg
     md:text-xl
     lg:text-2xl
   }
 
-  /* H5 */
+  /* H4 */
   .card-section-header {
     @apply font-heading1 text-textMuted font-bold uppercase text-sm
     md:text-base
     xl:text-lg
+  }
+
+  /* Body Text */
+  .body-text {
+    @apply font-body text-textMuted text-sm
+    lg:text-base
+    2xl:text-lg
   }
 
   /* Non-Clickable Pill */
@@ -67,6 +74,37 @@ body {
     font-body text-textMuted text-xs
     sm:text-sm
     md:text-base
+  }
+
+  /* Text Button */
+  .text-button {
+    @apply uppercase text-surface font-heading1 text-xs
+    sm:text-sm
+    xl:text-base
+    transition-all duration-300 ease-in-out
+  }
+
+  .text-button-icon {
+    @apply text-surface text-lg
+    sm:text-xl
+    xl:text-2xl
+    transition-all duration-300 ease-in-out
+  }
+
+  .text-button-arrow {
+    @apply text-surface text-xs
+    xl:text-sm
+    transition-all duration-300 ease-in-out
+  }
+
+  .text-button-cont {
+    @apply px-2 py-1
+    flex flex-row justify-between items-center gap-3
+    bg-highlight rounded-full
+    shadow-sm shadow-accent/30
+    transition-all duration-300 ease-in-out
+    md:hover:shadow-highlightGlow md:hover:bg-hover/40 md:hover:scale-105 md:hover:-translate-y-0.5
+    sm:py-2 sm:px-4
   }
 
   /* Navbar */

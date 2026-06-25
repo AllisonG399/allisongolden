@@ -11,7 +11,7 @@ module.exports = {
         colors: {
             background: "#f9f5f1",
             primaryText: "#413933",
-            textMuted: "#7a7470",
+            textMuted: "#756F6C",
             
             surface: "#fdfbf9",
             border: "#dcc9b0",
