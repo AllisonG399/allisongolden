@@ -3,6 +3,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faGithub } from "@fortawesome/free-brands-svg-icons";
 import { faCirclePlay, faChevronRight, faGlobe } from "@fortawesome/free-solid-svg-icons";
 import type { Project } from "../types/project";
+import { motion } from "framer-motion";
 
 type ProjectCardProps = {
     project: Project;
@@ -18,9 +19,38 @@ export default function ProjectCard({
     setActiveVideo,
 }: ProjectCardProps) {
 
+    {/* Motion for framer-motion */}
+    const container = {
+        hidden: {},
+        show: {
+            transition: {
+                delayChildren: 0.3,
+                staggerChildren: 0.2,
+            },
+        },
+    };
+
+    const item = {
+        hidden: {
+            opacity: 0,
+            y: 10,
+        },
+        show: {
+            opacity: 1,
+            y: 0,
+            transition: {
+                duration: 0.65,
+                ease: [0.22, 1, 0.36, 1] as const,
+            },
+        },
+    };
+
     return (
         // Project Container
-        <div 
+        <motion.div 
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, amount: 0.25 }}
             key={project.id}
             id={project.id}
             className={`
@@ -37,7 +67,11 @@ export default function ProjectCard({
         >
 
             {/* DONE - Button to open and close - indicator dot, name, project type, and down arrow */}
-            <button
+            <motion.button
+                variants={item}
+                initial="hidden"
+                whileInView="show"
+                viewport={{ once: true, amount: 0.2 }}
                 type="button"
                 onClick={() => handleToggle(project.id)}
                 aria-expanded={isOpen}
@@ -123,7 +157,7 @@ export default function ProjectCard({
                     />
                 </svg>
                 
-            </button>
+            </motion.button>
 
             {/* Project Card Front Information - Short Purpose, 3+ Tech Skill, and Photo (medium +) */}    
             <div 
@@ -138,33 +172,48 @@ export default function ProjectCard({
                 `}
             >
 
-                <div className="
-                    overflow-hidden flex flex-col
-                    sm:flex-row sm:gap-4
+                <motion.div 
+                    variants={container}
+                    initial="hidden"
+                    whileInView="show"
+                    viewport={{ once: true, amount: 0.25}}
+                    className="
+                        overflow-hidden flex flex-col
+                        sm:flex-row sm:gap-4
                     "
                 >
 
                     {/* Short Purpose & Tech Skill */}
-                    <div className="
-                        sm:flex-1
+                    <motion.div 
+                        variants={container}
+                        initial="hidden"
+                        whileInView="show"
+                        viewport={{ once: true, amount: 0.2 }}
+                        className="
+                            sm:flex-1
                         "
                     >
 
                         {/* Purpose */}
-                        <p 
+                        <motion.p 
+                            variants={item}
                             className={`
                                 body-text
                             `}
                         >
                             {project.detailShort}
-                        </p>
+                        </motion.p>
 
                         {/* Tech Stack */}
-                        <h4 className="sr-only">
+                        <motion.h4 
+                            variants={item}
+                            className="sr-only"
+                        >
                             Technologies Used
-                        </h4>
+                        </motion.h4>
 
-                        <ul
+                        <motion.ul
+                            variants={item}
                             aria-hidden={isOpen}
                             className={`
                                 flex flex-row gap-2 mt-2
@@ -191,14 +240,16 @@ export default function ProjectCard({
                                 +{project.skills.length - 3}
                                 </li>
                             )}
-                        </ul>
-                    </div>
+                        </motion.ul>
+                    </motion.div>
 
                     {/* Image */}
-                    <div className="
-                        flex justify-center
-                        mt-5
-                        sm:flex-1 sm:mt-0
+                    <motion.div 
+                        variants={item}
+                        className="
+                            flex justify-center
+                            mt-5
+                            sm:flex-1 sm:mt-0
                         "
                     >
 
@@ -211,8 +262,8 @@ export default function ProjectCard({
                                 max-h-[200px]
                             "
                         />
-                    </div>
-                </div>
+                    </motion.div>
+                </motion.div>
             </div>
 
             {/* Hidden Content - Shown on Expansion */}
@@ -223,8 +274,9 @@ export default function ProjectCard({
                 isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
                 }`}
             >
-                <div className="
-                    overflow-hidden
+                <div 
+                    className="
+                        overflow-hidden
                     "
                 >
 
@@ -238,10 +290,18 @@ export default function ProjectCard({
                     >
 
                         {/* Column 1: Purpose Extend. & Key Achievement */}
-                        <div className="md:flex-1">
+                        <motion.div 
+                            variants={container}
+                            initial="hidden"
+                            whileInView="show"
+                            viewport={{ once: true, amount: 0.2 }}
+                            className="md:flex-1"
+                        >
 
                             {/* Purpose Extended */}
-                            <div>
+                            <motion.div
+                                variants={item}
+                            >
                                 <p 
                                     className={`
                                         body-text
@@ -249,10 +309,13 @@ export default function ProjectCard({
                                 >
                                     {project.detail}
                                 </p>
-                            </div>
+                            </motion.div>
 
                             {/* Achievements */}
-                            <div className="mt-2">
+                            <motion.div 
+                                variants={item}
+                                className="mt-2"
+                            >
                                 <h4 className="
                                     mt-5
                                     card-section-header
@@ -274,13 +337,18 @@ export default function ProjectCard({
                                         </li>
                                     ))}
                                 </ul>
-                            </div>
-                        </div>
+                            </motion.div>
+                        </motion.div>
 
                         {/* Column 2: Video */}
-                        <div className="
-                            mt-5 flex justify-center
-                            md:flex-1 md:mt-0
+                        <motion.div 
+                            variants={item}
+                            initial="hidden"
+                            whileInView="show"
+                            viewport={{ once: true, amount: 0.25 }}
+                            className="
+                                mt-5 flex justify-center
+                                md:flex-1 md:mt-0
                             "
                         >
                             
@@ -319,11 +387,17 @@ export default function ProjectCard({
                                     />
                                 </div>
                             </button>
-                        </div>
+                        </motion.div>
                     </div>
 
                     {/* Full Tech Stack */}
-                    <div className="mt-5">
+                    <motion.div 
+                        variants={item}
+                        initial="hidden"
+                        whileInView="show"
+                        viewport={{ once: true, amount: 0.2 }}
+                        className="mt-5"
+                    >
                         <div className="h-[1px] w-100 bg-accent/50 rounded-full mb-2" aria-hidden="true"/>
                         <h4 className="
                             card-section-header
@@ -344,15 +418,20 @@ export default function ProjectCard({
                                 </li>
                             ))}
                         </ul>
-                    </div>
+                    </motion.div>
 
                     {/* Button Link */}
-                    <div className="
-                        w-full mt-8 pb-6
-                        flex flex-row justify-center gap-3
-                        sm:gap-5
-                        md:gap-8
-                    "
+                    <motion.div 
+                        variants={item}
+                        initial="hidden"
+                        whileInView="show"
+                        viewport={{ once: true, amount: 0.2 }}
+                        className="
+                            w-full mt-8 pb-6
+                            flex flex-row justify-center gap-3
+                            sm:gap-5
+                            md:gap-8
+                        "
                     >
                         <a
                             href={project.link}
@@ -424,10 +503,10 @@ export default function ProjectCard({
                         </a>
 
 
-                    </div>
+                    </motion.div>
                 </div>
 
             </div>
-        </div>
+        </motion.div>
     );
 }

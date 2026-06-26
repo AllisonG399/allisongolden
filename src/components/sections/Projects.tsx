@@ -5,6 +5,7 @@ import ProjectCard from "../ProjectCard";
 import { projects } from "../../data/projects";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCircleXmark } from "@fortawesome/free-solid-svg-icons";
+import { motion } from "framer-motion";
 
 export default function Projects() {
 
@@ -60,12 +61,39 @@ export default function Projects() {
         }
     }, [activeVideo]);
 
+    {/* Motion for framer-motion */}
+    const headerContainer = {
+        hidden: {},
+        show: {
+            transition: {
+                delayChildren: 0.3,
+                staggerChildren: 0.2,
+            },
+        },
+    };
 
+    const item = {
+        hidden: {
+            opacity: 0,
+            y: 10,
+        },
+        show: {
+            opacity: 1,
+            y:0,
+            transition: {
+                duration: 0.65,
+                ease: [0.22, 1, 0.36, 1] as const,
+            },
+        },
+    };
 
     return (
 
         // Projects Section
-        <section 
+        <motion.section 
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, amount:0.25 }}
             id="projects" 
             className="
                 flex flex-col items-center
@@ -84,11 +112,22 @@ export default function Projects() {
                 {/* Rows Container */}
                 <div className="flex flex-col items-center gap-10 w-full">
 
-                    {/* DONE - Header */}
-                    <div className="flex flex-col items-start w-full">
+                    {/* Header */}
+                    <motion.div 
+                        variants={headerContainer}
+                        initial="hidden"
+                        whileInView="show"
+                        viewport={{ once: true, amount: 0.2 }}
+                        className="
+                            flex flex-col items-start w-full
+                        "
+                    >
 
                         {/* Header Divider */}
-                        <div className="flex flex-row items-center">
+                        <motion.div 
+                            variants={item}
+                            className="flex flex-row items-center"
+                        >
                             <div className="h-0.5 w-10 bg-accent/50 rounded-full" aria-hidden="true"/>
                             <span 
                                 className="
@@ -97,15 +136,16 @@ export default function Projects() {
                             >
                                 Experience
                             </span>
-                        </div>
+                        </motion.div>
 
                         {/* Header */}
-                        <h2 
+                        <motion.h2 
+                            variants={item}
                             className="section-header"
                         >
                             Projects
-                        </h2>
-                    </div>
+                        </motion.h2>
+                    </motion.div>
 
                     {/* Projects */}
                     {projects.map((project) => (
@@ -185,6 +225,6 @@ export default function Projects() {
             </div>
 
             
-        </section>
+        </motion.section>
     );
 }
