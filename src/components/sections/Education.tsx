@@ -1,6 +1,10 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
+import {
+    pennCourseWork,
+    codecademyFullStackCoursework,
+} from "@/data/education";
 
 export default function Education() {
 
@@ -29,345 +33,90 @@ export default function Education() {
         };
     }, [selectedCourse]);
 
-    // College - Penn State - Software Development Coursework
-    const pennSoftwareDevelopment = [
-        {
-            name: "Application Development",
-            description: `Introduced foundational software engineering and programming concepts through hands-on application development using Java and IntelliJ IDEA. 
-            Focused on problem-solving, procedural programming, debugging, data structures, and understanding how applications interact with computer systems and operating environments.`,
-            concepts: [
-                "Java Programming Fundamentals",
-                "Procedural Programming",
-                "Data Types and Data Structures",
-                "Problem Solving and Application Logic",
-                "Testing & Debugging",
-                "Computer Architecture Fundamentals",
-                "Operating Systems Basics",
-                "Command-Line & IDE Development"
-            ]
-        },
-        {
-            name: "Programming for the Web",
-            description: `Focused on modern web application development through hands-on projects using frontend and backend technologies including JavaScript, Angular, Node.js, and MongoDB. 
-            Emphasized building interactive, data-driven web applications while exploring client/server architecture, APIs, scalability, and modern web development workflows.`,
-            concepts: [
-                "HTML5 & Advanced CSS3",
-                "JavaScript & AJAX",
-                "Angular Framework",
-                "Node.js Development",
-                "MongoDB Databases",
-                "Client/Server Architecture",
-                "Interactive UI Development",
-                "RESTful & Data-Driven Applications",
-                "Web Development Workflows",
-                "Scalability & E-Commerce Concepts"
-            ]
-        },
-        {
-            name: "Object-Oriented Design and Software",
-            description: `Focused on designing and developing scalable software applications using object-oriented programming principles, UML modeling, and Java. 
-            Emphasized translating real-world requirements into functional applications through software design, event-driven programming, testing, debugging, and API integration. `,
-            concepts: [
-                "Object-Oriented Programming (OOP)",
-                "UML & Software Modeling",
-                "Software Design Principles",
-                "Intermediate Data Structures",
-                "Event-Driven Programming",
-                "GUI Application Development",
-                "APIs & Code Libraries",
-                "Defensive Programming",
-                "Software Testing & Debugging",
-                "Requirements-to-Implementation Workflow",
-            ]
-        },
-        {
-            name: "Application Development Design Studio",
-            description: `Applied software engineering principles through a project-based studio environment focused on designing and building real-world Java applications. 
-            Emphasized object-oriented programming, MVC architecture, testing, data persistence, and iterative software development through hands-on implementation, critique, and problem-based learning.`,
-            concepts: [
-                "Object-Oriented Programming (OOP)",
-                "MVC Architecture",
-                "Algorithms & Data Structures",
-                "JUnit Testing",
-                "GUI Development",
-                "Java Collections Framework",
-                "Persistent Data Management",
-                "Class Hierarchies & Interfaces",
-                "Software Design Patterns",
-                "Iterative & Project-Based Development",
-            ]
-        }
-    ];
-
-    // College - Penn State - Systems & Architecture Coursework
-    const pennSystemsArchitecture = [
-        {
-            name: "Networking and Telecommunications",
-            description: `Developed foundational knowledge of computer networking, telecommunications, and data communication systems through hands-on labs and network design exercises. 
-            Focused on network architectures, routing, transmission methods, security principles, and the implementation of LAN/WAN communication systems in modern digital environments.`,
-            concepts: [
-                "Network Architecture & Topologies",
-                "LAN & WAN Systems",
-                "Packet Switching & Routing",
-                "Data Transmission Principles",
-                "Network Protocols",
-                "Telecommunications Infrastructure",
-                "Network Security Fundamentals",
-                "Error Detection & Recovery",
-                "Systems Integration",
-                "Network Management & Monitoring",
-
-            ]
-        },
-        {
-            name: "Systems Analysis and Design",
-            description: `Focused on the systems development lifecycle and the process of transforming business and user requirements into structured technical solutions. 
-            Emphasized systems thinking, project planning, object-oriented design, teamwork, and the design of scalable systems through analysis, documentation, and implementation planning.`,
-            concepts: [
-                "Systems Development Lifecycle (SDLC)",
-                "Requirements Analysis & Specification",
-                "Object-Oriented Design Principles",
-                "Systems Architecture & Design",
-                "Project Planning & Management",
-                "Team-Based Development",
-                "Technical Documentation",
-                "E-Commerce System Design",
-                "Communication & Presentation Skills",
-                "Design Paradigms & Workflow Analysis",
-            ]
-        },
-    ];
-
-    // College - Penn State - Data & Security Coursework
-    const pennDataSecurity = [
-        {
-            name: "Organization of Data",
-            description: `Developed foundational database engineering and data modeling skills through the design, implementation, and management of relational database systems using MySQL and SQL. 
-            Focused on database architecture, normalization, entity relationships, and writing efficient queries to store, retrieve, and manipulate structured data in business-oriented applications.`,
-            concepts: [
-                "Relational Database Design",
-                "SQL Query Development",
-                "Data Modeling & E/R Diagrams",
-                "Primary & Foreign Keys",
-                "Database Normalization (1NF–3NF)",
-                "Referential Integrity",
-                "JOIN Operations & Subqueries",
-                "Data Manipulation & Aggregation",
-                "Logical & Physical Database Design",
-                "Transaction & View Management",
-            ]
-        },
-        {
-            name: "Security Risk and Analysis",
-            description: `Explored the foundations of security, threat analysis, and risk management across individual, organizational, and global environments. 
-            Focused on critical thinking, analytic writing, risk assessment methodologies, and applying data-driven analysis to real-world security and threat scenarios.`,
-            concepts: [
-                "Threat & Risk Analysis",
-                "Cybersecurity Fundamentals",
-                "Risk Identification & Mitigation",
-                "Critical Thinking & Decision Making",
-                "Analytic Writing (BLUF Communication)",
-                "Security Strategy & Policy",
-                "Threat Modeling",
-                "Data & Analytics in Security",
-                "Problem-Based Risk Analysis",
-                "Team-Based Research & Communication",
-            ]
-        },
-    ];
-
-    // College - Penn State - UI & Design Coursework
-    const pennDesign = [
-        {
-            name: "Design Thinking and Creativity",
-            description: `Explored the principles of design thinking, creativity, and problem-solving across disciplines including technology, engineering, architecture, and product design. 
-            Focused on understanding the design process, translating ideas into purposeful solutions, and applying structured creative thinking to real-world challenges.`,
-            concepts: [
-                "Design Thinking Methodologies",
-                "Creative Problem Solving",
-                "Human-Centered Design",
-                "Design Process & Workflow",
-                "Ideation & Concept Development",
-                "Visual & Functional Design Principles",
-                "User Experience & Interaction Concepts",
-                "Design Analysis & Critique",
-                "Iterative Thinking & Prototyping",
-                "Cross-Disciplinary Design Applications",
-            ]
-        },
-        {
-            name: "Web Design and Development",
-            description: `Introduced the principles of modern web design and development through the creation and evaluation of responsive, user-focused websites using HTML, CSS, and JavaScript. 
-            Focused on visual design, information architecture, accessibility, and delivering effective web experiences across multiple devices and platforms.`,
-            concepts: [
-                "Responsive Web Design",
-                "HTML, CSS & JavaScript Fundamentals",
-                "Information Architecture",
-                "UI / UX Design Principles",
-                "Accessibility & Cross-Device Design",
-                "Website Evaluation & Redesign",
-                "Web Hosting & Delivery Concepts",
-                "Visual Communication for the Web",
-                "Frontend Web Development",
-                "Web Content Management",
-            ]
-        },
-    ];
-
-    const PennCourseWork = useMemo(() => [
-        {
-            name: "Software Development",
-            img: "/Icons/code_sym.png",
-            numOfCourses: "4",
-            courseList: pennSoftwareDevelopment
-        },
-        {
-            name: "Systems & Architecture",
-            img: "/Icons/arch_symb.png",
-            numOfCourses: "2",
-            courseList: pennSystemsArchitecture
-        },
-        {
-            name: "Data & Security",
-            img: "/Icons/data_symb.png",
-            numOfCourses: "2",
-            courseList: pennDataSecurity
-        },
-        {
-            name: "UI & Design",
-            img: "/Icons/design_symb.png",
-            numOfCourses: "2",
-            courseList: pennDesign
-        }
-    ], []);
-
-    const codecademyFullStackCoursework = useMemo(() => [
-        {
-            name: "Web Foundations",
-            concepts: [
-                "HTML & CSS",
-                "Responsive Web Design",
-                "Website Deployment",
-                "Accessibility Fundamentals"
-            ],
-            img: "/Icons/web_sym.png"
-        },
-        {
-            name: "Building Interactive Websites",
-            concepts: [
-                "JavaScript Fundamentals",
-                "Functions, Scope, & Data Structures",
-                "DOM Manipulation & Events",
-                "Forms & Interactive UI",
-                "Error Handling & Debugging",
-                "Git & GitHub Workflows",
-                "Web Accessibility",
-            ],
-            img: "/Icons/responsive_sym.png"
-        },
-        {
-            name: "Front-End Development",
-            concepts: [
-                "Object-Oriented JavaScript",
-                "Async JavaScript & APIs",
-                "React & Component Architecture",
-                "Hooks & State Management",
-                "React Router & SPA Development",
-                "Redux & Global State",
-                "Testing with Jest & Mocha",
-                "Frontend Deployment",
-                "Coollaborative Git Workflows",
-            ],
-            img: "/Icons/frontend_sym.png"
-        },
-        {
-            name: "Back-End Development",
-            concepts: [
-                "Node.js & Express.js",
-                "REST API Development",
-                "Middleware & Routing",
-                "Authentication & Authorization",
-                "PostgreSQL & SQL",
-                "Relational Database Design",
-                "Database Optimization & Normalization",
-                "ORMs & Query Builders",
-                "Backend Testing",
-                "API Documentation with Swagger / OpenAPI",
-            ],
-            img: "/Icons/backend_sym.png"
-        },
-        {
-            name: "Full-Stack Development",
-            concepts: [
-                "Frontend-to-Backend Integration",
-                "MVC Architecture",
-                "PERN Stack Development",
-                "Web Security Fundamentals",
-                "TLS & RBAC Security",
-                "XSS, CSRF & SQL Injection Prevention",
-                "Environment Variables & API Security",
-                "Operating System Fundamentals",
-                "DevOps & Deployment Workflows",
-            ],
-            img: "/Icons/fullstack_sym.png"
-        }
-    ], []);
+    
 
 
     return (
 
         // Education Section
-        <section id="education" className="flex flex-col md:items-center md:justify-center min-h-screen md:mt-16 mt-24 cursor-default">
+        <section 
+            id="education" 
+            className="
+                flex flex-col items-center
+                pt-[150px] cursor-default
+            "
+        >
 
             {/* Outer Container */}
-            <div className="px-2 md:px-4 w-full max-w-6xl">
+            <div 
+                className="
+                    px-2 w-full max-w-6xl
+                    md:px-4
+                "
+            >
 
                 {/* Rows Container */}
                 <div className="relative flex flex-col items-center gap-10 w-full">
 
-                    {/* Row 1 - Header */}
-                    <div className="flex flex-col items-start w-full">
+                    {/* Header */}
+                    <div 
+                        className="
+                            flex flex-col items-start w-full
+                        "
+                    >
 
                         {/* Header Divider */}
-                        <div className="flex flex-row items-center">
-                            <div className="h-0.5 w-10 bg-accent/50 rounded-full"/>
-                            <span className="text-textMuted font-heading1 text-base md:text-lg lg:text-xl uppercase pl-4">Foundation</span>
+                        <div 
+                            className="flex flex-row items-center"
+                        >
+                            <div className="h-0.5 w-10 bg-accent/50 rounded-full" aria-hidden="true"/>
+                            <span 
+                                className="section-subheader"
+                            >
+                                Foundation
+                            </span>
                         </div>
 
                         {/* Header */}
-                        <span className="text-primaryText font-heading2 text-4xl md:text-5xl lg:text-6xl  font-bold mt-2">
+                        <h2 className="section-header">
                             Education
-                        </span>
+                        </h2>
                     </div>
 
                     {/* Vertical Timeline Line */}
-                    <div className="absolute left-[5px] top-[110px] h-[calc(100%-110px)] w-[2px] bg-accent/40 rounded-full"/>
+                    <div className="absolute left-[5px] top-[110px] h-[calc(100%-110px)] w-[2px] bg-accent/40 rounded-full" aria-hidden="true"/>
 
-                    {/* Row 2 - Item 1 - College */}
+                    {/* Item 1 - College */}
                     <div className="relative flex w-full">
 
                         {/* Timeline Dot */}
-                        <div className="relative z-10 mt-2">
+                        <div className="relative z-10 mt-2" aria-hidden="true">
                             <div className="h-[12px] w-[12px] rounded-full bg-accent animate-[pulseGlow_3s_ease-in-out_infinite] z-10"/>
                         </div>
 
-                        {/* Item 1 - Card */}
-                        <div className="w-full bg-surface px-2 py-2 ms-3 md:py-4 md:px-4 rounded-2xl shadow-lg shadow-accent/10 border border-border/20 md:flex md:flex-row">
+                        {/* Item 1- College - Card */}
+                        <article 
+                            className="
+                                w-full px-2 py-2 ms-3
+                                bg-surface rounded-2xl 
+                                shadow-lg shadow-accent/10 
+                                border border-border/20 
+                                md:flex md:flex-row md:py-4 md:px-4
+                            "
+                        >
 
                             {/* Column 1 - Image - Medium to Large Screen Only */}
                             <div className="shrink-0">
                                 <img 
                                     src="/pennState.png"
-                                    alt="Penn State University Logo"
+                                    alt=""
+                                    aria-hidden="true"
                                     className="
-                                        hidden md:block
-                                        h-[80px] w-[80px]
-                                        object-contain
+                                        hidden h-[80px] w-[80px] object-contain
+                                        p-1 me-4
                                         border border-border/20
-                                        rounded-lg
-                                        p-1
-                                        bg-surface
-                                        me-4
+                                        rounded-lg bg-surface
+                                        md:block
                                     "
                                 />
                             </div>
@@ -377,20 +126,32 @@ export default function Education() {
 
                                 {/* Status --> Small Screen ONLY */}
                                 <div className="flex justify-end mb-2 block md:hidden">
-                                    <div className="flex flex-row py-1 px-2 rounded-lg border border-border/20 items-center bg-accent/10">
+                                    <div 
+                                        className="
+                                            flex flex-row items-center py-1 px-2 
+                                            rounded-lg bg-accent/10
+                                            border border-border/20
+                                        "
+                                    >
 
                                         {/* Animated Loader */}
                                         <div
+                                            aria-hidden="true"
                                             className="
-                                                h-4 w-4
-                                                rounded-full
-                                                border-2 border-accent/30
-                                                border-t-accent
+                                                h-4 w-4 rounded-full
+                                                border-2 border-accent/30 border-t-accent
                                                 animate-[spin_2s_linear_infinite]
                                             "
                                         />
 
-                                        <span className="text-xs font-body text-accent font-bold ps-2">
+                                        <span 
+                                            role="status"
+                                            aria-label="Degree currently in progress"
+                                            className="
+                                                ps-2
+                                                text-xs font-body text-accent font-bold
+                                            "
+                                        >
                                             In Progress
                                         </span>
                                     </div>
@@ -405,14 +166,11 @@ export default function Education() {
                                             src="/pennState.png"
                                             alt="Penn State University Logo"
                                             className="
-                                                block md:hidden
-                                                h-[60px] w-[60px]
-                                                object-contain
+                                                block h-[60px] w-[60px] object-contain
+                                                p-1 me-2
                                                 border border-border/20
-                                                rounded-lg
-                                                p-1
-                                                bg-surface
-                                                me-2
+                                                rounded-lg bg-surface
+                                                md:hidden
                                             "
                                         />
                                     </div>
@@ -421,33 +179,39 @@ export default function Education() {
                                     <div className="flex-1 min-w-0 ">
 
                                         {/* Location */}
-                                        <div>
-                                            <span className="font-heading2 text-primaryText font-black text-base 
-                                                            md:text-2xl lg:text-3xl">
-                                                Pennsylvania State University
-                                            </span>
-                                        </div>
+                                        <h3 
+                                            className="
+                                                card-header
+                                            "
+                                        >
+                                            Pennsylvania State University
+                                        </h3>
 
                                         {/* Title */}
-                                        <div>
-                                            <span className="font-body font-semibold text-highlight text-xs leading-none
-                                                            md:text-base lg:text-lg">
-                                                Associate of Science in Information Sciences and Technology (Application Development)
-                                            </span>
-                                        </div>
+                                        <p
+                                            className="
+                                                colored-body-text
+                                            "
+                                        >
+                                            Associate of Science in Information Sciences and Technology (Application Development)
+                                        </p>
 
                                         {/* Expected Date and GPA*/}
-                                        <div>
-                                            <span className="font-body text-primaryText text-xs
-                                                            md:text-sm lg:text-base">
-                                                Expected: Dec 2026 | GPA: 3.84
-                                            </span>
-                                        </div>
+                                        <p 
+                                            className="
+                                                secondary-body-text
+                                            "
+                                        >
+                                            Expected: Dec 2026 | GPA: 3.84
+                                        </p>
 
                                         {/* Description --> Medium to Large Screen ONLY */}
                                         <div className="mt-3 hidden md:block">
-                                            <p className="font-body text-primaryText text-xs
-                                                        md:text-sm lg:text-base">
+                                            <p 
+                                                className="
+                                                    secondary-body-text
+                                                "
+                                            >
                                                 Focused on building a strong foundation in software development, system design, and modern application development.
                                             </p>
                                         </div>
@@ -455,98 +219,136 @@ export default function Education() {
                                     </div>
 
                                     {/* Column 3 - Status --> Medium to Large Screen ONLY */}
-                                    <div className="hidden md:flex ml-auto shrink-0 items-start ps-8 lg:ps-12">
+                                    <div 
+                                        aria-label="Degree currently in progress"
+                                        className="
+                                            hidden shrink-0 ms-8
+                                            py-1 px-2 
+                                            rounded-lg bg-accent/10
+                                            border border-border/20
+                                            md:flex md:item-center
+                                            lg:ms-12
+                                        "
+                                    >
 
-                                        <div className="flex items-center py-1 px-2 rounded-lg border border-border/20 bg-accent/10">
+                                        {/* Animated Loader */}
+                                        <div
+                                            aria-hidden="true"
+                                            className="
+                                                h-5 w-5
+                                                rounded-full
+                                                border-2 border-accent/30 border-t-accent
+                                                animate-[spin_2s_linear_infinite]
+                                            "
+                                        />
 
-                                            {/* Animated Loader */}
-                                            <div
-                                                className="
-                                                    h-5 w-5
-                                                    rounded-full
-                                                    border-2 border-accent/30
-                                                    border-t-accent
-                                                    animate-[spin_2s_linear_infinite]
-                                                "
-                                            />
-
-                                            <span className="text-sm font-body text-accent font-bold ps-2">
-                                                In Progress
-                                            </span>
-
-                                        </div>
-
+                                        <span
+                                            className="
+                                                ps-2
+                                                text-sm font-body text-accent font-bold
+                                            "
+                                        >
+                                            In Progress
+                                        </span>
                                     </div>
-
                                 </div>
 
                                 {/* Row 2 - Description --> Small Screens ONLY*/}
-                                <div className="mt-3 block md:hidden">
-                                    <p className="font-body text-primaryText text-xs">
-                                        Focused on building a strong foundation in software development, system design, and modern application development.
-                                    </p>
-                                </div>
+                                <p 
+                                    className="
+                                        block mt-2
+                                        secondary-body-text
+                                        md:hidden
+                                    "
+                                >
+                                    Focused on building a strong foundation in software development, system design, and modern application development.
+                                </p>
 
                                 {/* Row 3 - Relevant Coursework Container */}
                                 <div className="mt-4 flex flex-col gap-2">
-                                    <span className="font-heading1 text-primaryText font-bold text-sm
-                                                    md:text-base lg:text-lg">
+                                    <h4 className="card-section-header">
                                         Relevant Coursework
-                                    </span>
+                                    </h4>
 
                                     {/* Penn State Coursework Items */}
-                                    {PennCourseWork.map((coursework, index) => {
+                                    {pennCourseWork.map((coursework, index) => {
                                         const isOpen = openIndex === index;
 
                                         return (
                                             <div
                                                 key={index}
-                                                className={`bg-surface border border-border/40 rounded-lg flex flex-col w-full py-2 px-2 justify-center
-                                                    md:px-3
-                                                    overflow-hidden 
+                                                className={`
+                                                    w-full py-2 px-2 overflow-hidden 
+                                                    flex flex-col justify-center
+                                                    rounded-lg bg-surface 
+                                                    border border-border/40
                                                     transition-all duration-500 ease-in-out
-                                                    ${isOpen ? "max-h-[500px] shadow-2xl shadow-hover/60" : "h-[40px] md:h-[50px] hover:bg-hover/10 hover:border-hover/60" }
+                                                    md:px-3
+                                                    ${isOpen 
+                                                        ? "max-h-[500px] shadow-2xl shadow-hover/60" 
+                                                        : "h-[40px] md:h-[50px] hover:bg-hover/10 hover:border-hover/60" 
+                                                    }
                                                 `}
                                             >
                                                 <button 
                                                     onClick={() => handleToggle(index)}
+                                                    aria-expanded={isOpen}
+                                                    aria-controls={`coursework-panel-${index}`}
+                                                    id={`coursework-button-${index}`}
+                                                    aria-label={`${coursework.name}, ${coursework.courseList.length} courses, ${isOpen ? "Collapse" : "Expand"}`}
                                                     className="
                                                         transition-transform duration-300 ease-in-out
                                                     "
                                                 >
-
                                                     <div className="flex flex-row items-center gap-2 w-full">
+
                                                         {/* Coursework Image */}
-                                                        <div>
-                                                            <img 
-                                                                src={coursework.img}
-                                                                alt={coursework.name}
-                                                                className="h-5 w-5
-                                                                        md:h-7 md:w-7"/>
-                                                        </div>
+                                                        <img 
+                                                            aria-hidden="true"
+                                                            src={coursework.img}
+                                                            alt={coursework.name}
+                                                            className="
+                                                                h-5 w-5
+                                                                md:h-7 md:w-7
+                                                            "
+                                                        />
 
                                                         {/* Coursework Category */}
-                                                        <div>
-                                                            <span className="font-heading1 text-primaryText font-semibold text-xs
-                                                                            md:text-sm lg:text-base md:ps-3">
-                                                                {coursework.name}
-                                                            </span>
-                                                        </div>
+                                                        <h5 
+                                                            className="
+                                                                dropdown-section-header
+                                                                md:ps-3
+                                                            "
+                                                        >
+                                                            {coursework.name}
+                                                        </h5>
 
                                                         {/* Right Side - Courses + Arrow */}
                                                         <div className="ml-auto flex items-center gap-1 md:gap-2">
 
                                                             {/* Number of Courses */}
-                                                            <span className="font-body text-textMuted text-xs
-                                                                            md:text-sm lg:text-base">
-                                                                {coursework.numOfCourses} Courses
-                                                            </span>
+                                                            <p 
+                                                                className="
+                                                                    font-body text-textMuted text-xs
+                                                                    md:text-sm 
+                                                                    lg:text-base
+                                                                "
+                                                            >
+                                                                {coursework.courseList.length} Courses
+                                                            </p>
 
                                                             {/* Down Arrow Icon */}
                                                             <svg
-                                                                className={`w-4 h-4 md:w-6 md:h-6 text-highlight transition-transform duration-300 ${
-                                                                    isOpen ? "rotate-180" : ""
-                                                                }`}
+                                                                className={`
+                                                                    w-4 h-4 
+                                                                    text-highlight 
+                                                                    transition-transform duration-300 
+                                                                    md:w-6 md:h-6
+                                                                    ${isOpen 
+                                                                        ? "rotate-180" 
+                                                                        : ""
+                                                                    }`
+                                                                }
                                                                 fill="none"
                                                                 viewBox="0 0 24 24"
                                                                 stroke="currentColor"
@@ -558,26 +360,36 @@ export default function Education() {
                                                                     d="M19 9l-7 7-7-7"
                                                                 />
                                                             </svg>
-
                                                         </div>
                                                     </div>
-
                                                 </button>
 
                                                 {/* Hidden Content - Coursework List */}
-                                                <div 
-                                                    className={`transition-all duration-500 ease-in-out
+                                                <div
+                                                    id={`coursework-panel-${index}`}
+                                                    role="region"
+                                                    aria-labelledby={`coursework-button-${index}`} 
+                                                    className={`
+                                                        transition-all duration-500 ease-in-out
                                                         overflow-hidden
-                                                        ${isOpen ? "opacity-100 translate-y-0 mt-2 pb-2" : "opacity-0 -translate-y-3 max-h-0"}
+                                                        ${isOpen 
+                                                            ? "opacity-100 translate-y-0 mt-2 pb-2" 
+                                                            : "opacity-0 -translate-y-3 max-h-0"
+                                                        }
                                                     `}
                                                 >
 
                                                     {/* Animated Divider */}
                                                     <div
+                                                        aria-hidden="true"
                                                         className={`
-                                                            relative w-full h-[1.5px] md:h-[2.5px] overflow-hidden
+                                                            relative w-full h-[1.5px] overflow-hidden
                                                             transition-opacity duration-100
-                                                            ${isOpen ? "opacity-100" : "opacity-0"}
+                                                            md:h-[2.5px]
+                                                            ${isOpen 
+                                                                ? "opacity-100" 
+                                                                : "opacity-0"
+                                                            }
                                                         `}
                                                     >
 
@@ -589,19 +401,14 @@ export default function Education() {
                                                             className="
                                                                 absolute top-0 left-[-30%]
                                                                 h-full w-1/2
-                                                                bg-gradient-to-r
-                                                                from-transparent
-                                                                via-accent/40
-                                                                to-transparent
-                                                                blur-[1px]
+                                                                bg-gradient-to-r from-transparent via-accent/40 to-transparent blur-[1px]
                                                                 animate-[dividerSlide_2.5s_ease-in-out_infinite_alternate]
                                                                 md:animate-[dividerSlide_4s_ease-in-out_infinite_alternate]
                                                             "
                                                         />
-
                                                     </div>
 
-                                                    {PennCourseWork[index].courseList.map((course, courseIndex) => (
+                                                    {pennCourseWork[index].courseList.map((course, courseIndex) => (
                                                         <button key={courseIndex} 
                                                                 onClick={() => setSelectedCourse(course)}
                                                                 className="mt-4 ms-5"
@@ -613,22 +420,33 @@ export default function Education() {
                                                     ))}
 
                                                     {/* Information Hint */}
-                                                    <div className="flex flex-row mt-5 items-center md:items-end ">
+                                                    <div 
+                                                        className="
+                                                            mt-5
+                                                            flex flex-row items-center 
+                                                            md:items-end 
+                                                        "
+                                                    >
                                                         <img
                                                             src="/Icons/information_symb.png"
-                                                            alt="Information Icon"
-                                                            className="h-3 w-3 inline-block ms-2
-                                                                    md:h-4 md:w-4"
+                                                            alt=""
+                                                            aria-hidden="true"
+                                                            className="
+                                                                inline-block h-3 w-3 ms-2
+                                                                md:h-4 md:w-4
+                                                            "
                                                         />
-                                                        <span className="text-xs text-textMuted font-body ms-2 w-2/3
-                                                                        lg:text-sm ">
+                                                        <span 
+                                                            className="
+                                                                ms-2 w-2/3
+                                                                text-xs text-textMuted font-body
+                                                                lg:text-sm 
+                                                                "
+                                                            >
                                                             Tap on a course to view key concepts and description.
                                                         </span>
                                                     </div>
-
-
                                                 </div>
-
                                             </div>
                                         )
                                     })}
@@ -646,8 +464,7 @@ export default function Education() {
                                             <div
                                                 className="
                                                     absolute inset-0
-                                                    bg-cardDark/20
-                                                    backdrop-blur-sm
+                                                    bg-cardDark/20 backdrop-blur-sm
                                                     animate-in fade-in duration-300
                                                 "
                                                 onClick={() => setSelectedCourse(null)}
@@ -656,34 +473,43 @@ export default function Education() {
                                             {/* Modal */}
                                             <div
                                                 className="
-                                                    relative z-10
-                                                    bg-surface border border-border/20
-                                                    rounded-2xl w-full max-w-2xl min-h-[50vh] max-h-[75vh]
-                                                    shadow-2xl
+                                                    relative z-10 overflow-hidden
                                                     flex flex-col
+                                                    w-full max-w-2xl min-h-[50vh] max-h-[75vh]
+                                                    bg-surface rounded-2xl
+                                                    border border-border/20
+                                                    shadow-2xl
                                                     animate-in fade-in zoom-in-95 duration-300
-                                                    overflow-hidden
                                                 "
                                                 onClick={(e) => e.stopPropagation()}
                                             >
+
                                                 {/* Scrollable Content */}
                                                 <div className="flex-1 overflow-y-auto p-6 custom-scrollbar">
 
                                                     {/* Header */}
                                                     <div className="flex items-start justify-between gap-4">
                                                         <div>
-                                                            <h2 className="font-heading2 text-primaryText text-lg font-bold
-                                                                            md:text-xl lg:text-2xl">
+                                                            <h2 
+                                                                className="
+                                                                    font-heading2 text-primaryText text-lg font-bold
+                                                                    md:text-xl 
+                                                                    lg:text-2xl
+                                                                "
+                                                            >
                                                                 {selectedCourse.name}
                                                             </h2>
                                                         </div>
 
                                                         <button
                                                             onClick={() => setSelectedCourse(null)}
-                                                            className="text-highlight text-xl
-                                                                    transition-colors transition-all ease-in-out duration-300
-                                                                    hover:text-hover hover:text-bold
-                                                                    md:text-2xl lg:text-3xl"
+                                                            className="
+                                                                text-highlight text-xl
+                                                                transition-colors transition-all ease-in-out duration-300
+                                                                hover:text-hover hover:text-bold
+                                                                md:text-2xl 
+                                                                lg:text-3xl
+                                                            "
                                                         >
                                                             ✕
                                                         </button>
@@ -691,9 +517,11 @@ export default function Education() {
 
                                                     {/* Animated Divider */}
                                                     <div
+                                                        aria-hidden="true"
                                                         className={`
-                                                            relative w-full h-[2.5px] md:h-[3.5px] overflow-hidden
-                                                            transition-opacity duration-100 mt-2
+                                                            relative w-full h-[2.5px] mt-2 overflow-hidden
+                                                            transition-opacity duration-100
+                                                            md:h-[3.5px]
                                                         `}
                                                     >
 
@@ -705,22 +533,20 @@ export default function Education() {
                                                             className="
                                                                 absolute top-0 left-[-30%]
                                                                 h-full w-1/2
-                                                                bg-gradient-to-r
-                                                                from-transparent
-                                                                via-accent/40
-                                                                to-transparent
-                                                                blur-[1px]
+                                                                bg-gradient-to-r from-transparent via-accent/40 to-transparent blur-[1px]
                                                                 animate-[dividerSlide_2.5s_ease-in-out_infinite_alternate]
                                                                 md:animate-[dividerSlide_4s_ease-in-out_infinite_alternate]
                                                             "
                                                         />
-
                                                     </div>
 
                                                     {/* Description */}
                                                     <div className="mt-4">
-                                                        <p className="font-body text-textMuted leading-relaxed text-sm
-                                                                    md:text-base">
+                                                        <p className="
+                                                            font-body text-textMuted leading-relaxed text-sm
+                                                            md:text-base
+                                                            "
+                                                        >
                                                             {selectedCourse.description}
                                                         </p>
                                                     </div>
@@ -744,46 +570,51 @@ export default function Education() {
                                                         )}
                                                     </div>
                                                 </div>
-
                                             </div>
                                         </div>
                                     )}
-
-
                                 </div>
-
-
                             </div>
-
-                        </div>
-
+                        </article>
                     </div>
 
-                    {/* Row 3 - Item 2 - CodeCademy Full Stack */}
+                    {/* Item 2 - CodeCademy Full Stack */}
                     <div className="relative flex w-full">
 
                         {/* Timeline Dot */}
-                        <div className="relative z-10 mt-2">
-                            <div className="h-[12px] w-[12px] rounded-full bg-accent animate-[pulseGlow_3s_ease-in-out_infinite] z-10"/>
+                        <div className="relative z-10 mt-2" aria-hidden="true">
+                            <div 
+                                className="
+                                    h-[12px] w-[12px] z-10
+                                    rounded-full bg-accent 
+                                    animate-[pulseGlow_3s_ease-in-out_infinite]
+                                "
+                            />
                         </div>
 
-                        {/* Item 1 - Card */}
-                        <div className="w-full bg-surface px-2 py-2 ms-3 md:py-4 md:px-4 rounded-2xl shadow-lg shadow-accent/10 border border-border/20 md:flex md:flex-row">
+                        {/* Item 2 - Codecademy - Card */}
+                        <article 
+                            className="
+                                w-full px-2 py-2 ms-3 
+                                bg-surface rounded-2xl 
+                                shadow-lg shadow-accent/10 
+                                border border-border/20 
+                                md:flex md:flex-row md:py-4 md:px-4
+                            "
+                        >
 
                             {/* Column 1 - Image - Medium to Large Screen Only */}
                             <div className="shrink-0">
                                 <img 
                                     src="/codecademy.png"
-                                    alt="CodeCademy Logo"
+                                    alt=""
+                                    aria-hidden="true"
                                     className="
-                                        hidden md:block
-                                        h-[80px] w-[80px]
-                                        object-contain
+                                        hidden
+                                        h-[80px] w-[80px] p-1 me-4 object-contain
                                         border border-border/20
-                                        rounded-lg
-                                        p-1
-                                        bg-surface
-                                        me-4
+                                        rounded-lg bg-surface
+                                        md:block
                                     "
                                 />
                             </div>
@@ -793,20 +624,33 @@ export default function Education() {
 
                                 {/* Status --> Small Screen ONLY */}
                                 <div className="flex justify-end mb-2 block md:hidden">
-                                    <div className="flex flex-row py-1 px-2 rounded-lg border border-border/20 items-center bg-accent/10">
+                                    <div 
+                                        className="
+                                            flex flex-row items-center
+                                            py-1 px-2 
+                                            rounded-lg bg-accent/10
+                                            border border-border/20
+                                        "
+                                    >
 
                                         {/* Animated Loader */}
                                         <div
+                                            aria-hidden="true"
                                             className="
                                                 h-4 w-4
                                                 rounded-full
-                                                border-2 border-accent/30
-                                                border-t-accent
+                                                border-2 border-accent/30 border-t-accent
                                                 animate-[spin_2s_linear_infinite]
                                             "
                                         />
 
-                                        <span className="text-xs font-body text-accent font-bold ps-2">
+                                        <span 
+                                            role="status"
+                                            aria-label="Certificate currently in progress"
+                                            className="
+                                                text-xs font-body text-accent font-bold ps-2
+                                            "
+                                        >
                                             In Progress
                                         </span>
                                     </div>
@@ -821,14 +665,11 @@ export default function Education() {
                                             src="/codecademy.png"
                                             alt="CodeCademy Logo"
                                             className="
-                                                block md:hidden
-                                                h-[60px] w-[60px]
-                                                object-contain
+                                                block p-1 me-2
+                                                h-[60px] w-[60px] object-contain
                                                 border border-border/20
-                                                rounded-lg
-                                                p-1
-                                                bg-surface
-                                                me-2
+                                                rounded-lg bg-surface
+                                                md:hidden
                                             "
                                         />
                                     </div>
@@ -837,78 +678,94 @@ export default function Education() {
                                     <div className="flex-1 min-w-0 ">
 
                                         {/* Location */}
-                                        <div>
-                                            <span className="font-heading2 text-primaryText font-black text-base 
-                                                            md:text-2xl lg:text-3xl">
-                                                Codecademy
-                                            </span>
-                                        </div>
+                                        <h3 
+                                            className="
+                                                card-header
+                                            "
+                                        >
+                                            Codecademy
+                                        </h3>
 
                                         {/* Title */}
-                                        <div>
-                                            <span className="font-body font-semibold text-highlight text-xs leading-none
-                                                            md:text-base lg:text-lg">
-                                                Full-Stack Engineer Career Path Certificate
-                                            </span>
-                                        </div>
+                                        <p 
+                                            className="
+                                                colored-body-text
+                                            "
+                                        >
+                                            Full-Stack Engineer Career Path Certificate
+                                        </p>
 
                                         {/* Expected Date and GPA*/}
-                                        <div>
-                                            <span className="font-body text-primaryText text-xs
-                                                            md:text-sm lg:text-base">
-                                                Completed: 
-                                            </span>
-                                        </div>
+                                        <p 
+                                            className="
+                                                secondary-body-text
+                                            "
+                                        >
+                                            Completed: 
+                                        </p>
 
                                         {/* Description --> Medium to Large Screen ONLY */}
                                         <div className="mt-3 hidden md:block">
-                                            <p className="font-body text-primaryText text-xs
-                                                        md:text-sm lg:text-base">
+                                            <p 
+                                                className="
+                                                    secondary-body-text
+                                                "
+                                            >
                                                 Comprehensive training in full-stack web development, including modern JavaScript, front-end frameworks, back-end development, and databases.
                                             </p>
                                         </div>
-
                                     </div>
 
                                     {/* Column 3 - Status --> Medium to Large Screen ONLY */}
-                                    <div className="hidden md:flex ml-auto shrink-0 items-start ps-8 lg:ps-12">
+                                    <div 
+                                        aria-label="Certificate currently in progress"
+                                        className="
+                                            hidden shrink-0 ms-8
+                                            py-1 px-2 
+                                            rounded-lg bg-accent/10
+                                            border border-border/20
+                                            md:flex md:item-center
+                                            lg:ms-12
+                                        "
+                                    >
 
-                                        <div className="flex items-center py-1 px-2 rounded-lg border border-border/20 bg-accent/10">
+                                        {/* Animated Loader */}
+                                        <div
+                                            aria-hidden="true"
+                                            className="
+                                                h-5 w-5
+                                                rounded-full
+                                                border-2 border-accent/30 border-t-accent
+                                                animate-[spin_2s_linear_infinite]
+                                            "
+                                        />
 
-                                            {/* Animated Loader */}
-                                            <div
-                                                className="
-                                                    h-5 w-5
-                                                    rounded-full
-                                                    border-2 border-accent/30
-                                                    border-t-accent
-                                                    animate-[spin_2s_linear_infinite]
-                                                "
-                                            />
-
-                                            <span className="text-sm font-body text-accent font-bold ps-2">
-                                                In Progress
-                                            </span>
-
-                                        </div>
-
+                                        <span 
+                                            className="
+                                                text-sm font-body text-accent font-bold ps-2
+                                            "
+                                        >
+                                            In Progress
+                                        </span>
                                     </div>
-
                                 </div>
 
                                 {/* Row 2 - Description --> Small Screens ONLY*/}
-                                <div className="mt-3 block md:hidden">
-                                    <p className="font-body text-primaryText text-xs">
-                                        Comprehensive training in full-stack web development, including modern JavaScript, front-end frameworks, back-end development, and databases.
-                                    </p>
-                                </div>
+                                <p 
+                                    className="
+                                        block mt-2
+                                        secondary-body-text
+                                        md:hidden
+                                        "
+                                    >
+                                    Comprehensive training in full-stack web development, including modern JavaScript, front-end frameworks, back-end development, and databases.
+                                </p>
 
                                 {/* Row 3 - Curriculum Highlights Container */}
                                 <div className="mt-4 flex flex-col gap-2">
-                                    <span className="font-heading1 text-primaryText font-bold text-sm
-                                                    md:text-base lg:text-lg">
+                                    <h4 className="card-section-header">
                                         Curriculum Highlights
-                                    </span>
+                                    </h4>
 
                                     {/* CodeCademy - Full Stack Engineer - Coursework Items */}
                                     {codecademyFullStackCoursework.map((coursework, index) => {
@@ -917,10 +774,17 @@ export default function Education() {
                                         return (
                                             <div
                                                 key={index}
-                                                className={`bg-surface border border-border/40 rounded-lg flex flex-col w-full py-2 px-2 justify-center
-                                                    md:px-3
+                                                className={`
+                                                    w-full py-2 px-2
+                                                    flex flex-col justify-center
+                                                    bg-surface rounded-lg
+                                                    border border-border/40
                                                     overflow-hidden transition-all duration-500 ease-in-out
-                                                    ${isCodecademyOpen ? "max-h-[500px] shadow-2xl shadow-hover/60" : "h-[40px] md:h-[50px] hover:bg-hover/10 hover:border-hover/60" }
+                                                    md:px-3
+                                                    ${isCodecademyOpen 
+                                                        ? "max-h-[500px] shadow-2xl shadow-hover/60" 
+                                                        : "h-[40px] md:h-[50px] hover:bg-hover/10 hover:border-hover/60" 
+                                                    }
                                                 `}
                                             >
                                                 <button 
@@ -930,18 +794,28 @@ export default function Education() {
 
                                                     <div className="flex flex-row items-center gap-2 w-full">
                                                         {/* Coursework Image */}
-                                                        <div>
+                                                        <div
+                                                            aria-hidden="true"
+                                                        >
                                                             <img 
                                                                 src={coursework.img}
                                                                 alt={coursework.name}
-                                                                className="h-5 w-5
-                                                                        md:h-7 md:w-7"/>
+                                                                className="
+                                                                    h-5 w-5
+                                                                    md:h-7 md:w-7
+                                                                "
+                                                            />
                                                         </div>
 
                                                         {/* Coursework Category */}
                                                         <div>
-                                                            <span className="font-heading1 text-primaryText font-semibold text-xs
-                                                                            md:text-sm lg:text-base md:ps-3">
+                                                            <span 
+                                                                className="
+                                                                    font-heading1 text-primaryText font-semibold text-xs
+                                                                    md:text-sm md:ps-3
+                                                                    lg:text-base
+                                                                "
+                                                            >
                                                                 {coursework.name}
                                                             </span>
                                                         </div>
@@ -950,16 +824,28 @@ export default function Education() {
                                                         <div className="ml-auto flex items-center gap-1 md:gap-2">
 
                                                             {/* Number of Courses */}
-                                                            <span className="font-body text-textMuted text-xs
-                                                                            md:text-sm lg:text-base">
+                                                            <span 
+                                                                className="
+                                                                    font-body text-textMuted text-xs
+                                                                    md:text-sm 
+                                                                    lg:text-base
+                                                                "
+                                                            >
                                                                 {coursework.concepts.length} Topics
                                                             </span>
 
                                                             {/* Down Arrow Icon */}
                                                             <svg
-                                                                className={`w-4 h-4 md:w-6 md:h-6 text-highlight transition-transform duration-300 ${
-                                                                    isCodecademyOpen ? "rotate-180" : ""
-                                                                }`}
+                                                                className={`
+                                                                    w-4 h-4 
+                                                                    text-highlight 
+                                                                    transition-transform duration-300 
+                                                                    md:w-6 md:h-6
+                                                                    ${isCodecademyOpen 
+                                                                        ? "rotate-180" 
+                                                                        : ""
+                                                                    }
+                                                                `}
                                                                 fill="none"
                                                                 viewBox="0 0 24 24"
                                                                 stroke="currentColor"
@@ -971,26 +857,33 @@ export default function Education() {
                                                                     d="M19 9l-7 7-7-7"
                                                                 />
                                                             </svg>
-
                                                         </div>
                                                     </div>
-
                                                 </button>
 
                                                 {/* Hidden Content - Coursework List */}
                                                 <div 
-                                                    className={`transition-all duration-500 ease-in-out
+                                                    className={`
+                                                        transition-all duration-500 ease-in-out
                                                         overflow-hidden
-                                                        ${isCodecademyOpen ? "opacity-100 translate-y-0 mt-2 pb-2" : "opacity-0 -translate-y-3 max-h-0"}
+                                                        ${isCodecademyOpen 
+                                                            ? "opacity-100 translate-y-0 mt-2 pb-2" 
+                                                            : "opacity-0 -translate-y-3 max-h-0"
+                                                        }
                                                     `}
                                                 >
 
                                                     {/* Animated Divider */}
                                                     <div
+                                                        aria-hidden="true"
                                                         className={`
-                                                            relative w-full h-[1.5px] md:h-[2.5px] overflow-hidden
+                                                            relative w-full h-[1.5px] overflow-hidden
                                                             transition-opacity duration-100
-                                                            ${isCodecademyOpen ? "opacity-100" : "opacity-0"}
+                                                            md:h-[2.5px]
+                                                            ${isCodecademyOpen 
+                                                                ? "opacity-100" 
+                                                                : "opacity-0"
+                                                            }
                                                         `}
                                                     >
 
@@ -1002,16 +895,11 @@ export default function Education() {
                                                             className="
                                                                 absolute top-0 left-[-30%]
                                                                 h-full w-1/2
-                                                                bg-gradient-to-r
-                                                                from-transparent
-                                                                via-accent/40
-                                                                to-transparent
-                                                                blur-[1px]
+                                                                bg-gradient-to-r from-transparent via-accent/40 to-transparent blur-[1px]
                                                                 animate-[dividerSlide_2.5s_ease-in-out_infinite_alternate]
                                                                 md:animate-[dividerSlide_4s_ease-in-out_infinite_alternate]
                                                             "
                                                         />
-
                                                     </div>
 
                                                     {/* Curriculum Key Concepts */}
@@ -1025,26 +913,15 @@ export default function Education() {
                                                             </span>
                                                         ))}
                                                     </div>
-
-            
                                                 </div>
-
                                             </div>
                                         )
                                     })}
-
                                 </div>
-
-
                             </div>
-
-                        </div>
-
+                        </article>
                     </div>
-
                 </div>
-
-
             </div>
         </section>
     );

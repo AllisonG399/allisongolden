@@ -60,11 +60,31 @@ body {
     xl:text-lg
   }
 
+  /* H5 */
+  .dropdown-section-header {
+    @apply font-heading1 text-primaryText font-semibold text-xs
+    md:text-sm
+    lg:text-base
+  }
+
   /* Body Text */
   .body-text {
     @apply font-body text-textMuted text-sm
     lg:text-base
     2xl:text-lg
+  }
+
+  .colored-body-text {
+    @apply font-body font-semibold text-highlight text-xs 
+    md:text-base 
+    lg:text-lg
+  }
+
+  .secondary-body-text {
+    @apply pt-1
+    font-body text-primaryText text-xs
+    md:text-sm 
+    lg:text-base
   }
 
   /* Non-Clickable Pill */
