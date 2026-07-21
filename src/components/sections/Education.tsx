@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import {
     pennCourseWork,
     codecademyFullStackCoursework,
@@ -33,6 +33,13 @@ export default function Education() {
         };
     }, [selectedCourse]);
 
+
+    const closeButtonRef = useRef<HTMLButtonElement>(null);
+    useEffect(() => {
+        if (selectedCourse) {
+            closeButtonRef.current?.focus();
+        }
+    }, [selectedCourse]);
     
 
 
@@ -106,20 +113,18 @@ export default function Education() {
                         >
 
                             {/* Column 1 - Image - Medium to Large Screen Only */}
-                            <div className="shrink-0">
-                                <img 
-                                    src="/pennState.png"
-                                    alt=""
-                                    aria-hidden="true"
-                                    className="
-                                        hidden h-[80px] w-[80px] object-contain
-                                        p-1 me-4
-                                        border border-border/20
-                                        rounded-lg bg-surface
-                                        md:block
-                                    "
-                                />
-                            </div>
+                            <img 
+                                src="/pennState.png"
+                                alt=""
+                                aria-hidden="true"
+                                className="
+                                    hidden h-[80px] w-[80px] object-contain shrink-0
+                                    p-1 me-4
+                                    border border-border/20
+                                    rounded-lg bg-surface
+                                    md:block
+                                "
+                            />
 
                             {/* Card Content - Small Screen --> Full Width - Medium to Large Screen --> Column 2 */}
                             <div className="w-full">
@@ -161,19 +166,17 @@ export default function Education() {
                                 <div className="flex items-start w-full">
 
                                     {/* Column 1 - Image --> Small Screen Only*/}
-                                    <div className="shrink-0">
-                                        <img 
-                                            src="/pennState.png"
-                                            alt="Penn State University Logo"
-                                            className="
-                                                block h-[60px] w-[60px] object-contain
-                                                p-1 me-2
-                                                border border-border/20
-                                                rounded-lg bg-surface
-                                                md:hidden
-                                            "
-                                        />
-                                    </div>
+                                    <img 
+                                        src="/pennState.png"
+                                        alt="Penn State University Logo"
+                                        className="
+                                            block h-[60px] w-[60px] object-contain shrink-0
+                                            p-1 me-2
+                                            border border-border/20
+                                            rounded-lg bg-surface
+                                            md:hidden
+                                        "
+                                    />
 
                                     {/* Column 2 - Content */}
                                     <div className="flex-1 min-w-0 ">
@@ -270,186 +273,202 @@ export default function Education() {
                                         Relevant Coursework
                                     </h4>
 
-                                    {/* Penn State Coursework Items */}
-                                    {pennCourseWork.map((coursework, index) => {
-                                        const isOpen = openIndex === index;
+                                    <ul className=" flex flex-col gap-2">
+                                        {/* Penn State Coursework Items */}
+                                        {pennCourseWork.map((coursework, index) => {
+                                            const isOpen = openIndex === index;
 
-                                        return (
-                                            <div
-                                                key={index}
-                                                className={`
-                                                    w-full py-2 px-2 overflow-hidden 
-                                                    flex flex-col justify-center
-                                                    rounded-lg bg-surface 
-                                                    border border-border/40
-                                                    transition-all duration-500 ease-in-out
-                                                    md:px-3
-                                                    ${isOpen 
-                                                        ? "max-h-[500px] shadow-2xl shadow-hover/60" 
-                                                        : "h-[40px] md:h-[50px] hover:bg-hover/10 hover:border-hover/60" 
-                                                    }
-                                                `}
-                                            >
-                                                <button 
-                                                    onClick={() => handleToggle(index)}
-                                                    aria-expanded={isOpen}
-                                                    aria-controls={`coursework-panel-${index}`}
-                                                    id={`coursework-button-${index}`}
-                                                    aria-label={`${coursework.name}, ${coursework.courseList.length} courses, ${isOpen ? "Collapse" : "Expand"}`}
-                                                    className="
-                                                        transition-transform duration-300 ease-in-out
-                                                    "
-                                                >
-                                                    <div className="flex flex-row items-center gap-2 w-full">
-
-                                                        {/* Coursework Image */}
-                                                        <img 
-                                                            aria-hidden="true"
-                                                            src={coursework.img}
-                                                            alt={coursework.name}
-                                                            className="
-                                                                h-5 w-5
-                                                                md:h-7 md:w-7
-                                                            "
-                                                        />
-
-                                                        {/* Coursework Category */}
-                                                        <h5 
-                                                            className="
-                                                                dropdown-section-header
-                                                                md:ps-3
-                                                            "
-                                                        >
-                                                            {coursework.name}
-                                                        </h5>
-
-                                                        {/* Right Side - Courses + Arrow */}
-                                                        <div className="ml-auto flex items-center gap-1 md:gap-2">
-
-                                                            {/* Number of Courses */}
-                                                            <p 
-                                                                className="
-                                                                    font-body text-textMuted text-xs
-                                                                    md:text-sm 
-                                                                    lg:text-base
-                                                                "
-                                                            >
-                                                                {coursework.courseList.length} Courses
-                                                            </p>
-
-                                                            {/* Down Arrow Icon */}
-                                                            <svg
-                                                                className={`
-                                                                    w-4 h-4 
-                                                                    text-highlight 
-                                                                    transition-transform duration-300 
-                                                                    md:w-6 md:h-6
-                                                                    ${isOpen 
-                                                                        ? "rotate-180" 
-                                                                        : ""
-                                                                    }`
-                                                                }
-                                                                fill="none"
-                                                                viewBox="0 0 24 24"
-                                                                stroke="currentColor"
-                                                            >
-                                                                <path
-                                                                    strokeLinecap="round"
-                                                                    strokeLinejoin="round"
-                                                                    strokeWidth={2}
-                                                                    d="M19 9l-7 7-7-7"
-                                                                />
-                                                            </svg>
-                                                        </div>
-                                                    </div>
-                                                </button>
-
-                                                {/* Hidden Content - Coursework List */}
-                                                <div
-                                                    id={`coursework-panel-${index}`}
-                                                    role="region"
-                                                    aria-labelledby={`coursework-button-${index}`} 
+                                            return (
+                                                <li
+                                                    key={index}
                                                     className={`
+                                                        w-full py-2 px-2 overflow-hidden 
+                                                        flex flex-col justify-center
+                                                        rounded-lg bg-surface 
+                                                        border border-border/40
                                                         transition-all duration-500 ease-in-out
-                                                        overflow-hidden
+                                                        md:px-3
                                                         ${isOpen 
-                                                            ? "opacity-100 translate-y-0 mt-2 pb-2" 
-                                                            : "opacity-0 -translate-y-3 max-h-0"
+                                                            ? "max-h-[500px] shadow-2xl shadow-hover/60" 
+                                                            : "h-[40px] md:h-[50px] hover:bg-hover/10 hover:border-hover/60" 
                                                         }
                                                     `}
                                                 >
 
-                                                    {/* Animated Divider */}
+                                                    {/* Coursework Category --> Expands to show list of courses */}
+                                                    <button 
+                                                        onClick={() => handleToggle(index)}
+                                                        aria-expanded={isOpen}
+                                                        aria-controls={`coursework-panel-${index}`}
+                                                        id={`coursework-button-${index}`}
+                                                        aria-label={`${coursework.name}, ${coursework.courseList.length} courses, ${isOpen ? "Collapse" : "Expand"}`}
+                                                        className="
+                                                            transition-transform duration-300 ease-in-out
+                                                        "
+                                                    >
+                                                        <div className="flex flex-row items-center gap-2 w-full">
+
+                                                            {/* Coursework Image */}
+                                                            <img 
+                                                                aria-hidden="true"
+                                                                src={coursework.img}
+                                                                alt=""
+                                                                className="
+                                                                    h-5 w-5
+                                                                    md:h-7 md:w-7
+                                                                "
+                                                            />
+
+                                                            {/* Coursework Category */}
+                                                            <h5 
+                                                                className="
+                                                                    dropdown-section-header
+                                                                    md:ps-3
+                                                                "
+                                                            >
+                                                                {coursework.name}
+                                                            </h5>
+
+                                                            {/* Right Side - Courses + Arrow */}
+                                                            <div className="ml-auto flex items-center gap-1 md:gap-2">
+
+                                                                {/* Number of Courses */}
+                                                                <p 
+                                                                    className="
+                                                                        font-body text-textMuted text-xs
+                                                                        md:text-sm 
+                                                                        lg:text-base
+                                                                    "
+                                                                >
+                                                                    {coursework.courseList.length} Courses
+                                                                </p>
+
+                                                                {/* Down Arrow Icon */}
+                                                                <svg
+                                                                    aria-hidden="true"
+                                                                    focusable="false"
+                                                                    className={`
+                                                                        w-4 h-4 
+                                                                        text-highlight 
+                                                                        transition-transform duration-300 
+                                                                        md:w-6 md:h-6
+                                                                        ${isOpen 
+                                                                            ? "rotate-180" 
+                                                                            : ""
+                                                                        }`
+                                                                    }
+                                                                    fill="none"
+                                                                    viewBox="0 0 24 24"
+                                                                    stroke="currentColor"
+                                                                >
+                                                                    <path
+                                                                        strokeLinecap="round"
+                                                                        strokeLinejoin="round"
+                                                                        strokeWidth={2}
+                                                                        d="M19 9l-7 7-7-7"
+                                                                    />
+                                                                </svg>
+                                                            </div>
+                                                        </div>
+                                                    </button>
+
+                                                    {/* Hidden Content - Coursework List */}
                                                     <div
-                                                        aria-hidden="true"
+                                                        id={`coursework-panel-${index}`}
+                                                        role="region"
+                                                        aria-labelledby={`coursework-button-${index}`} 
+                                                        aria-hidden={!isOpen}
                                                         className={`
-                                                            relative w-full h-[1.5px] overflow-hidden
-                                                            transition-opacity duration-100
-                                                            md:h-[2.5px]
+                                                            transition-all duration-500 ease-in-out
+                                                            overflow-hidden
                                                             ${isOpen 
-                                                                ? "opacity-100" 
-                                                                : "opacity-0"
+                                                                ? "opacity-100 translate-y-0 mt-2 pb-2" 
+                                                                : "opacity-0 -translate-y-3 max-h-0"
                                                             }
                                                         `}
                                                     >
 
-                                                        {/* Base Line */}
-                                                        <div className="absolute inset-0 bg-border/20" />
-
-                                                        {/* Moving Shine */}
+                                                        {/* Animated Divider */}
                                                         <div
-                                                            className="
-                                                                absolute top-0 left-[-30%]
-                                                                h-full w-1/2
-                                                                bg-gradient-to-r from-transparent via-accent/40 to-transparent blur-[1px]
-                                                                animate-[dividerSlide_2.5s_ease-in-out_infinite_alternate]
-                                                                md:animate-[dividerSlide_4s_ease-in-out_infinite_alternate]
-                                                            "
-                                                        />
-                                                    </div>
-
-                                                    {pennCourseWork[index].courseList.map((course, courseIndex) => (
-                                                        <button key={courseIndex} 
-                                                                onClick={() => setSelectedCourse(course)}
-                                                                className="mt-4 ms-5"
-                                                        >
-                                                            <span className="course-pill">
-                                                                {course.name}
-                                                            </span>
-                                                        </button>
-                                                    ))}
-
-                                                    {/* Information Hint */}
-                                                    <div 
-                                                        className="
-                                                            mt-5
-                                                            flex flex-row items-center 
-                                                            md:items-end 
-                                                        "
-                                                    >
-                                                        <img
-                                                            src="/Icons/information_symb.png"
-                                                            alt=""
                                                             aria-hidden="true"
-                                                            className="
-                                                                inline-block h-3 w-3 ms-2
-                                                                md:h-4 md:w-4
-                                                            "
-                                                        />
-                                                        <span 
-                                                            className="
-                                                                ms-2 w-2/3
-                                                                text-xs text-textMuted font-body
-                                                                lg:text-sm 
+                                                            className={`
+                                                                relative w-full h-[1.5px] overflow-hidden
+                                                                transition-opacity duration-100
+                                                                md:h-[2.5px]
+                                                                ${isOpen 
+                                                                    ? "opacity-100" 
+                                                                    : "opacity-0"
+                                                                }
+                                                            `}
+                                                        >
+
+                                                            {/* Base Line */}
+                                                            <div className="absolute inset-0 bg-border/20" />
+
+                                                            {/* Moving Shine */}
+                                                            <div
+                                                                className="
+                                                                    absolute top-0 left-[-30%]
+                                                                    h-full w-1/2
+                                                                    bg-gradient-to-r from-transparent via-accent/40 to-transparent blur-[1px]
+                                                                    animate-[dividerSlide_2.5s_ease-in-out_infinite_alternate]
+                                                                    md:animate-[dividerSlide_4s_ease-in-out_infinite_alternate]
                                                                 "
-                                                            >
-                                                            Tap on a course to view key concepts and description.
-                                                        </span>
+                                                            />
+                                                        </div>
+
+                                                        <ul
+                                                            className="flex flex-row flex-wrap gap-3 mt-4"
+                                                        >
+                                                            {pennCourseWork[index].courseList.map((course, courseIndex) => (
+                                                                <li
+                                                                    key={courseIndex} 
+                                                                >
+                                                                    <button 
+                                                                        onClick={() => setSelectedCourse(course)}
+                                                                        aria-label={`View details for ${course.name}`}
+                                                                        className="course-pill"
+                                                                    >
+                                                                        
+                                                                        {course.name}
+                                                                        
+                                                                    </button>
+                                                                </li>
+                                                            ))}
+                                                        </ul>
+
+                                                        {/* Information Hint */}
+                                                        <div 
+                                                            className="
+                                                                mt-5
+                                                                flex flex-row items-center 
+                                                                md:items-end 
+                                                            "
+                                                        >
+                                                            <img
+                                                                src="/Icons/information_symb.png"
+                                                                alt=""
+                                                                aria-hidden="true"
+                                                                className="
+                                                                    inline-block h-3 w-3 ms-2
+                                                                    md:h-4 md:w-4
+                                                                "
+                                                            />
+                                                            <span 
+                                                                className="
+                                                                    ms-2 w-2/3
+                                                                    text-xs text-textMuted font-body
+                                                                    lg:text-sm 
+                                                                    "
+                                                                >
+                                                                Select a course to view its key concepts and description.
+                                                            </span>
+                                                        </div>
                                                     </div>
-                                                </div>
-                                            </div>
-                                        )
-                                    })}
+                                                </li>
+                                            )
+                                        })}
+                                    </ul>
 
                                     {selectedCourse && (
                                         <div
@@ -468,10 +487,15 @@ export default function Education() {
                                                     animate-in fade-in duration-300
                                                 "
                                                 onClick={() => setSelectedCourse(null)}
+                                                aria-hidden="true"
                                             />
 
                                             {/* Modal */}
                                             <div
+                                                role="dialog"
+                                                aria-modal="true"
+                                                aria-labelledby="course-modal-title"
+                                                aria-describedby="course-modal-description"
                                                 className="
                                                     relative z-10 overflow-hidden
                                                     flex flex-col
@@ -491,6 +515,7 @@ export default function Education() {
                                                     <div className="flex items-start justify-between gap-4">
                                                         <div>
                                                             <h2 
+                                                                id="course-modal-title"
                                                                 className="
                                                                     font-heading2 text-primaryText text-lg font-bold
                                                                     md:text-xl 
@@ -501,7 +526,10 @@ export default function Education() {
                                                             </h2>
                                                         </div>
 
+                                                        {/* Close Button */}
                                                         <button
+                                                            ref={closeButtonRef}
+                                                            aria-label="Close course details"
                                                             onClick={() => setSelectedCourse(null)}
                                                             className="
                                                                 text-highlight text-xl
@@ -542,9 +570,11 @@ export default function Education() {
 
                                                     {/* Description */}
                                                     <div className="mt-4">
-                                                        <p className="
-                                                            font-body text-textMuted leading-relaxed text-sm
-                                                            md:text-base
+                                                        <p 
+                                                            id="course-modal-description"
+                                                            className="
+                                                                font-body text-textMuted leading-relaxed text-sm
+                                                                md:text-base
                                                             "
                                                         >
                                                             {selectedCourse.description}
@@ -552,10 +582,10 @@ export default function Education() {
                                                     </div>
 
                                                     {/* Concepts */}
-                                                    <div className="mt-6 flex flex-wrap gap-2 md:gap-4">
+                                                    <ul className="mt-6 flex flex-wrap gap-2 md:gap-4">
                                                         {selectedCourse.concepts.map(
                                                             (concept: string, idx: number) => (
-                                                                <span
+                                                                <li
                                                                     key={idx}
                                                                     className="
                                                                         py-1 px-3 rounded-full
@@ -565,10 +595,10 @@ export default function Education() {
                                                                     "
                                                                 >
                                                                     {concept}
-                                                                </span>
+                                                                </li>
                                                             )
                                                         )}
-                                                    </div>
+                                                    </ul>
                                                 </div>
                                             </div>
                                         </div>
@@ -836,6 +866,8 @@ export default function Education() {
 
                                                             {/* Down Arrow Icon */}
                                                             <svg
+                                                                aria-hidden="true"
+                                                                focusable="false"
                                                                 className={`
                                                                     w-4 h-4 
                                                                     text-highlight 
