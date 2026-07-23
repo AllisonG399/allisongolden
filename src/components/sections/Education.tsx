@@ -5,6 +5,7 @@ import {
     pennCourseWork,
     codecademyFullStackCoursework,
 } from "@/data/education";
+import { motion } from "framer-motion";
 
 export default function Education() {
 
@@ -53,9 +54,8 @@ export default function Education() {
     const handleCodecademyToggle = (index: number) => {
         setOpenCodecademyIndex(prev => (prev === index ? null : index));
     };
-
         
-    // Lock background scroll when modal is open
+    {/* Lock background scroll when modal is open */}
     useEffect(() => {
         if (selectedCourse) {
             document.body.style.overflow = "hidden";
@@ -68,14 +68,56 @@ export default function Education() {
         };
     }, [selectedCourse]);
 
-    
+
+    {/* Motion for framer-motion */}
+    const container = {
+        hidden: {},
+        show: {
+            transition: {
+                staggerChildren: 0.2,
+                delayChildren: 0.3
+            },
+        },
+    };
+
+    const containerItem = {
+        hidden: {
+            opacity: 0,
+            y: 10
+        },
+        show: {
+            opacity: 1,
+            y: 0
+        },
+    };
+
+    const item = {
+        hidden: {
+            opacity: 0,
+            y: 10,
+        },
+        show: {
+            opacity: 1,
+            y: 0,
+            transition: {
+                duration: 1.3,
+                type: "spring" as const,
+                stiffness: 80,
+                damping: 12,
+            },
+        },
+    }
+
 
 
     return (
 
         // Education Section
-        <section 
-            id="education" 
+        <motion.section 
+            id="education"
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, amount: 0.25 }} 
             className="
                 flex flex-col items-center
                 pt-[150px] cursor-default
@@ -94,14 +136,19 @@ export default function Education() {
                 <div className="relative flex flex-col items-center gap-10 w-full">
 
                     {/* Header */}
-                    <div 
+                    <motion.div 
+                        variants={container}
+                        initial="hidden"
+                        whileInView="show"
+                        viewport={{ once: true, amount: 0.2 }}
                         className="
                             flex flex-col items-start w-full
                         "
                     >
 
                         {/* Header Divider */}
-                        <div 
+                        <motion.div 
+                            variants={containerItem}
                             className="flex flex-row items-center"
                         >
                             <div className="h-0.5 w-10 bg-accent/50 rounded-full" aria-hidden="true"/>
@@ -110,27 +157,48 @@ export default function Education() {
                             >
                                 Foundation
                             </span>
-                        </div>
+                        </motion.div>
 
                         {/* Header */}
-                        <h2 className="section-header">
+                        <motion.h2 
+                            variants={containerItem}
+                            className="section-header"
+                        >
                             Education
-                        </h2>
-                    </div>
+                        </motion.h2>
+                    </motion.div>
 
                     {/* Vertical Timeline Line */}
-                    <div className="absolute left-[5px] top-[110px] h-[calc(100%-110px)] w-[2px] bg-accent/40 rounded-full" aria-hidden="true"/>
+                    <motion.div 
+                        variants={item}
+                        initial="hidden"
+                        whileInView="show"
+                        viewport={{ once: true, amount: 0.2 }}
+                        className="absolute left-[5px] top-[110px] h-[calc(100%-110px)] w-[2px] bg-accent/40 rounded-full" 
+                        aria-hidden="true"
+                    />
 
                     {/* Item 1 - College */}
-                    <div className="relative flex w-full">
+                    <motion.div 
+                        variants={container}
+                        initial="hidden"
+                        whileInView="show"
+                        viewport={{ once: true, amount: 0.2 }}
+                        className="relative flex w-full"
+                    >
 
                         {/* Timeline Dot */}
-                        <div className="relative z-10 mt-2" aria-hidden="true">
+                        <motion.div 
+                            variants={containerItem}
+                            className="relative z-10 mt-2" 
+                            aria-hidden="true"
+                        >
                             <div className="h-[12px] w-[12px] rounded-full bg-accent animate-[pulseGlow_3s_ease-in-out_infinite] z-10"/>
-                        </div>
+                        </motion.div>
 
                         {/* Item 1- College - Card */}
-                        <article 
+                        <motion.article 
+                            variants={containerItem}
                             className="
                                 w-full px-2 py-2 ms-3
                                 bg-surface rounded-2xl 
@@ -141,7 +209,11 @@ export default function Education() {
                         >
 
                             {/* Column 1 - Image - Medium to Large Screen Only */}
-                            <img 
+                            <motion.img 
+                                variants={item}
+                                initial="hidden"
+                                whileInView="show"
+                                viewport={{ once: true, amount: 0.2 }}
                                 src="/pennState.png"
                                 alt=""
                                 aria-hidden="true"
@@ -158,7 +230,13 @@ export default function Education() {
                             <div className="w-full">
 
                                 {/* Status --> Small Screen ONLY */}
-                                <div className="flex justify-end mb-2 block md:hidden">
+                                <motion.div
+                                    variants={item}
+                                    initial="hidden"
+                                    whileInView="show"
+                                    viewport={{ once: true, amount: 0.2 }} 
+                                    className="flex justify-end mb-2 block md:hidden"
+                                >
                                     <div 
                                         className="
                                             flex flex-row items-center 
@@ -189,13 +267,20 @@ export default function Education() {
                                             In Progress
                                         </span>
                                     </div>
-                                </div>
+                                </motion.div>
 
                                 {/* Row 1 - Image + Location / Title + Status */}
-                                <div className="flex items-start w-full">
+                                <motion.div 
+                                    variants={container}
+                                    initial="hidden"
+                                    whileInView="show"
+                                    viewport={{ once: true, amount: 0.25 }}
+                                    className="flex items-start w-full"
+                                >
 
                                     {/* Column 1 - Image --> Small Screen Only*/}
-                                    <img 
+                                    <motion.img 
+                                        variants={containerItem}
                                         src="/pennState.png"
                                         alt="Penn State University Logo"
                                         className="
@@ -208,50 +293,57 @@ export default function Education() {
                                     />
 
                                     {/* Column 2 - Content */}
-                                    <div className="flex-1 min-w-0 ">
+                                    <motion.div 
+                                        variants={container}
+                                        className="flex-1 min-w-0"
+                                    >
 
                                         {/* Location */}
-                                        <h3 
+                                        <motion.h3 
+                                            variants={containerItem}
                                             className="
                                                 card-header
                                             "
                                         >
                                             Pennsylvania State University
-                                        </h3>
+                                        </motion.h3>
 
                                         {/* Title */}
-                                        <p
+                                        <motion.p
+                                            variants={containerItem}
                                             className="
                                                 colored-body-text
                                             "
                                         >
                                             Associate of Science in Information Sciences and Technology (Application Development)
-                                        </p>
+                                        </motion.p>
 
                                         {/* Expected Date and GPA*/}
-                                        <p 
+                                        <motion.p 
+                                            variants={containerItem}
                                             className="
                                                 secondary-body-text
                                             "
                                         >
                                             Expected: Dec 2026 | GPA: 3.84
-                                        </p>
+                                        </motion.p>
 
                                         {/* Description --> Medium to Large Screen ONLY */}
-                                        <div className="mt-3 hidden md:block">
-                                            <p 
-                                                className="
-                                                    secondary-body-text
-                                                "
-                                            >
-                                                Focused on building a strong foundation in software development, system design, and modern application development.
-                                            </p>
-                                        </div>
+                                        <motion.p 
+                                            variants={containerItem}
+                                            className="
+                                                mt-3 hidden md:block
+                                                secondary-body-text
+                                            "
+                                        >
+                                            Focused on building a strong foundation in software development, system design, and modern application development.
+                                        </motion.p>
 
-                                    </div>
+                                    </motion.div>
 
                                     {/* Column 3 - Status --> Medium to Large Screen ONLY */}
-                                    <div 
+                                    <motion.div 
+                                        variants={containerItem}
                                         aria-label="Degree currently in progress"
                                         className="
                                             hidden shrink-0 ms-8
@@ -282,11 +374,15 @@ export default function Education() {
                                         >
                                             In Progress
                                         </span>
-                                    </div>
-                                </div>
+                                    </motion.div>
+                                </motion.div>
 
                                 {/* Row 2 - Description --> Small Screens ONLY*/}
-                                <p 
+                                <motion.p 
+                                    variants={item}
+                                    initial="hidden"
+                                    whileInView="show"
+                                    viewport={{ once: true, amount: 0.25 }}
                                     className="
                                         block mt-2
                                         secondary-body-text
@@ -294,13 +390,19 @@ export default function Education() {
                                     "
                                 >
                                     Focused on building a strong foundation in software development, system design, and modern application development.
-                                </p>
+                                </motion.p>
 
                                 {/* Row 3 - Relevant Coursework Container */}
                                 <div className="mt-4 flex flex-col gap-2">
-                                    <h4 className="card-section-header">
+                                    <motion.h4 
+                                        variants={item}
+                                        initial="hidden"
+                                        whileInView="show"
+                                        viewport={{ once: true, amount: 0.25 }}
+                                        className="card-section-header"
+                                    >
                                         Relevant Coursework
-                                    </h4>
+                                    </motion.h4>
 
                                     <ul className="flex flex-col gap-2">
                                         {/* Penn State Coursework Items */}
@@ -308,7 +410,11 @@ export default function Education() {
                                             const isOpen = openIndex === index;
 
                                             return (
-                                                <li
+                                                <motion.li
+                                                    variants={item}
+                                                    initial="hidden"
+                                                    whileInView="show"
+                                                    viewport={{ once: true, amount: 0.25 }}
                                                     key={index}
                                                     className={`
                                                         w-full py-2 px-2 overflow-hidden 
@@ -332,13 +438,17 @@ export default function Education() {
                                                         id={`coursework-button-${index}`}
                                                         aria-label={`${coursework.name}, ${coursework.courseList.length} courses, ${isOpen ? "Collapse" : "Expand"}`}
                                                         className="
-                                                            transition-transform duration-300 ease-in-out
+                                                            transition-transform duration-500 ease-in-out
                                                         "
                                                     >
-                                                        <div className="flex flex-row items-center gap-2 w-full">
+                                                        <motion.div 
+                                                            variants={container}
+                                                            className="flex flex-row items-center gap-2 w-full"
+                                                        >
 
                                                             {/* Coursework Image */}
-                                                            <img 
+                                                            <motion.img 
+                                                                variants={containerItem}
                                                                 aria-hidden="true"
                                                                 src={coursework.img}
                                                                 alt=""
@@ -349,20 +459,25 @@ export default function Education() {
                                                             />
 
                                                             {/* Coursework Category */}
-                                                            <h5 
+                                                            <motion.h5 
+                                                                variants={containerItem}
                                                                 className="
                                                                     dropdown-section-header
                                                                     md:ps-3
                                                                 "
                                                             >
                                                                 {coursework.name}
-                                                            </h5>
+                                                            </motion.h5>
 
                                                             {/* Right Side - Courses + Arrow */}
-                                                            <div className="ml-auto flex items-center gap-1 md:gap-2">
+                                                            <motion.div 
+                                                                variants={container}
+                                                                className="ms-auto flex items-center gap-1 md:gap-2"
+                                                            >
 
                                                                 {/* Number of Courses */}
-                                                                <p 
+                                                                <motion.p 
+                                                                    variants={containerItem}
                                                                     className="
                                                                         font-body text-textMuted text-xs
                                                                         md:text-sm 
@@ -370,10 +485,11 @@ export default function Education() {
                                                                     "
                                                                 >
                                                                     {coursework.courseList.length} Courses
-                                                                </p>
+                                                                </motion.p>
 
                                                                 {/* Down Arrow Icon */}
-                                                                <svg
+                                                                <motion.svg
+                                                                    variants={containerItem}
                                                                     aria-hidden="true"
                                                                     focusable="false"
                                                                     className={`
@@ -396,9 +512,9 @@ export default function Education() {
                                                                         strokeWidth={2}
                                                                         d="M19 9l-7 7-7-7"
                                                                     />
-                                                                </svg>
-                                                            </div>
-                                                        </div>
+                                                                </motion.svg>
+                                                            </motion.div>
+                                                        </motion.div>
                                                     </button>
 
 
@@ -497,7 +613,7 @@ export default function Education() {
                                                         </div>
                                                     </div>
                                                     
-                                                </li>
+                                                </motion.li>
                                             )
                                         })}
                                     </ul>
@@ -638,8 +754,8 @@ export default function Education() {
                                     )}
                                 </div>
                             </div>
-                        </article>
-                    </div>
+                        </motion.article>
+                    </motion.div>
 
                     {/* Item 2 - CodeCademy Full Stack */}
                     <div className="relative flex w-full">
@@ -883,7 +999,7 @@ export default function Education() {
                                                             </h5>
 
                                                             {/* Right Side - Courses + Arrow */}
-                                                            <div className="ml-auto flex items-center gap-1 md:gap-2">
+                                                            <div className="ms-auto flex items-center gap-1 md:gap-2">
 
                                                                 {/* Number of Courses */}
                                                                 <p 
@@ -993,6 +1109,6 @@ export default function Education() {
                     </div>
                 </div>
             </div>
-        </section>
+        </motion.section>
     );
 }
