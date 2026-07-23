@@ -91,6 +91,7 @@ export default function Projects() {
 
         // Projects Section
         <motion.section 
+            aria-labelledby="project-heading"
             initial="hidden"
             whileInView="show"
             viewport={{ once: true, amount:0.25 }}
@@ -129,17 +130,18 @@ export default function Projects() {
                             className="flex flex-row items-center"
                         >
                             <div className="h-0.5 w-10 bg-accent/50 rounded-full" aria-hidden="true"/>
-                            <span 
+                            <p
                                 className="
                                     section-subheader
                                 "
                             >
                                 Experience
-                            </span>
+                            </p>
                         </motion.div>
 
                         {/* Header */}
                         <motion.h2 
+                            id="project-heading"
                             variants={item}
                             className="section-header"
                         >

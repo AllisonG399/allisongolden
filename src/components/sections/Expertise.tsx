@@ -119,6 +119,7 @@ export default function Expertise() {
 
         // Expertise Section
         <motion.section 
+            aria-labelledby="expertise-heading"
             initial="hidden"
             whileInView="show"
             viewport={{ once: true, amount:0.25 }}
@@ -154,16 +155,17 @@ export default function Expertise() {
                             className="flex flex-row items-center"
                         >
                             <div className="h-0.5 w-10 bg-accent/50 rounded-full" aria-hidden="true"/>
-                            <span className="
+                            <p className="
                                 section-subheader
                                 "
                             >
                                 Capabilities
-                            </span>
+                            </p>
                         </motion.div>
 
                         {/* Header */}
                         <motion.h2 
+                            id="experetise-heading"
                             variants={item}
                             className="section-header"
                         >

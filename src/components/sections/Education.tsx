@@ -126,7 +126,7 @@ export default function Education() {
                 damping: 12,
             },
         },
-    }
+    };
 
 
 
@@ -134,6 +134,7 @@ export default function Education() {
 
         // Education Section
         <motion.section 
+            aria-labelledby="education-heading"
             id="education"
             initial="hidden"
             whileInView="show"
@@ -172,15 +173,16 @@ export default function Education() {
                             className="flex flex-row items-center"
                         >
                             <div className="h-0.5 w-10 bg-accent/50 rounded-full" aria-hidden="true"/>
-                            <span 
+                            <p 
                                 className="section-subheader"
                             >
                                 Foundation
-                            </span>
+                            </p>
                         </motion.div>
 
                         {/* Header */}
                         <motion.h2 
+                            id="education-heading"
                             variants={containerItem}
                             className="section-header"
                         >
@@ -452,7 +454,7 @@ export default function Education() {
                                                         md:px-3
                                                         ${isOpen 
                                                             ? "max-h-[500px] shadow-2xl shadow-hover/60" 
-                                                            : "h-[40px] md:h-[50px] hover:bg-hover/10 hover:border-hover/60" 
+                                                            : "h-[40px] md:h-[50px] md:hover:bg-hover/10 md:hover:border-hover/60" 
                                                         }
                                                     `}
                                                 >
@@ -518,16 +520,14 @@ export default function Education() {
                                                                 <motion.svg
                                                                     variants={containerItem}
                                                                     aria-hidden="true"
-                                                                    focusable="false"
+                                                                    animate={{ rotate: isOpen ? 180 : 0 }}
+                                                                    transition={{ duration: 0.1 }}
                                                                     className={`
                                                                         w-4 h-4 
                                                                         text-highlight 
                                                                         transition-transform duration-300 
                                                                         md:w-6 md:h-6
-                                                                        ${isOpen 
-                                                                            ? "rotate-180" 
-                                                                            : ""
-                                                                        }`
+                                                                        `
                                                                     }
                                                                     fill="none"
                                                                     viewBox="0 0 24 24"
@@ -719,7 +719,7 @@ export default function Education() {
                                                             className="
                                                                 text-highlight text-xl
                                                                 transition-colors transition-all ease-in-out duration-300
-                                                                hover:text-hover hover:text-bold
+                                                                md:hover:text-hover md:hover:text-bold
                                                                 md:text-2xl 
                                                                 lg:text-3xl
                                                             "
@@ -1051,7 +1051,7 @@ export default function Education() {
                                                         md:px-3
                                                         ${isCodecademyOpen 
                                                             ? "max-h-[500px] shadow-2xl shadow-hover/60" 
-                                                            : "h-[40px] md:h-[50px] hover:bg-hover/10 hover:border-hover/60" 
+                                                            : "h-[40px] md:h-[50px] md:hover:bg-hover/10 md:hover:border-hover/60" 
                                                         }
                                                     `}
                                                 >
@@ -1116,16 +1116,14 @@ export default function Education() {
                                                                 <motion.svg
                                                                     variants={containerItem}
                                                                     aria-hidden="true"
+                                                                    animate={{ rotate: isCodecademyOpen ? 180 : 0 }}
+                                                                    transition={{ duration: 0.1 }}
                                                                     focusable="false"
                                                                     className={`
                                                                         w-4 h-4 
                                                                         text-highlight 
                                                                         transition-transform duration-300 
                                                                         md:w-6 md:h-6
-                                                                        ${isCodecademyOpen 
-                                                                            ? "rotate-180" 
-                                                                            : ""
-                                                                        }
                                                                     `}
                                                                     fill="none"
                                                                     viewBox="0 0 24 24"
