@@ -3,6 +3,7 @@ import React, { useState  } from "react";
 import emailjs from "@emailjs/browser";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faPaperPlane } from "@fortawesome/free-solid-svg-icons";
+import { motion } from "framer-motion";
 
 export default function Contact() {
 
@@ -105,6 +106,44 @@ export default function Contact() {
         }
     };
 
+    {/* Motion for framer-motion */}
+    const container = {
+        hidden: {},
+        show: {
+            transition: {
+                staggerChildren: 0.2,
+                delayChildren: 0.3
+            },
+        },
+    };
+
+    const containerItem = {
+        hidden: {
+            opacity: 0,
+            y: 10
+        },
+        show: {
+            opacity: 1,
+            y: 0
+        },
+    };
+
+    const item = {
+        hidden: {
+            opacity: 0,
+            y: 10,
+        },
+        show: {
+            opacity: 1,
+            y: 0,
+            transition: {
+                duration: 1.3,
+                type: "spring" as const,
+                stiffness: 80,
+                damping: 12,
+            },
+        },
+    };
 
     return (
 
@@ -127,7 +166,11 @@ export default function Contact() {
             >
 
                 {/* Contact Card */}
-                <div className="
+                <motion.div 
+                    initial="hidden"
+                    whileInView="show"
+                    viewport={{ once: true, amount: 0.20 }}
+                    className="
                         flex flex-col
                         w-full px-2 py-2 
                         bg-surface rounded-2xl 
@@ -144,14 +187,20 @@ export default function Contact() {
                     >
 
                         {/* Contact Header */}
-                        <div className="
+                        <motion.div 
+                            variants={container}
+                            initial="hidden"
+                            whileInView="show"
+                            viewport={{ once: true, amount: 0.2 }}
+                            className="
                                 p-3
                                 flex flex-row
                             "
                         >
 
                             {/* Contact Symbol */}
-                            <img
+                            <motion.img
+                                variants={containerItem}
                                 src="/Icons/contact_sym.png"
                                 alt=""
                                 aria-hidden="true"
@@ -163,7 +212,10 @@ export default function Contact() {
                             />
 
                             {/* Contact Header */}
-                            <div className="ms-4">
+                            <motion.div 
+                                variants={containerItem}
+                                className="ms-4"
+                            >
 
                                 <h2 
                                     id="contact-heading"
@@ -185,12 +237,15 @@ export default function Contact() {
                                     Let's connect! I'm always open to discussing new opportunities,
                                     collaborating on exciting projects, or just having a chat.
                                 </p>
-
-                            </div>
-                        </div>
+                            </motion.div>
+                        </motion.div>
 
                         {/* Horizontal Divider */}
-                        <div
+                        <motion.div
+                            variants={item}
+                            initial="hidden"
+                            whileInView="show"
+                            viewport={{ once: true, amount: 0.2 }}
                             aria-hidden="true"
                             className={`
                                 relative w-full h-[1.5px] mt-4 overflow-hidden
@@ -216,11 +271,16 @@ export default function Contact() {
                                     md:animate-[dividerSlide_4s_ease-in-out_infinite_alternate]
                                 "
                             />
-
-                        </div>
+                        </motion.div>
 
                         {/* Get In Touch Text */}
-                        <div className="mt-1 p-3 w-[85%]">
+                        <motion.div 
+                            variants={item}
+                            initial="hidden"
+                            whileInView="show"
+                            viewport={{ once: true, amount: 0.2 }}
+                            className="mt-1 p-3 w-[85%]"
+                        >
 
                             <h3 className="card-header">
                                 Get in Touch
@@ -229,18 +289,23 @@ export default function Contact() {
                             <p className="secondary-body-text">
                                 I'm currently seeking opportunities in software engineering and open to internships, full-time roles, and collaborative projects.
                             </p>
-
-                        </div>
+                        </motion.div>
 
                         {/* Contact Links */}
-                        <div className="
-                            flex flex-col
-                            gap-3 p-3 w-full
+                        <motion.div 
+                            variants={container}
+                            initial="hidden"
+                            whileInView="show"
+                            viewport={{ once: true, amount: 0.4 }}
+                            className="
+                                flex flex-col
+                                gap-3 p-3 w-full
                             "
                         >
 
                             {/* Email */}
-                            <a 
+                            <motion.a 
+                                variants={containerItem}
                                 className="contact-card"
                                 href="mailto:adgolden301@gmail.com"
                                 aria-label="Send an email to Allison Golden"
@@ -274,12 +339,12 @@ export default function Contact() {
                                     >
                                         adgolden301@gmail.com
                                     </p>
-
                                 </div>
-                            </a>
+                            </motion.a>
 
                             {/* LinkedIn */}
-                            <a 
+                            <motion.a 
+                                variants={containerItem}
                                 className="contact-card"
                                 href="https://www.linkedin.com/in/allison-golden301"
                                 aria-label="View Allison Golden's LinkedIn profile (opens in a new tab)"
@@ -317,12 +382,12 @@ export default function Contact() {
                                     >
                                         linkedin.com/in/allison-golden301
                                     </p>
-
                                 </div>
-                            </a>
+                            </motion.a>
 
                             {/* Git Hub */}
-                            <a 
+                            <motion.a 
+                                variants={containerItem}
                                 className="contact-card"
                                 href="https://github.com/AllisonG399"
                                 aria-label="View Allison Golden's GitHub profile (opens in a new tab)"
@@ -360,10 +425,11 @@ export default function Contact() {
                                        github.com/AllisonG399
                                     </p>
                                 </div>
-                            </a>
+                            </motion.a>
 
                             {/* Location */}
-                            <a 
+                            <motion.a
+                                variants={containerItem} 
                                 className="contact-card"
                                 href="https://www.google.com/maps/place/St+Robert,+MO/@37.8249831,-92.1443954,12z/data=!3m1!4b1!4m6!3m5!1s0x87dadd7b8de6051b:0xc662e12992dc3554!8m2!3d37.8280961!4d-92.1776664!16zL20vMHd6aG4?entry=ttu&g_ep=EgoyMDI2MDUyNi4wIKXMDSoASAFQAw%3D%3D"
                                 aria-label="View St. Robert, Missouri on Google Maps (opens in a new tab)"
@@ -400,15 +466,20 @@ export default function Contact() {
                                     >
                                         St Robert, Missouri
                                     </p>
-
                                 </div>
-                            </a>
-                        </div>
-
+                            </motion.a>
+                        </motion.div>
                     </div>
 
                     {/* Contact Vertical Divider */}
-                    <div className="hidden md:block md:shrink-0 w-0.5 h-100 bg-accent/50 rounded-full" aria-hidden="true"/>
+                    <motion.div 
+                        variants={item}
+                        initial="hidden"
+                        whileInView="show"
+                        viewport={{ once: true, amount: 0.2 }}
+                        className="hidden md:block md:shrink-0 w-0.5 h-100 bg-accent/50 rounded-full" 
+                        aria-hidden="true"
+                    />
 
                     {/* Contact Form - Column 2 */}
                     <div
@@ -422,7 +493,12 @@ export default function Contact() {
                     >
 
                         {/* Header */}
-                        <div>
+                        <motion.div
+                            variants={item}
+                            initial="hidden"
+                            whileInView="show"
+                            viewport={{ once: true, amount: 0.2 }}
+                        >
                             <h3
                                 id="contact-form-heading"
                                 className="card-header"
@@ -435,10 +511,14 @@ export default function Contact() {
                             >
                                 Fill out the form below and I’ll get back to you shortly.
                             </p>
-                        </div>
+                        </motion.div>
 
                         {/* Form */}
-                        <form
+                        <motion.form
+                            variants={container}
+                            initial="hidden"
+                            whileInView="show"
+                            viewport={{ once: true, amount: 0.3 }}
                             aria-labelledby="contact-form-heading"
                             aria-busy={isSending}
                             onSubmit={sendEmail}
@@ -446,10 +526,18 @@ export default function Contact() {
                         >
 
                             {/* Row */}
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <motion.div 
+                                variants={container}
+                                initial="hidden"
+                                whileInView="show"
+                                viewport={{ once: true, amount: 0.2 }}
+                                className="grid grid-cols-1 md:grid-cols-2 gap-4"
+                            >
 
                                 {/* Name */}
-                                <div>
+                                <motion.div
+                                    variants={containerItem}
+                                >
                                     <label 
                                         htmlFor="contact-name"
                                         className="contact-label"
@@ -478,12 +566,13 @@ export default function Contact() {
                                             maxLength={100}
                                             autoComplete="name"
                                         />
-
                                     </div>
-                                </div>
+                                </motion.div>
 
                                 {/* Email */}
-                                <div>
+                                <motion.div
+                                    variants={containerItem}
+                                >
                                     <label 
                                         htmlFor="contact-email"
                                         className="contact-label"
@@ -512,14 +601,17 @@ export default function Contact() {
                                             maxLength={255}
                                             autoComplete="email"
                                         />
-
                                     </div>
-                                </div>
-
-                            </div>
+                                </motion.div>
+                            </motion.div>
 
                             {/* Subject */}
-                            <div>
+                            <motion.div
+                                initial="hidden"
+                                whileInView="show"
+                                viewport={{ once: true, amount: 0.2 }}
+                                variants={containerItem}
+                            >
 
                                 <label 
                                     htmlFor="contact-subject"
@@ -549,13 +641,16 @@ export default function Contact() {
                                         autoComplete="off"
                                         spellCheck
                                     />
-
                                 </div>
-
-                            </div>
+                            </motion.div>
 
                             {/* Message */}
-                            <div>
+                            <motion.div
+                                variants={containerItem}
+                                initial="hidden"
+                                whileInView="show"
+                                viewport={{ once: true, amount: 0.2 }}
+                            >
 
                                 <label 
                                     htmlFor="contact-message"
@@ -607,10 +702,8 @@ export default function Contact() {
                                         maxLength={1000}
                                         spellCheck
                                     />
-
                                 </div>
-
-                            </div>
+                            </motion.div>
 
                             {/* Honey Pot */}
                             <div
@@ -644,7 +737,11 @@ export default function Contact() {
                             </div>
 
                             {/* Bottom Row */}
-                            <div
+                            <motion.div
+                                variants={item}
+                                initial="hidden"
+                                whileInView="show"
+                                viewport={{ once: true, amount: 0.2 }}
                                 className="
                                     flex flex-col
                                     md:flex-row md:justify-center
@@ -668,7 +765,6 @@ export default function Contact() {
                                         md:hover:scale-[1.02] md:hover:bg-hover/40 md:hover:text-primaryText md:hover:shadow-xl
                                     "
                                 >
-                    
 
                                     <FontAwesomeIcon
                                         icon={faPaperPlane}
@@ -683,16 +779,10 @@ export default function Contact() {
 
                                     {isSending ? "Sending..." : "Send Message"}
                                 </button>
-
-                    
-
-                            </div>
-
-                        </form>
-
+                            </motion.div>
+                        </motion.form>
                     </div>
-
-                </div>
+                </motion.div>
             </div>  
         </section>
     )
