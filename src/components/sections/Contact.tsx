@@ -15,6 +15,7 @@ export default function Contact() {
     });
 
     const [isSending, setIsSending] = useState(false);
+    const [statusMessage, setStatusMessage] = useState("");
 
     const isFormValid =
         formData.name.trim() &&
@@ -57,7 +58,7 @@ export default function Contact() {
         ;
 
         if (!isFormValid) {
-            alert("Please enter a valid name, email, and message (max 1000 characters).");
+            setStatusMessage("Please enter a valid name, email, and message (max 1000 characters).");
             return;
         }
 
@@ -65,7 +66,7 @@ export default function Contact() {
         const COOLDOWN = 10000; // 10 seconds
 
         if (lastSentTime && Date.now() - lastSentTime < COOLDOWN) {
-            alert("Please wait a few seconds before sending another message.");
+            setStatusMessage("Please wait a few seconds before sending another message.");
             return;
         }
 
@@ -86,7 +87,7 @@ export default function Contact() {
 
             setLastSentTime(Date.now());
 
-            alert("Message sent!");
+            setStatusMessage("Message sent!");
 
             setFormData({
                 name: "",
@@ -98,7 +99,7 @@ export default function Contact() {
 
         } catch (error) {
             console.error(error);
-            alert("Failed to send message.");
+            setStatusMessage("Failed to send message.");
         } finally {
             setIsSending(false);
         }
@@ -108,26 +109,31 @@ export default function Contact() {
     return (
 
         // Contact Section
-        <section id="contact" 
+        <section 
+            aria-labelledby="contact-heading"
+            id="contact" 
             className="
-                flex flex-col 
-                min-h-screen mt-24
-                md:items-center md:justify-center md:mt-16 md:mb-20
-                cursor-default
+                flex flex-col items-center
+                pt-[150px] cursor-default
             "
         >
 
             {/* Outer Container */}
-            <div className="px-2 md:px-4 w-full max-w-6xl">
+            <div
+                className="
+                    px-2 w-full max-w-6xl
+                    md:px-4
+                " 
+            >
 
                 {/* Contact Card */}
                 <div className="
-                    flex flex-col
-                    md:flex-row md:gap-3 md:py-8
-                    w-full px-2 py-2 
-                    bg-surface rounded-2xl 
-                    border border-border/30
-                    shadow-2xl shadow-hover/60
+                        flex flex-col
+                        w-full px-2 py-2 
+                        bg-surface rounded-2xl 
+                        border border-border/30
+                        shadow-2xl shadow-hover/60
+                        md:flex-row md:gap-3 md:py-8
                     "
                 >
 
@@ -139,40 +145,41 @@ export default function Contact() {
 
                         {/* Contact Header */}
                         <div className="
-                            p-3
-                            flex flex-row
+                                p-3
+                                flex flex-row
                             "
                         >
 
                             {/* Contact Symbol */}
-                            <div className="shrink-0
+                            <img
+                                src="/Icons/contact_sym.png"
+                                alt=""
+                                aria-hidden="true"
+                                className="
+                                    w-10 h-10
+                                    shrink-0
+                                    md:w-12 md:h-12
                                 "
-                            >
-                                <img
-                                    src="/Icons/contact_sym.png"
-                                    alt="Contact Symbol"
-                                    className="w-12 h-12
-                                        "
-                                />
-                            </div>
+                            />
 
                             {/* Contact Header */}
-                            <div className="
-                                ms-4
-                                "
-                            >
+                            <div className="ms-4">
 
-                                <span className="
-                                    text-primaryText text-3xl font-heading2 font-bold
-                                    md:text-4xl lg:text-5xl
+                                <h2 
+                                    id="contact-heading"
+                                    className="
+                                        text-primaryText font-heading2 font-bold text-3xl
+                                        md:text-4xl
+                                        lg:text-5xl
+                                        2xl:text-6xl
                                     "
                                 >
                                     Contact Me
-                                </span>
+                                </h2>
 
                                 <p className="
-                                    mt-2
-                                    text-textMuted text-sm font-body
+                                        mt-2
+                                        body-text
                                     "
                                 >
                                     Let's connect! I'm always open to discussing new opportunities,
@@ -183,11 +190,12 @@ export default function Contact() {
                         </div>
 
                         {/* Horizontal Divider */}
-                         <div
+                        <div
+                            aria-hidden="true"
                             className={`
-                                relative w-full h-[1.5px] md:h-[2.5px] overflow-hidden
-                                transition-opacity duration-100
-                                mt-4
+                                relative w-full h-[1.5px] mt-4 overflow-hidden
+                                transition-opacity duration-100 
+                                md:h-[2.5px]
                             `}
                         >
 
@@ -214,20 +222,11 @@ export default function Contact() {
                         {/* Get In Touch Text */}
                         <div className="mt-1 p-3 w-[85%]">
 
-                            <span className="
-                                text-primaryText text-base font-heading1 font-bold
-                                md:text-lg lg:text-xl
-                                "
-                            >
+                            <h3 className="card-header">
                                 Get in Touch
-                            </span>
+                            </h3>
 
-                            <p className="
-                                mt-1
-                                text-textMuted text-xs font-body
-                                md:text-sm lg:text-base
-                                "
-                            >
+                            <p className="secondary-body-text">
                                 I'm currently seeking opportunities in software engineering and open to internships, full-time roles, and collaborative projects.
                             </p>
 
@@ -244,12 +243,14 @@ export default function Contact() {
                             <a 
                                 className="contact-card"
                                 href="mailto:adgolden301@gmail.com"
+                                aria-label="Send an email to Allison Golden"
                             >
 
                                 {/* Icon */}
                                 <img
                                     src="/Icons/email_link_sym.png"
-                                    alt="Email Icon"
+                                    alt=""
+                                    aria-hidden="true"
                                     className=" 
                                         w-7 h-7
                                         lg:w-9 lg:h-9
@@ -262,21 +263,17 @@ export default function Contact() {
                                     ms-4 w-full
                                     "
                                 >
-                                    <span className="
-                                        text-primaryText text-xs font-heading1 font-bold
-                                        lg:text-base
-                                        "
-                                    >
+                                    <p className="contact-label mb-0">
                                         Email
-                                    </span>
+                                    </p>
 
-                                    <span className="
+                                    <p className="
                                         text-highlight text-xs font-body font-semibold
                                         lg:text-base
                                         "
                                     >
                                         adgolden301@gmail.com
-                                    </span>
+                                    </p>
 
                                 </div>
                             </a>
@@ -285,6 +282,7 @@ export default function Contact() {
                             <a 
                                 className="contact-card"
                                 href="https://www.linkedin.com/in/allison-golden301"
+                                aria-label="View Allison Golden's LinkedIn profile (opens in a new tab)"
                                 target="_blank"
                                 rel="noopener noreferrer"
                             >
@@ -292,7 +290,8 @@ export default function Contact() {
                                 {/* Icon */}
                                 <img
                                     src="/Icons/linkedin_link_sym.png"
-                                    alt="LinkedIn Icon"
+                                    alt=""
+                                    aria-hidden="true"
                                     className=" 
                                         w-7 h-7
                                         lg:w-9 lg:h-9
@@ -306,22 +305,18 @@ export default function Contact() {
                                     "
                                 >
 
-                                    <span className="
-                                        text-primaryText text-xs font-heading1 font-bold
-                                        lg:text-base
-                                        "
-                                    >
+                                    <p className="contact-label mb-0">
                                         LinkedIn
-                                    </span>
+                                    </p>
 
-                                    <span className="
+                                    <p className="
                                         text-highlight text-xs font-body font-semibold
                                         w-full text-start
                                         lg:text-base
                                         "
                                     >
-                                        www.linkedin.com/in/allison-golden301
-                                    </span>
+                                        linkedin.com/in/allison-golden301
+                                    </p>
 
                                 </div>
                             </a>
@@ -330,6 +325,7 @@ export default function Contact() {
                             <a 
                                 className="contact-card"
                                 href="https://github.com/AllisonG399"
+                                aria-label="View Allison Golden's GitHub profile (opens in a new tab)"
                                 target="_blank"
                                 rel="noopener noreferrer"
                             >
@@ -337,7 +333,8 @@ export default function Contact() {
                                 {/* Icon */}
                                 <img
                                     src="/Icons/github_link_sym.png"
-                                    alt="GitHub Icon"
+                                    alt=""
+                                    aria-hidden="true"
                                     className=" 
                                         w-7 h-7
                                         lg:w-9 lg:h-9
@@ -351,21 +348,17 @@ export default function Contact() {
                                     "
                                 >
 
-                                    <span className="
-                                        text-primaryText text-xs font-heading1 font-bold
-                                        lg:text-base
-                                        "
-                                    >
+                                    <p className="contact-label mb-0">
                                         GitHub
-                                    </span>
+                                    </p>
 
-                                    <span className="
+                                    <p className="
                                         text-highlight text-xs font-body font-semibold
                                         lg:text-base
                                         "
                                     >
-                                        https://github.com/AllisonG399
-                                    </span>
+                                       github.com/AllisonG399
+                                    </p>
                                 </div>
                             </a>
 
@@ -373,6 +366,7 @@ export default function Contact() {
                             <a 
                                 className="contact-card"
                                 href="https://www.google.com/maps/place/St+Robert,+MO/@37.8249831,-92.1443954,12z/data=!3m1!4b1!4m6!3m5!1s0x87dadd7b8de6051b:0xc662e12992dc3554!8m2!3d37.8280961!4d-92.1776664!16zL20vMHd6aG4?entry=ttu&g_ep=EgoyMDI2MDUyNi4wIKXMDSoASAFQAw%3D%3D"
+                                aria-label="View St. Robert, Missouri on Google Maps (opens in a new tab)"
                                 target="_blank"
                                 rel="noopener noreferrer"
                             >
@@ -380,7 +374,8 @@ export default function Contact() {
                                 {/* Icon */}
                                 <img
                                     src="/Icons/location_link_sym.png"
-                                    alt="Location Icon"
+                                    alt=""
+                                    aria-hidden="true"
                                     className=" 
                                         w-7 h-7
                                         lg:w-9 lg:h-9
@@ -394,21 +389,17 @@ export default function Contact() {
                                     "
                                 >
 
-                                    <span className="
-                                        text-primaryText text-xs font-heading1 font-bold
-                                        lg:text-base
-                                        "
-                                    >
+                                    <p className="contact-label mb-0">
                                         Located
-                                    </span>
+                                    </p>
 
-                                    <span className="
+                                    <p className="
                                         text-highlight text-xs font-body font-semibold
                                         lg:text-base
                                         "
                                     >
                                         St Robert, Missouri
-                                    </span>
+                                    </p>
 
                                 </div>
                             </a>
@@ -417,12 +408,12 @@ export default function Contact() {
                     </div>
 
                     {/* Contact Vertical Divider */}
-                    <div className="hidden md:block md:shrink-0 w-0.5 h-100 bg-accent/50 rounded-full" />
+                    <div className="hidden md:block md:shrink-0 w-0.5 h-100 bg-accent/50 rounded-full" aria-hidden="true"/>
 
                     {/* Contact Form - Column 2 */}
                     <div
                         className="
-                            w-full p-6
+                            w-full p-4
                             rounded-2xl
                             border border-border/20
                             bg-surface
@@ -432,21 +423,15 @@ export default function Contact() {
 
                         {/* Header */}
                         <div>
-                            <h2
-                                className="
-                                    text-primaryText text-base font-heading1 font-bold
-                                    md:text-lg lg:text-xl
-                                "
+                            <h3
+                                id="contact-form-heading"
+                                className="card-header"
                             >
                                 Send a Message
-                            </h2>
+                            </h3>
 
                             <p
-                                className="
-                                    mt-1
-                                    text-textMuted text-xs font-body
-                                    md:text-sm lg:text-base
-                                "
+                                className="secondary-body-text"
                             >
                                 Fill out the form below and I’ll get back to you shortly.
                             </p>
@@ -454,6 +439,8 @@ export default function Contact() {
 
                         {/* Form */}
                         <form
+                            aria-labelledby="contact-form-heading"
+                            aria-busy={isSending}
                             onSubmit={sendEmail}
                             className="mt-6 flex flex-col gap-6"
                         >
@@ -463,7 +450,10 @@ export default function Contact() {
 
                                 {/* Name */}
                                 <div>
-                                    <label className="contact-label">
+                                    <label 
+                                        htmlFor="contact-name"
+                                        className="contact-label"
+                                    >
                                         Name
                                     </label>
 
@@ -471,11 +461,13 @@ export default function Contact() {
 
                                         <img
                                             src="/Icons/name_sym.png"
-                                            alt="Name Icon"
+                                            alt=""
+                                            aria-hidden="true"
                                             className="contact-input-icon"
                                         />
 
                                         <input
+                                            id="contact-name"
                                             type="text"
                                             name="name"
                                             value={formData.name}
@@ -484,6 +476,7 @@ export default function Contact() {
                                             className="contact-input"
                                             required
                                             maxLength={100}
+                                            autoComplete="name"
                                         />
 
                                     </div>
@@ -491,7 +484,10 @@ export default function Contact() {
 
                                 {/* Email */}
                                 <div>
-                                    <label className="contact-label">
+                                    <label 
+                                        htmlFor="contact-email"
+                                        className="contact-label"
+                                    >
                                         Email
                                     </label>
 
@@ -499,11 +495,13 @@ export default function Contact() {
 
                                         <img
                                             src="/Icons/envelope_sym.png"
-                                            alt="Email Icon"
+                                            alt=""
+                                            aria-hidden="true"
                                             className="contact-input-icon"
                                         />
 
                                         <input
+                                            id="contact-email"
                                             type="email"
                                             name="email"
                                             value={formData.email}
@@ -512,6 +510,7 @@ export default function Contact() {
                                             className="contact-input"
                                             required
                                             maxLength={255}
+                                            autoComplete="email"
                                         />
 
                                     </div>
@@ -522,7 +521,10 @@ export default function Contact() {
                             {/* Subject */}
                             <div>
 
-                                <label className="contact-label">
+                                <label 
+                                    htmlFor="contact-subject"
+                                    className="contact-label"
+                                >
                                     Subject
                                 </label>
 
@@ -530,11 +532,13 @@ export default function Contact() {
 
                                     <img
                                         src="/Icons/tag_sym.png"
-                                        alt="Subject Icon"
+                                        alt=""
+                                        aria-hidden="true"
                                         className="contact-input-icon"
                                     />
 
                                     <input
+                                        id="contact-subject"
                                         type="text"
                                         name="subject"
                                         value={formData.subject}
@@ -542,6 +546,8 @@ export default function Contact() {
                                         placeholder="Subject"
                                         className="contact-input"
                                         maxLength={150}
+                                        autoComplete="off"
+                                        spellCheck
                                     />
 
                                 </div>
@@ -551,7 +557,10 @@ export default function Contact() {
                             {/* Message */}
                             <div>
 
-                                <label className="contact-label">
+                                <label 
+                                    htmlFor="contact-message"
+                                    className="contact-label"
+                                >
                                     Message
                                 </label>
 
@@ -572,11 +581,13 @@ export default function Contact() {
 
                                     <img
                                         src="/Icons/chat_sym.png"
-                                        alt="Message Icon"
+                                        alt=""
+                                        aria-hidden="true"
                                         className="contact-input-icon"
                                     />
 
                                     <textarea
+                                        id="contact-message"
                                         name="message"
                                         value={formData.message}
                                         onChange={handleChange}
@@ -587,13 +598,14 @@ export default function Contact() {
                                             bg-transparent
                                             outline-none
                                             resize-none
-                                            font-body text-primaryText text-sm
+                                            font-body text-primaryText text-sm font-medium
                                             placeholder:text-textMuted
                                             ms-3
                                             md:text-base
                                         "
                                         required
                                         maxLength={1000}
+                                        spellCheck
                                     />
 
                                 </div>
@@ -601,16 +613,35 @@ export default function Contact() {
                             </div>
 
                             {/* Honey Pot */}
-                            <input
-                                type="text"
-                                name="honeypot"
-                                placeholder="Type Here"
-                                value={formData.honeypot}
-                                onChange={handleChange}
-                                className="hidden"
-                                tabIndex={-1}
-                                autoComplete="off"
-                            />
+                            <div
+                                className="sr-only"
+                                aria-hidden="true"
+                            >
+                                <label htmlFor="website">Website</label>
+
+                                <input
+                                    id="website"
+                                    type="text"
+                                    name="honeypot"
+                                    placeholder="Type Here"
+                                    value={formData.honeypot}
+                                    onChange={handleChange}
+                                    tabIndex={-1}
+                                    autoComplete="off"
+                                />
+                            </div>
+
+                            {/* Status Message */}
+                            <div
+                                role="status"
+                                aria-live="polite"
+                                className="
+                                    min-h-[1.5rem]
+                                    colored-body-text
+                                "
+                            >
+                                {statusMessage}
+                            </div>
 
                             {/* Bottom Row */}
                             <div
@@ -629,18 +660,19 @@ export default function Contact() {
                                         py-4 px-6 rounded-2xl
                                         bg-highlight
                                         text-surface text-sm font-heading1 font-bold
-                                        hover:scale-[1.02] hover:bg-hover/40 hover:text-primaryText hover:shadow-xl
                                         transition-all duration-500 ease-in-out
                                         shadow-lg shadow-accent/20
                                         disabled:opacity-50
                                         disabled:cursor-not-allowed
                                         md:text-base
+                                        md:hover:scale-[1.02] md:hover:bg-hover/40 md:hover:text-primaryText md:hover:shadow-xl
                                     "
                                 >
                     
 
                                     <FontAwesomeIcon
                                         icon={faPaperPlane}
+                                        aria-hidden="true"
                                         className="
                                             text-surface text-lg
                                             group-hover:text-primaryText

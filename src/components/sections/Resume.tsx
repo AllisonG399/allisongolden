@@ -102,10 +102,11 @@ export default function Resume() {
 
                     {/* Resume Viewer */}
                     <div className="
-                        w-full rounded-2xl border border-border/20 bg-surface
-                        shadow-2xl shadow-accent/10
-                        mb-8
-                    ">
+                            w-full rounded-2xl border border-border/20 bg-surface
+                            shadow-2xl shadow-accent/10
+                            mb-8
+                        "
+                    >
 
                         {/* Resume Viewer */}
                         <div

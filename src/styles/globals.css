@@ -243,7 +243,7 @@ body {
     @apply flex flex-row justify-start items-center 
     w-full p-2 rounded-lg
     bg-surface border border-border/40
-    hover:bg-hover/10 hover:border-hover/60
+    md:hover:bg-hover/10 md:hover:border-hover/60
     transition-colors duration-500 ease-in-out
   }
 
@@ -269,7 +269,7 @@ body {
 
   .contact-input {
       @apply w-full bg-transparent outline-none
-      font-body text-primaryText text-sm
+      font-body text-primaryText text-sm font-medium
       placeholder:text-textMuted
       md:text-base
       ms-3;
