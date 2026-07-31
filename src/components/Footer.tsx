@@ -12,17 +12,31 @@ export default function Footer() {
     const [isProjectsOpen, setIsProjectsOpen] = useState(false);
     const [isConnectOpen, setIsConnectOpen] = useState(false);
     
+    const [isDesktop, setIsDesktop] = useState(false);
+    useEffect(() => {
+        const media = window.matchMedia("(min-width: 768px)");
+        
+        const update = () => setIsDesktop(media.matches);
+
+        update();
+        media.addEventListener("change", update);
+        return () => media.removeEventListener("change", update);
+    }, []);
+    
     return (
         <>
-            {/* Footer - fixed at the bottom of the page, with a semi-transparent background and a blur effect. It is visible on all screen sizes. */}
-            <footer className="
-                bg-surface/70 backdrop-blur-md backdrop-saturate-150 
-                border-t border-border/30 shadow-border/40 shadow-lg
-                px-4 py-4 mt-24 w-full h-full
+            {/* Footer */}
+            <footer 
+                className="
+                    px-4 py-4 mt-24 w-full h-full
+                    bg-surface/70 backdrop-blur-md backdrop-saturate-150 
+                    border-t border-border/30 
+                    shadow-border/40 shadow-lg
                 "
             >
 
                 <div className="xl:flex xl:justify-center">
+
                     {/* Row 1 - Main Info */}
                     <div className="
                         flex flex-col w-full h-full 
@@ -40,13 +54,15 @@ export default function Footer() {
                             {/* Photo and Name */}
                             <div className="
                                 flex flex-row items-center gap-3
-                                md:items-center md:justify-start lg:items-start
+                                md:items-center md:justify-start 
+                                lg:items-start
                                 "
                             >
 
                                 <img 
                                     src="favicon_96x96.png"
-                                    alt="Allison Golden's Initials Logo"
+                                    alt=""
+                                    aria-hidden="true"
                                     className="
                                         w-[45px] h-[45px]
                                     "
@@ -55,13 +71,13 @@ export default function Footer() {
                                 <div className="
                                     "
                                 >
-                                    <span className="
+                                    <p className="
                                         text-primaryText text-lg font-heading2 font-bold uppercase
                                         md:text-xl
                                         "
                                     >
                                         Allison Golden
-                                    </span>
+                                    </p>
 
                                     <div className="flex flex-row items-start gap-1
                                         md:hidden lg:flex
@@ -94,20 +110,27 @@ export default function Footer() {
                                 </div>
                             </div>
 
-                            <div className="flex flex-row items-start gap-1 mt-3
-                                hidden md:flex lg:hidden
+                            <div className="
+                                flex flex-row items-start gap-1 
+                                mt-3 hidden
+                                md:flex 
+                                lg:hidden
                                 "
                             >
-                                <h1 className="
-                                    text-accent text-sm font-heading1 font-semibold uppercase
+                                <h1 
+                                    className="
+                                        text-accent text-sm font-heading1 font-semibold uppercase
                                     "
+                                    aria-hidden="true"
                                 >
                                     Aspiring
                                 </h1>
 
-                                <h1 className="
-                                    text-accent text-sm font-heading1 font-semibold uppercase
+                                <h1 
+                                    className="
+                                        text-accent text-sm font-heading1 font-semibold uppercase
                                     "
+                                    aria-hidden="true"
                                 >
                                     <TypeAnimation
                                         sequence={[
@@ -119,20 +142,25 @@ export default function Footer() {
                                         repeat={Infinity}
                                     />
                                 </h1>
+
+                                <span className="sr-only">
+                                    Aspiring Web Developer, Android Developer, and Software Engineer.
+                                </span>
                             </div>
 
                             {/* Horizontal Divider */}
                             <div
+                                aria-hidden="true"
                                 className={`
-                                    relative w-full h-[2.5px] md:h-[2.5px] overflow-hidden
-                                    transition-opacity duration-100
+                                    relative w-full h-[2.5px] overflow-hidden
                                     mt-2 mb-2
-                                    md:hidden
+                                    transition-opacity duration-100
+                                    md:hidden md:h-[2.5px]
                                 `}
                             >
 
                                 {/* Base Line */}
-                                <div className="absolute inset-0 bg-border/20" />
+                                <div className="absolute inset-0 bg-border/20"/>
 
                                 {/* Moving Shine */}
                                 <div
@@ -160,14 +188,14 @@ export default function Footer() {
                             >
 
                                 {/* Description */}
-                                <span className="
-                                    text-textMuted text-xs font-body text-center
+                                <p className="
                                     w-[70%] 
+                                    text-textMuted text-xs font-body text-center
                                     md:text-start md:w-[80%] md:text-sm
                                     "
                                 >
                                     Passionate about building impactful solutions through code, design, and problem-solving.
-                                </span>
+                                </p>
 
                                 {/* Links */}
                                 <div className="
@@ -180,18 +208,19 @@ export default function Footer() {
                                         href="https://github.com/AllisonG399"
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        aria-label="Visit my Github Page"
+                                        aria-label="Visit Allison Golden's Github Page (opens in a new tab)"
                                         className="
                                             group
-                                            transition-all duration-500 ease-in-out
+                                            transition-all duration-300 ease-in-out
                                         "
                                     >
                                         <FontAwesomeIcon 
                                             icon={faGithub}
+                                            aria-hidden="true"
                                             className="
                                                 text-2xl text-highlight
-                                                group-hover:text-3xl group-hover:text-hover/40
-                                                transition-all duration-500 ease-in-out
+                                                md:group-hover:text-hover/40
+                                                transition-all duration-300 ease-in-out
                                             "
                                         />
                                     </a>
@@ -201,18 +230,19 @@ export default function Footer() {
                                         href="https://www.linkedin.com/in/allison-golden301"
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        aria-label="Visit my LinkedIn Page"
+                                        aria-label="Visit Allison Golden's LinkedIn Page (opens in a new tab)"
                                         className="
                                             group
-                                            transition-all duration-500 ease-in-out
+                                            transition-all duration-300 ease-in-out
                                         "
                                     >
                                         <FontAwesomeIcon
                                             icon={faSquareLinkedin}
+                                            aria-hidden="true"
                                             className="
                                                 text-2xl text-highlight
-                                                group-hover:text-3xl group-hover:text-hover/40
-                                                transition-all duration-500 ease-in-out
+                                                md:group-hover:text-hover/40
+                                                transition-all duration-300 ease-in-out
                                             "
                                         />
                                     </a>
@@ -220,18 +250,19 @@ export default function Footer() {
                                     {/* Email */}
                                     <a
                                         href="mailto:adgolden301@gmail.com"
-                                        aria-label="Send an Email"
+                                        aria-label="Send an Email to Allison Golden"
                                         className="
                                             group
-                                            transition-all duration-500 ease-in-out
+                                            transition-all duration-300 ease-in-out
                                         "
                                     >
                                         <FontAwesomeIcon
                                             icon={faEnvelope}
+                                            aria-hidden="true"
                                             className="
                                                 text-2xl text-highlight
-                                                group-hover:text-3xl group-hover:text-hover/40
-                                                transition-all duration-500 ease-in-out
+                                                md:group-hover:text-hover/40
+                                                transition-all duration-300 ease-in-out
                                             "
                                         />
                                     </a>
@@ -240,18 +271,19 @@ export default function Footer() {
                                     <a
                                         href="/resume.pdf"
                                         download="Golden_Allison_Resume.pdf"
-                                        aria-label="Download my Resume"
+                                        aria-label="Download PDF of Allison Golden's Resume"
                                         className="
                                             group
-                                            transition-all duration-500 ease-in-out
+                                            transition-all duration-300 ease-in-out
                                         "
                                     >
                                         <FontAwesomeIcon
                                             icon={faFileArrowDown}
+                                            aria-hidden="true"
                                             className="
                                                 text-2xl text-highlight
-                                                group-hover:text-3xl group-hover:text-hover/40
-                                                transition-all duration-500 ease-in-out
+                                                md:group-hover:text-hover/40
+                                                transition-all duration-300 ease-in-out
                                             "
                                         />
                                     </a>
@@ -261,7 +293,7 @@ export default function Footer() {
                         </div>
 
                         {/* Vertical Divider */}
-                        <div className="hidden md:block md:shrink-0 w-[1px] self-stretch bg-accent/20 rounded-full" />
+                        <div className="hidden md:block md:shrink-0 w-[1px] self-stretch bg-accent/20 rounded-full" aria-hidden="true" />
 
 
                         {/* Column 2 - Navigation */}
@@ -276,6 +308,8 @@ export default function Footer() {
                                     w-full
                                     md:pointer-events-none
                                 "
+                                aria-controls="footer-navigation"
+                                id="footer-navigation-button"
                             >
 
                                 <div className="
@@ -290,23 +324,22 @@ export default function Footer() {
                                         "
                                     >
                                         {/* Image */}
-                                        <div className="md:hidden">
-                                            <FontAwesomeIcon
-                                                icon={faBars}
-                                                className="
-                                                    text-base text-highlight
-                                                    md:text-lg
-                                                "
-                                            />
-                                        </div>
+                                        <FontAwesomeIcon
+                                            icon={faBars}
+                                            className="
+                                                text-base text-highlight
+                                                md:text-lg md:hidden
+                                            "
+                                            aria-hidden="true"
+                                        />
 
                                         {/* Header */}
-                                        <span className="
+                                        <h2 className="
                                                 nav-headers
                                             "
                                         >
                                             Navigation
-                                        </span>
+                                        </h2>
                                     </div>
 
                                     {/* Down Arrow */}
@@ -318,6 +351,7 @@ export default function Footer() {
                                         fill="none"
                                         viewBox="0 0 24 24"
                                         stroke="currentColor"
+                                        aria-hidden="true"
                                     >
                                         <path
                                             strokeLinecap="round"
@@ -330,16 +364,21 @@ export default function Footer() {
                             </button>
 
                             {/* Divider Line */}
-                            <div className="h-[0.5px] w-full bg-accent/20 rounded-full mt-2 md:hidden"/>
+                            <div className="h-[0.5px] w-full bg-accent/20 rounded-full mt-2 md:hidden" aria-hidden="true"/>
 
                             {/* Hidden Content */}
-                            <div className={`
+                            <div 
+                                className={`
                                     flex flex-col gap-2
                                     overflow-hidden ps-8
                                     transition-all duration-300
                                     md:max-h-none md:mt-3 md:ps-0
                                     ${isNavOpen ? "max-h-64 mt-3" : "max-h-0"}
                                 `}
+                                id="footer-navigation"
+                                role="region"
+                                aria-labelledby="footer-navigation-button"
+                                inert={!isNavOpen && !isDesktop}
                             >
 
                                 {/* Home */}
@@ -349,6 +388,7 @@ export default function Footer() {
                                         nav-links
                                     "
                                     onClick={() => setIsNavOpen(false)}
+                                    aria-label="Navigate to Home section"
                                 >
                                     Home
                                 </a>
@@ -360,6 +400,7 @@ export default function Footer() {
                                         nav-links
                                     "
                                     onClick={() => setIsNavOpen(false)}
+                                    aria-label="Navigate to Expertise section"
                                 >
                                     Expertise
                                 </a>
@@ -371,6 +412,7 @@ export default function Footer() {
                                         nav-links
                                     "
                                     onClick={() => setIsNavOpen(false)}
+                                    aria-label="Navigate to Projects section"
                                 >
                                     Projects
                                 </a>
@@ -382,6 +424,7 @@ export default function Footer() {
                                         nav-links
                                     "
                                     onClick={() => setIsNavOpen(false)}
+                                    aria-label="Navigate to Education section"
                                 >
                                     Education
                                 </a>
@@ -393,6 +436,7 @@ export default function Footer() {
                                         nav-links
                                     "
                                     onClick={() => setIsNavOpen(false)}
+                                    aria-label="Navigate to Resume section"
                                 >
                                     Resume
                                 </a>
@@ -404,6 +448,7 @@ export default function Footer() {
                                         nav-links
                                     "
                                     onClick={() => setIsNavOpen(false)}
+                                    aria-label="Navigate to Contact section"
                                 >
                                     Contact
                                 </a>
@@ -413,7 +458,7 @@ export default function Footer() {
                         </div>
 
                         {/* Vertical Divider */}
-                        <div className="hidden md:block md:shrink-0 w-[1px] self-stretch bg-accent/20 rounded-full" />
+                        <div className="hidden md:block md:shrink-0 w-[1px] self-stretch bg-accent/20 rounded-full" aria-hidden="true" />
 
                         {/* Column 3 - Projects */}
                         <div className="
@@ -427,6 +472,8 @@ export default function Footer() {
                                     w-full
                                     md:pointer-events-none
                                 "
+                                aria-controls="footer-projects"
+                                id="footer-projects-button"
                             >
                                 <div className="
                                         flex flex-row items-center justify-between
@@ -440,23 +487,22 @@ export default function Footer() {
                                         "
                                     >
                                         {/* Image */}
-                                        <div className="md:hidden">
-                                            <FontAwesomeIcon
-                                                icon={faBookOpen}
-                                                className="
-                                                    text-base text-highlight
-                                                    md:text-lg
-                                                "
-                                            />
-                                        </div>
+                                        <FontAwesomeIcon
+                                            icon={faBookOpen}
+                                            className="
+                                                text-base text-highlight
+                                                md:text-lg md:hidden
+                                            "
+                                            aria-hidden="true"
+                                        />
 
                                         {/* Header */}
-                                        <span className="
+                                        <h2 className="
                                                 nav-headers
                                             "
                                         >
                                             Projects
-                                        </span>
+                                        </h2>
                                     </div>
 
                                     {/* Down Arrow */}
@@ -468,6 +514,7 @@ export default function Footer() {
                                         fill="none"
                                         viewBox="0 0 24 24"
                                         stroke="currentColor"
+                                        aria-hidden="true"
                                     >
                                         <path
                                             strokeLinecap="round"
@@ -480,22 +527,28 @@ export default function Footer() {
                             </button>
 
                             {/* Divider Line */}
-                            <div className="h-[0.5px] w-full bg-accent/20 rounded-full mt-2 md:hidden"/>
+                            <div className="h-[0.5px] w-full bg-accent/20 rounded-full mt-2 md:hidden" aria-hidden="true"/>
 
                             {/* Hidden Content */}
-                            <div className={`
+                            <div 
+                                className={`
                                     flex flex-col gap-2
                                     overflow-hidden ps-8
                                     transition-all duration-300
                                     md:max-h-none md:mt-3 md:ps-0
                                     ${isProjectsOpen ? "max-h-64 mt-3" : "max-h-0"}
                                 `}
+                                id="footer-projects"
+                                role="region"
+                                aria-labelledby="footer-projects-button"
+                                inert={!isProjectsOpen && !isDesktop}
                             >
 
                                 {/* BoothBuddy */}
                                 <a
                                     href="#boothbuddy"
                                     className="nav-links"
+                                    aria-label="Navigate to project BoothBuddy"
                                 >
                                     BoothBuddy
                                 </a>
@@ -506,6 +559,7 @@ export default function Footer() {
                                     className="
                                         nav-links
                                     "
+                                    aria-label="Navigate to project Love Story"
                                 >
                                     Love Story
                                 </a>
@@ -514,7 +568,7 @@ export default function Footer() {
                         </div>
 
                         {/* Vertical Divider */}
-                        <div className="hidden md:block md:shrink-0 w-[1px] self-stretch bg-accent/20 rounded-full" />
+                        <div className="hidden md:block md:shrink-0 w-[1px] self-stretch bg-accent/20 rounded-full" aria-hidden="true" />
 
                         {/* Column 4 - Connect */}
                         <div className="
@@ -528,6 +582,8 @@ export default function Footer() {
                                     w-full
                                     md:pointer-events-none
                                 "
+                                aria-controls="footer-connect"
+                                id="footer-connect-button"
                             >
                                 <div className="
                                         flex flex-row items-center justify-between
@@ -541,23 +597,22 @@ export default function Footer() {
                                         "
                                     >
                                         {/* Image */}
-                                        <div className="md:hidden">
-                                            <FontAwesomeIcon
-                                                icon={faLocationArrow}
-                                                className="
-                                                    text-base text-highlight
-                                                    md:text-lg
-                                                "
-                                            />
-                                        </div>
+                                        <FontAwesomeIcon
+                                            icon={faLocationArrow}
+                                            className="
+                                                text-base text-highlight
+                                                md:text-lg md:hidden
+                                            "
+                                            aria-hidden="true"
+                                        />
 
                                         {/* Header */}
-                                        <span className="
+                                        <h2 className="
                                                 nav-headers
                                             "
                                         >
                                             Connect
-                                        </span>
+                                        </h2>
                                     </div>
 
                                     {/* Down Arrow */}
@@ -569,6 +624,7 @@ export default function Footer() {
                                         fill="none"
                                         viewBox="0 0 24 24"
                                         stroke="currentColor"
+                                        aria-hidden="true"
                                     >
                                         <path
                                             strokeLinecap="round"
@@ -581,13 +637,18 @@ export default function Footer() {
                             </button>
 
                             {/* Hidden Content */}
-                            <div className={`
+                            <div 
+                                className={`
                                     flex flex-col gap-2
                                     overflow-hidden ps-8
                                     transition-all duration-300
                                     md:max-h-none md:mt-3 md:ps-0
                                     ${isConnectOpen ? "max-h-64 mt-3" : "max-h-0"}
                                 `}
+                                id="footer-connect"
+                                role="region"
+                                aria-labelledby="footer-connect-button"
+                                inert={!isConnectOpen && !isDesktop}
                             >
 
                                 {/* Email */}
@@ -597,11 +658,12 @@ export default function Footer() {
                                         className="
                                             text-base text-accent/90
                                         "
+                                        aria-hidden="true"
                                     />
 
-                                    <span className="text-textMuted text-sm font-body">
+                                    <p className="text-textMuted text-sm font-body">
                                         adgolden301@gmail.com
-                                    </span>
+                                    </p>
                                 </div>
 
                                 {/* Location */}
@@ -611,11 +673,12 @@ export default function Footer() {
                                         className="
                                             text-base text-accent/90
                                         "
+                                        aria-hidden="true"
                                     />
 
-                                    <span className="text-textMuted text-sm font-body">
+                                    <p className="text-textMuted text-sm font-body">
                                         United States, Missouri
-                                    </span>
+                                    </p>
                                 </div>
 
                                 {/* Open Availability */}
@@ -625,11 +688,12 @@ export default function Footer() {
                                         className="
                                             text-base text-accent/90
                                         "
+                                        aria-hidden="true"
                                     />
 
-                                    <span className="text-textMuted text-sm font-body">
+                                    <p className="text-textMuted text-sm font-body">
                                         Open to Opportunities
-                                    </span>
+                                    </p>
                                 </div>
 
                             </div>
@@ -647,6 +711,7 @@ export default function Footer() {
                         mt-6 mb-2
                         md:mt-10
                     `}
+                    aria-hidden="true"
                 >
 
                     {/* Base Line */}
@@ -676,28 +741,37 @@ export default function Footer() {
                     xl:px-12
                     "
                 >
-                    <span className="
+                    <p className="
                         text-textMuted text-xs font-body
                         "
                     >
                        © 2026 Allison Golden. All rights reserved.
-                    </span>
+                    </p>
 
-                    <div className="flex flex-row gap-1 justify-center items-center">
+                    <div 
+                        className="
+                            flex flex-row gap-1 justify-center items-center
+                            mt-2 md:mt-0
+                        "
+                    >
                         
                         <FontAwesomeIcon
                             icon={faCode}
                             className="
-                                text-xl text-accent
+                                text-base text-accent
+                                md:text-lg
                             "
+                            aria-hidden="true"
                         />
 
-                        <span className="
-                            text-accent text-xs font-heading1 uppercase font-semibold
+                        <p 
+                            className="
+                                text-accent text-xs font-heading1 uppercase font-semibold
+                                text-center
                             "
                         >
                             Built with passion. Coded with purpose.
-                        </span>
+                        </p>
 
                     </div>
                 </div>
