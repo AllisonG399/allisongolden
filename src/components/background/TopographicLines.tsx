@@ -11,16 +11,17 @@ export default function TopographicLines() {
             className="
                 absolute inset-0
                 pointer-events-none
-                opacity-[0.08]
 
                 /* Mobile */
                 bg-[size:280px_220px]
+                opacity-[0.06]
 
                 /* Small screens */
                 sm:bg-[size:380px_300px]
 
                 /* Medium screens */
                 md:bg-[size:520px_400px]
+                md:opacity-[0.08]
 
                 /* Large screens */
                 lg:bg-[size:700px_550px]
