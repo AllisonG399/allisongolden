@@ -14,14 +14,14 @@ export default function TopographicLines() {
 
                 /* Mobile */
                 bg-[size:280px_220px]
-                opacity-[0.06]
+                opacity-[0.04]
 
                 /* Small screens */
                 sm:bg-[size:380px_300px]
 
                 /* Medium screens */
                 md:bg-[size:520px_400px]
-                md:opacity-[0.08]
+                md:opacity-[0.06]
 
                 /* Large screens */
                 lg:bg-[size:700px_550px]
@@ -48,7 +48,7 @@ export default function TopographicLines() {
                         ellipse at 20% 30%,
                         transparent 0px,
                         transparent 25px,
-                        rgba(70, 95, 70, 0.35) 26px,
+                        rgba(70, 95, 70, 0.30) 26px,
                         transparent 27px
                     )
                 `,
