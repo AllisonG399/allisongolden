@@ -20,7 +20,7 @@ export default function AuroraBlobs() {
                 min-w-[250px]
             `,
             color: "#7FA37B",
-            opacity: 0.4,
+            opacity: 0.3,
             duration: 25,
             animate: {
                 x: ["0vw", "22vw", "-15vw", "0vw"],
@@ -42,7 +42,7 @@ export default function AuroraBlobs() {
                 min-w-[220px]
             `,
             color: "#6C8B6B",
-            opacity: 0.3,
+            opacity: 0.2,
             duration: 32,
             animate: {
                 x: ["0vw", "-24vw", "12vw", "0vw"],
@@ -64,7 +64,7 @@ export default function AuroraBlobs() {
                 min-w-[275px]
             `,
             color: "#9AB89A",
-            opacity: 0.5,
+            opacity: 0.4,
             duration: 38,
             animate: {
                 x: ["0vw", "18vw", "-22vw", "0vw"],
