@@ -12,6 +12,18 @@ export default function TopographicLines() {
                 absolute inset-0
                 pointer-events-none
                 opacity-[0.08]
+
+                /* Mobile */
+                bg-[size:280px_220px]
+
+                /* Small screens */
+                sm:bg-[size:380px_300px]
+
+                /* Medium screens */
+                md:bg-[size:520px_400px]
+
+                /* Large screens */
+                lg:bg-[size:700px_550px]
             "
             animate={
                 reduceMotion
@@ -19,7 +31,7 @@ export default function TopographicLines() {
                     : {
                         backgroundPosition: [
                             "0px 0px",
-                            "40px 20px",
+                            "25px 15px",
                             "0px 0px",
                         ],
                     }
@@ -34,13 +46,13 @@ export default function TopographicLines() {
                     repeating-radial-gradient(
                         ellipse at 20% 30%,
                         transparent 0px,
-                        transparent 45px,
-                        rgba(70, 95, 70, 0.35) 46px,
-                        transparent 47px
+                        transparent 25px,
+                        rgba(70, 95, 70, 0.35) 26px,
+                        transparent 27px
                     )
                 `,
-                backgroundSize: "700px 550px",
             }}
         />
     );
 }
+

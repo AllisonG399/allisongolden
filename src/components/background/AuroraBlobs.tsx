@@ -12,12 +12,18 @@ export default function AuroraBlobs() {
                 absolute
                 -top-[12vh]
                 -left-[10vw]
+
                 h-[35vw]
                 w-[35vw]
                 max-h-[650px]
                 max-w-[650px]
                 min-h-[250px]
                 min-w-[250px]
+
+                blur-[55px] 
+                sm:blur-[75px] 
+                md:blur-[100px] 
+                lg:blur-[130px]
             `,
             color: "#7FA37B",
             opacity: 0.3,
@@ -34,12 +40,18 @@ export default function AuroraBlobs() {
                 absolute
                 -top-[5vh]
                 -right-[12vw]
+
                 h-[28vw]
                 w-[28vw]
                 max-h-[550px]
                 max-w-[550px]
                 min-h-[220px]
                 min-w-[220px]
+
+                blur-[50px] 
+                sm:blur-[70px] 
+                md:blur-[95px] 
+                lg:blur-[120px]
             `,
             color: "#6C8B6B",
             opacity: 0.2,
@@ -56,12 +68,18 @@ export default function AuroraBlobs() {
                 absolute
                 -bottom-[15vh]
                 left-[25vw]
+
                 h-[40vw]
                 w-[40vw]
                 max-h-[700px]
                 max-w-[700px]
                 min-h-[275px]
                 min-w-[275px]
+
+                blur-[60px] 
+                sm:blur-[80px] 
+                md:blur-[105px] 
+                lg:blur-[130px]
             `,
             color: "#9AB89A",
             opacity: 0.4,
@@ -79,10 +97,12 @@ export default function AuroraBlobs() {
             {blobs.map((blob) => (
                 <motion.div
                     key={blob.id}
-                    className={`${blob.className} rounded-full blur-[130px]`}
+                    aria-hidden="true"
+                    className={`${blob.className} rounded-full`}
                     style={{
                         opacity: blob.opacity,
-                        background: `radial-gradient(circle, ${blob.color} 0%, transparent 70%)`,
+                        background: `
+                            radial-gradient(circle, ${blob.color} 0%, transparent 70%)`,
                     }}
                     animate={reduceMotion ? {} : blob.animate}
                     transition={{
