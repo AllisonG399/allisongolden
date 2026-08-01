@@ -4,6 +4,7 @@ import { Caudex, Hind_Vadodara, Raleway } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import MobileNavbar from "@/components/MobileNavbar";
 import Footer from "@/components/Footer";
+import Background from "@/components/background/Background";
 
 import { config } from "@fortawesome/fontawesome-svg-core";
 import "@fortawesome/fontawesome-svg-core/styles.css";
@@ -56,12 +57,20 @@ export default function RootLayout({
       className={`${caudex.variable} ${hindVadodara.variable} ${raleway.variable} h-full antialiased`}>
       
       <body className="min-h-screen bg-background antialiased overflow-x-hidden w-full relative flex flex-col">
-        <Navbar />
-        <MobileNavbar />
 
-        {children}
+        <Background />
 
-        <Footer />
+        <div className="relative z-10 flex-1">
+
+          <Navbar />
+          <MobileNavbar />
+
+          <main className="flex-1">
+            {children}
+          </main>
+
+          <Footer />
+        </div>
 
       </body>
     </html>
