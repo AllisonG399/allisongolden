@@ -109,7 +109,6 @@ export default function Hero() {
             className="
                 flex flex-col min-h-screen mt-24 
                 md:items-center md:justify-center
-                2xl:mt-0
                 cursor-default
             "
         >
