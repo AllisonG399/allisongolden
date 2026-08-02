@@ -17,12 +17,26 @@ export default function Navbar() {
     When the screen is scrolled down, it sets the nav bar background to white and blurred.
     When the screen is all the way at the top, the nav bar blends in with the background. */}
     const [scrolled, setScrolled] = useState(false);
+    const [scrollProgress, setScrollProgress] = useState(0);
     useEffect(() => {
         const handleScroll = () => {
-            setScrolled(window.scrollY > 10);
+            const scrollTop = window.scrollY;
+            const documentHeight =
+                document.documentElement.scrollHeight - window.innerHeight;
+
+            const progress =
+                documentHeight > 0
+                    ? (scrollTop / documentHeight) * 100
+                    : 0;
+
+            setScrolled(scrollTop > 10);
+            setScrollProgress(progress);
         };
 
-        window.addEventListener("scroll", handleScroll);
+        handleScroll();
+
+        window.addEventListener("scroll", handleScroll, { passive: true });
+
         return () => window.removeEventListener("scroll", handleScroll);
     }, []);
 
@@ -67,6 +81,15 @@ export default function Navbar() {
                 }
             `}
         >
+
+            {/* Scroll Progress Bar */}
+            <div
+                aria-hidden="true"
+                className="absolute top-0 left-0 h-[3px] w-full origin-left bg-accent"
+                style={{
+                    transform: `scaleX(${scrollProgress / 100})`,
+                }}
+            />
 
             {/* Container for the navigation links */}
             <div className="2xl:max-w-[80%] mx-auto px-4 sm:px-6 h-16 flex justify-between items-center relative z-50">

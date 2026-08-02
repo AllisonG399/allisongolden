@@ -24,13 +24,29 @@ export default function MobileNavbar() {
         When the screen is scrolled down, it sets the nav bar background to white and blurred.
         When the screen is all the way at the top, the nav bar blends in with the background. */}
     const [scrolled, setScrolled] = useState(false);
+    const [scrollProgress, setScrollProgress] = useState(0);
     useEffect(() => {
         const handleScroll = () => {
-            setScrolled(window.scrollY > 10);
+            const scrollTop = window.scrollY;
+            const documentHeight =
+                document.documentElement.scrollHeight - window.innerHeight;
+
+            const progress =
+                documentHeight > 0
+                    ? Math.min((scrollTop / documentHeight) * 100, 100)
+                    : 0;
+
+            setScrolled(scrollTop > 10);
+            setScrollProgress(progress);
         };
 
-        window.addEventListener("scroll", handleScroll);
-        return () => window.removeEventListener("scroll", handleScroll);
+        handleScroll();
+
+        window.addEventListener("scroll", handleScroll, { passive: true });
+
+        return () => {
+            window.removeEventListener("scroll", handleScroll);
+        };
     }, []);
 
 
@@ -101,6 +117,19 @@ export default function MobileNavbar() {
                 `}
                 aria-label="Mobile navigation"
             >
+
+                {/* Scroll Progress Bar */}
+                <div
+                    aria-hidden="true"
+                    className="
+                        absolute top-0 left-0 h-[3px] w-full
+                        origin-left pointer-events-none
+                        bg-accent
+                    "
+                    style={{
+                        transform: `scaleX(${scrollProgress / 100})`,
+                    }}
+                />
                 
                 {/* Container for the navigation links */}
                 <div className="
