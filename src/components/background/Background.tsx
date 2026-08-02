@@ -1,6 +1,7 @@
 "use client";
 
-import DotField from "./DotField";
+import Video from "./Video";
+import Gradient from "./Gradient";
 
 export default function Background() {
     return (
@@ -11,8 +12,15 @@ export default function Background() {
 
            
 
-            <DotField />
-
+            {/* Deepest layer */} 
+            <div className="absolute inset-0 z-0"> 
+                <Video /> 
+            </div> 
+            
+            {/* Gradient atmosphere */} 
+            <div className="absolute inset-0 z-[1]"> 
+                <Gradient /> 
+            </div>
            
             
 
