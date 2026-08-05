@@ -395,14 +395,14 @@ export default function Hero() {
                                     >
 
                                         {/* Title */}
-                                        <span className="
+                                        <p className="
                                             text-left text-sm font-heading2 font-semibold text-primaryText
                                             md:text-base
                                             xl:text-lg
                                             "
                                         >
-                                            Expertise 
-                                        </span>
+                                            Development Focus 
+                                        </p>
 
                                         {/* Description */}
                                         <p className="
@@ -412,7 +412,7 @@ export default function Hero() {
                                             lg:text-sm
                                             "
                                         >
-                                            Focus on building high-performance systems with clean architecture and intuitive, user-first UI design.
+                                            Full-stack application development with React, Next.js, Kotlin, Java, and database-driven systems.
                                         </p>
                                     </div>
 
@@ -427,14 +427,14 @@ export default function Hero() {
                                     >
 
                                         {/* Title */}
-                                        <span className="
+                                        <p className="
                                             text-center text-sm font-heading2 font-semibold text-primaryText
                                             md:text-base
                                             xl:text-lg
                                             "
                                         >
                                             Education
-                                        </span>
+                                        </p>
 
                                         {/* Description */}
                                         <p className="
@@ -460,14 +460,14 @@ export default function Hero() {
                                     >
 
                                         {/* Title */}
-                                        <span className="
+                                        <p className="
                                             text-right text-sm font-heading2 font-semibold text-primaryText
                                             md:text-base
                                             xl:text-lg
                                             "
                                         >
                                             Projects
-                                        </span>
+                                        </p>
 
                                         {/* Description */}
                                         <p className="
@@ -477,7 +477,7 @@ export default function Hero() {
                                             lg:text-sm
                                             "
                                         >
-                                            5+ production applications built, including BoothBuddy, which increased operational profit by 50% within its first three months.
+                                            Built 3+ applications, including BoothBuddy — a business management system for inventory, sales, and financial tracking.
                                         </p>
                                     </div>
                                 </div>
@@ -524,14 +524,14 @@ export default function Hero() {
                             >
 
                                 {/* Header */}
-                                <span className="
+                                <p className="
                                     text-base font-heading2 font-bold text-primaryText
                                     md:text-lg
                                     lg:text-xl
                                     "
                                 >
-                                    I build beyond the brief — turning simple tools into complete solutions.
-                                </span>
+                                    I build beyond the brief — transforming ideas into accessible, impactful solutions.
+                                </p>
 
                                 <div className="h-0.5 w-1/4 bg-accent/50 rounded-full mt-2"/>
 
@@ -543,9 +543,11 @@ export default function Hero() {
                                     xl:text-lg
                                     "
                                 >
-                                    I focus on solving real problems with thoughtful, user-first design and attention to detail. What starts as a minimal idea often evolves into something far more impactful — like BoothBuddy, 
-                                    which grew from basic inventory tracking into a full booth management system with sales insights, pricing tools, and financial tracking. I do not just build features — I build systems that 
-                                    actually help people succeed.
+                                    I create software that combines thoughtful design, reliable functionality, and real-world impact.
+                                    My process starts with understanding the problem, then building solutions that are intuitive, accessible, and adaptable across devices.
+                                    I prioritize user experience by creating applications that are easy to navigate, inclusive, and thoughtfully designed for anyone — whether
+                                    viewed on a phone, tablet, or desktop. From business management tools to interactive web experiences, I focus on building technology
+                                    that genuinely helps people succeed.
                                 </p>
                             </motion.div>
                         </motion.div>
@@ -558,13 +560,13 @@ export default function Hero() {
                         whileInView="show"
                         viewport={{ once: true, amount: 0.2 }}
                         className="flex flex-col items-center justify-center w-full pt-10"
+                        aria-hidden="true"
                     >
                         <Image
                             src="/mouseIcon.png"
-                            alt="Scroll down to view more content" 
+                            alt="" 
                             width="16"
                             height="16"
-                            className=""
                             priority
                         />
 
