@@ -1,6 +1,5 @@
 "use client";
 import React, { useState  } from "react";
-import emailjs from "@emailjs/browser";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faPaperPlane } from "@fortawesome/free-solid-svg-icons";
 import { motion } from "framer-motion";
@@ -40,56 +39,69 @@ export default function Contact() {
     const sendEmail = async (e: React.SyntheticEvent) => {
         e.preventDefault();
 
-        // Checking HoneyPot
-        if (formData.honeypot) {
+        // Prevent duplicate submissions while sending
+        if (isSending) {
             return;
         }
 
-        // Verifying the form is filled out and valid
-        const isValidEmail = (email: string) => {
-            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-        };
+        // Client-side rate limiter
+        const CLIENT_COOLDOWN = 10_000; // 10 seconds
 
-        const isFormValid =
-            formData.name.trim().length > 0 &&
-            formData.email.trim().length > 0 &&
-            formData.message.trim().length > 0 &&
-            isValidEmail(formData.email) &&
-            formData.message.trim().length <= 1000
-        ;
-
-        if (!isFormValid) {
-            setStatusMessage("Please enter a valid name, email, and message (max 1000 characters).");
+        if (
+            lastSentTime !== null &&
+            Date.now() - lastSentTime < CLIENT_COOLDOWN
+        ) {
+            setStatusMessage(
+                "Please wait a few seconds before sending another message."
+            );
             return;
         }
 
-        // Rate Limiter
-        const COOLDOWN = 10000; // 10 seconds
-
-        if (lastSentTime && Date.now() - lastSentTime < COOLDOWN) {
-            setStatusMessage("Please wait a few seconds before sending another message.");
+        // Basic client-side validation for immediate feedback
+        if (
+            !formData.name.trim() ||
+            !formData.email.trim() ||
+            !formData.message.trim()
+        ) {
+            setStatusMessage(
+                "Please enter your name, email, and message."
+            );
             return;
         }
 
         setIsSending(true);
+        setStatusMessage("");
 
         try {
-            await emailjs.send(
-                process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID!,
-                process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID!,
-                {
-                    from_name: formData.name,
-                    from_email: formData.email,
+            const response = await fetch("/api/contact", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                    name: formData.name,
+                    email: formData.email,
                     subject: formData.subject,
                     message: formData.message,
-                },
-                process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY!
-            );
+                    honeypot: formData.honeypot,
+                }),
+            });
 
+            const data = await response.json();
+
+            if (!response.ok) {
+                setStatusMessage(
+                    data.message || "Failed to send message."
+                );
+                return;
+            }
+
+            // Only start cooldown after a successful request
             setLastSentTime(Date.now());
 
-            setStatusMessage("Message sent!");
+            setStatusMessage("Message sent successfully!");
 
+            // Clear form after successful submission
             setFormData({
                 name: "",
                 email: "",
@@ -99,8 +111,12 @@ export default function Contact() {
             });
 
         } catch (error) {
-            console.error(error);
-            setStatusMessage("Failed to send message.");
+            console.error("Failed to contact server:", error);
+
+            setStatusMessage(
+                "Unable to send your message. Please try again later."
+            );
+
         } finally {
             setIsSending(false);
         }
