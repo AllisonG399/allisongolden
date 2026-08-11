@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import "../styles/globals.css";
 import { Caudex, Hind_Vadodara, Raleway } from "next/font/google";
 import Navbar from "@/components/Navbar";
@@ -73,6 +74,8 @@ export default function RootLayout({
 
           <Footer />
         </div>
+
+        <Analytics />
 
       </body>
     </html>
