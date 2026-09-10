@@ -56,7 +56,7 @@ export const projects: Project[] = [
 
     {
         id: "lovestory",
-        name: "Love Story",
+        name: "Love Letter",
         type: "Interactive Web Application",
         detailShort:
             `An intereactive web application that allows users to create personalized, shareable love letters with custom styling, animations, and security features.
@@ -94,6 +94,6 @@ export const projects: Project[] = [
         video: "/test_video_2.mp4",
         photo: "/love-letter-cover.png",
         link: "https://github.com/AllisonG399/valentines-story",
-        liveLink: ""
+        liveLink: "https://allisong399.github.io/love-letter/?skipIntro=true"
     },
 ];
