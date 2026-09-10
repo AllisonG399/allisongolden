@@ -8,15 +8,14 @@ const boothBuddyTech = [
 ];
 
 const loveLetterTech = [
-    { name: "JavaScript" },
-    { name: "HTML" },
-    { name: "CSS" },
     { name: "React" },
     { name: "Vite" },
+    { name: "JavaScript" },
+    { name: "CSS3" },
+    { name: "Framer Motion" },
+    { name: "Pako" },
     { name: "Client-side data encoding/decoding" },
     { name: "Custom hash routing" },
-    { name: "Responsive design" },
-    { name: "Animation systems" },
 ];
 
 export const projects: Project[] = [
