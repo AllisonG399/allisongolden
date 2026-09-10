@@ -8,15 +8,14 @@ const boothBuddyTech = [
 ];
 
 const loveLetterTech = [
-    { name: "JavaScript" },
-    { name: "HTML" },
-    { name: "CSS" },
     { name: "React" },
     { name: "Vite" },
+    { name: "JavaScript" },
+    { name: "CSS3" },
+    { name: "Framer Motion" },
+    { name: "Pako" },
     { name: "Client-side data encoding/decoding" },
     { name: "Custom hash routing" },
-    { name: "Responsive design" },
-    { name: "Animation systems" },
 ];
 
 export const projects: Project[] = [
@@ -56,44 +55,54 @@ export const projects: Project[] = [
 
     {
         id: "lovestory",
-        name: "Love Story",
+        name: "Love Letter",
         type: "Interactive Web Application",
         detailShort:
-            `An intereactive web application that allows users to create personalized, shareable love letters with custom styling, animations, and security features.
-            Each letter is encoded into a unique URL, enabling secure, time-limited access without requiring a backend.`,
+            `An interactive web application that allows users to create personalized, shareable love letters with custom styling, animations, and interactive story experiences.
+            Each letter is encoded into a unique, time-limited URL, allowing it to be shared without requiring backend storage.`,
         detail:
-            `This project is a dynamic web application designed to transform simple messages into personalized, interactive experiences.
-                Users can create either static cards or fully interactive story-style letters, customizing content, visual themes, animations, and emotional tone.
-                The application encodes all letter data—including content, styling, expiration settings, and password protection—directly into a shareable URL, eliminating the need for server-side storage.
-                A custom hash-based routing system enables seamless navigation and decoding of encoded data on load.
-                The interface is fully responsive, supporting both desktop and mobile interactions with smooth animations and transitions.
-                The result is a lightweight yet feature-rich platform that combines personalization, privacy, and creative expression.`,
+            `Love Letter is a dynamic web application designed to transform a simple message into a personalized, interactive experience. 
+            Users can create either a concise static card or a fully interactive story-style letter, customizing content, visual themes, animations, and personal memories. 
+            The story experience guides recipients through a sequence of interactive scenes, progressively revealing each part of the letter rather than presenting everyhting on a single page. 
+            All letter data - including content, styling, expiration settings, and passcode protection - is compressed and encoded directly into a shareable URL, eliminating the need for server-side storage. 
+            A custom hash-based routing system handles navigation and decodes the letter data when the shared link is opened. 
+            The application also supports user-added images, responsive layouts, and animated transitions across desktop and mobile devices. 
+            Throughout development, I focused on creating an experience that balances personalization and visual storytelling with intuitive navigation and accessibility. 
+            The result is a lightweight, client-side application that combines frontend development, interaction design, and creative problem-solving. `,
         skills: loveLetterTech,
         achievements: [
             {
                 id: "1",
-                desc: `Build a fully client-side application that encodes and decodes user-generated content into secure, shareable URLs without backend infrastructure`
+                desc: `Built a fully client-side application that compresses, encodes, and decodes user-generated content into shareable URLs without requiring backend storage`
             },
             {
                 id: "2",
-                desc: `Designed a dynamic UI supporting both static and interactive 'story' modes with customizable animations, themes, and user inputs`
+                desc: `Designed two distinct user experiences—a concise static card and an interactive story format—with customizable content, themes, animations, and memories`
             },
             {
                 id: "3",
-                desc: `Implemented password protection and expiration logic within encoded data for secure, time-limited access`
+                desc: `Implemented passcode protection and expiration logic to provide controlled, time-limited access to shared letters`
             },
             {
                 id: "4",
-                desc: `Developed custom hash-based routing to manage navigation and state without traditional routing libraries`
+                desc: `Developed custom hash-based routing to manage navigation and encoded card data without relying on a traditional routing library`
             },
             {
                 id: "5",
-                desc: `Created a responsive, animation-rich experience optimized for both desktop and mobile devices`
+                desc: `Created animated scene transitions and interactive elements using Framer Motion to support the storytelling experience`
+            },
+            {
+                id: "6",
+                desc: `Implemented responsive layouts and interactions optimized for desktop and mobile screen sizes`
+            },
+            {
+                id: "7",
+                desc: `Implemented client-side image processing and compression for user-added memory images`
             }
         ],
-        video: "/test_video_2.mp4",
-        photo: "/test_img_2.png",
-        link: "https://github.com/AllisonG399/valentines-story",
-        liveLink: ""
+        video: "/love-letter-video.mp4",
+        photo: "/love-letter-cover.png",
+        link: "https://github.com/AllisonG399/love-letter",
+        liveLink: "https://allisong399.github.io/love-letter/"
     },
 ];
