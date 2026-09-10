@@ -93,7 +93,7 @@ export const projects: Project[] = [
         ],
         video: "/test_video_2.mp4",
         photo: "/love-letter-cover.png",
-        link: "https://github.com/AllisonG399/valentines-story",
-        liveLink: "https://allisong399.github.io/love-letter/?skipIntro=true"
+        link: "https://github.com/AllisonG399/love-letter",
+        liveLink: "https://allisong399.github.io/love-letter/"
     },
 ];
