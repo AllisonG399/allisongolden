@@ -19,4 +19,5 @@ export type Project = {
     photo: string;
     link: string;
     liveLink: string;
+    caseStudy: string;
 };
