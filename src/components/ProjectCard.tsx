@@ -1,7 +1,7 @@
 import { useRef, useEffect, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faGithub } from "@fortawesome/free-brands-svg-icons";
-import { faCirclePlay, faChevronRight, faGlobe } from "@fortawesome/free-solid-svg-icons";
+import { faCirclePlay, faChevronRight, faGlobe, faFilePdf, faDownload, faAngleDown } from "@fortawesome/free-solid-svg-icons";
 import type { Project } from "../types/project";
 import { motion } from "framer-motion";
 
@@ -428,11 +428,12 @@ export default function ProjectCard({
                         viewport={{ once: true, amount: 0.2 }}
                         className="
                             w-full mt-8 pb-6
-                            flex flex-row justify-center gap-3
+                            flex flex-row flex-wrap justify-center gap-3
                             sm:gap-5
                             md:gap-8
                         "
                     >
+                        {/* GitHub */}
                         <a
                             href={project.link}
                             aria-label={`View ${project.name} source code on GitHub`}
@@ -468,41 +469,80 @@ export default function ProjectCard({
                             />
                         </a>
 
-                        <a
-                            href={project.liveLink}
-                            aria-label={`View ${project.name} live`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="
-                                text-button-cont group
-                            "
-                        >
-                            <FontAwesomeIcon 
-                                icon={faGlobe}
-                                aria-hidden="true" 
-                                className="text-button-icon 
-                                md:group-hover:text-primaryText
-                                "
-                            />
-
-                            <span className="
-                                text-button 
-                                md:group-hover:text-primaryText md:group-hover:font-bold
+                        {/* Live Website */}
+                        {project.liveLink && (
+                            <a
+                                href={project.liveLink}
+                                aria-label={`View ${project.name} live`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="
+                                    text-button-cont group
                                 "
                             >
-                                Live Website
-                            </span>
-
-                            <FontAwesomeIcon
-                                icon={faChevronRight}
-                                aria-hidden="true"
-                                className="text-button-arrow 
+                                <FontAwesomeIcon 
+                                    icon={faGlobe}
+                                    aria-hidden="true" 
+                                    className="text-button-icon 
                                     md:group-hover:text-primaryText
+                                    "
+                                />
+
+                                <span className="
+                                    text-button 
+                                    md:group-hover:text-primaryText md:group-hover:font-bold
+                                    "
+                                >
+                                    Live Website
+                                </span>
+
+                                <FontAwesomeIcon
+                                    icon={faChevronRight}
+                                    aria-hidden="true"
+                                    className="text-button-arrow 
+                                        md:group-hover:text-primaryText
+                                    "
+                                />
+                            </a>
+                        )}
+
+                    
+                        {/* Case Study */}
+                        {project.caseStudy && (
+                            <a
+                                href={project.caseStudy}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label={`View the case study on ${project.name}`}
+                                className="
+                                    text-button-cont group
                                 "
-                            />
-                        </a>
+                            >
+                                <FontAwesomeIcon 
+                                    icon={faFilePdf}
+                                    aria-hidden="true" 
+                                    className="text-button-icon 
+                                    md:group-hover:text-primaryText
+                                    "
+                                />
 
+                                <span className="
+                                    text-button 
+                                    md:group-hover:text-primaryText md:group-hover:font-bold
+                                    "
+                                >
+                                    Case Study
+                                </span>
 
+                                <FontAwesomeIcon
+                                    icon={faAngleDown}
+                                    aria-hidden="true"
+                                    className="text-button-arrow 
+                                        md:group-hover:text-primaryText
+                                    "
+                                />
+                            </a>
+                        )}
                     </motion.div>
                 </div>
 
