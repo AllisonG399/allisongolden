@@ -50,7 +50,8 @@ export const projects: Project[] = [
         video: "/test_video.mp4",
         photo: "/test_img.png",
         link: "https://github.com/AllisonG399/BoothBuddy",
-        liveLink: ""
+        liveLink: "",
+        caseStudy: "",
     },
 
     {
@@ -103,6 +104,7 @@ export const projects: Project[] = [
         video: "/love-letter-video.mp4",
         photo: "/love-letter-cover.png",
         link: "https://github.com/AllisonG399/love-letter",
-        liveLink: "https://allisong399.github.io/love-letter/"
+        liveLink: "https://allisong399.github.io/love-letter/",
+        caseStudy: "/caseStudy-LoveLetter.pdf",
     },
 ];
