@@ -19,11 +19,32 @@ export default function Expertise() {
         
     ], []);
 
+    {/* Languages */}
+    const languages = useMemo(() => [
+        { name: "Java" },
+        { name: "Kotin" },
+        { name: "JavaScript" },
+        { name: "TypeScript" },
+        { name: "HTML5" },
+        { name: "CSS3" },
+        { name: "XML" },
+    ], []);
+
     {/* Back End Skills */}
     const backEnd = useMemo(() => [
         { name: "Node.js" },
         { name: "Express" },
         { name: "RESTful APIs" },
+    ], []);
+
+    {/* Web Skills */}
+    const web = useMemo(() => [
+        { name: "React" },
+        { name: "Next.js" },
+        { name: "Vite" },
+        { name: "Tailwind CSS" },
+        { name: "Bootstrap" },
+        { name: "Framer Motion" },
     ], []);
 
     {/* Mobile Development Skills */}
@@ -36,6 +57,14 @@ export default function Expertise() {
         { name: "Room (SQLite ORM)" },
     ], []);
 
+    {/* Android */}
+    const android = useMemo(() => [
+        { name: "Android Studio" },
+        { name: "Jetpack Compose" },
+        { name: "Room (SQLite ORM)" },
+        { name: "Kotlin Coroutines" },
+    ], [])
+
     {/* Database Skills*/}
     const database = useMemo(() => [
         { name: "MongoDB" },
@@ -43,22 +72,43 @@ export default function Expertise() {
         { name: "SQLite" },
     ], []);
 
-    {/* Architecture Skills */}
+    {/* Backend & Data */}
+    const backendData = useMemo(() => [
+        { name: "Spring Boot" },
+        { name: "Spring Security" },
+        { name: "Node.js" },
+        { name: "RESTful APIs" },
+        { name: "JPA" },
+        { name: "Hibernate" },
+        { name: "Flyway" },
+        { name: "JSON" },
+        { name: "MySQL" },
+        { name: "MongoDB" },
+        { name: "SQLite" },
+    ], []);
+
+    {/* Architecture Skills & Testing */}
     const architecture = useMemo(() => [
         { name: "MVVM" },
         { name: "Clean Architecture" },
         { name: "OOP Principles" },
         { name: "MVC" },
         { name: "Agile Development" },
+        { name: "JUnit" },
+        { name: "Unit Testing" },
+        { name: "Integration Testing" },
     ], []);
 
     {/* Tools */}
     const tools = useMemo(() => [
         { name: "Git" },
         { name: "GitHub" },
-        { name: "Android Studio" },
+        { name: "GitHub Actions" },
         { name: "IntelliJ IDEA"},
         { name: "VS Code" },
+        { name: "Vercel" },
+        { name: "npm" },
+        { name: "Maven" },
     ], []);
 
     {/* Motion for framer-motion */}
@@ -313,7 +363,7 @@ export default function Expertise() {
                             "
                         >
 
-                            {/* Item 1 - Frontend*/}
+                            {/* Item 1 - Languages*/}
                             <motion.div 
                                 variants={contItem}
                                 initial="hidden"
@@ -323,11 +373,11 @@ export default function Expertise() {
                                     core-stack-card group
                                 "
                             >
-                                <h4 className="card-section-header mb-3">Frontend</h4>
+                                <h4 className="card-section-header mb-3">Languages</h4>
 
-                                {/* Front End Tech Pill */}
+                                {/* Languages Tech Pill */}
                                 <ul className="core-stack-content">
-                                    {frontEnd.map((tech) => (
+                                    {languages.map((tech) => (
                                         <li
                                             key={tech.name}
                                             className="
@@ -342,7 +392,7 @@ export default function Expertise() {
                                 </ul>
                             </motion.div>
 
-                            {/* Item 2 - Backend*/}
+                            {/* Item 2 - Web*/}
                             <motion.div
                                 variants={contItem}
                                 initial="hidden"
@@ -352,11 +402,11 @@ export default function Expertise() {
                                     core-stack-card group
                                 "
                             >
-                                <h4 className="card-section-header mb-3">Backend</h4>
+                                <h4 className="card-section-header mb-3">Web</h4>
 
-                                {/* Back End Tech Pill */}
+                                {/* Web Tech Pill */}
                                 <ul className="core-stack-content">
-                                    {backEnd.map((tech) => (
+                                    {web.map((tech) => (
                                         <li
                                             key={tech.name}
                                             className="
@@ -371,7 +421,7 @@ export default function Expertise() {
                                 </ul>
                             </motion.div>
 
-                            {/* Item 3 - Mobile Dev */}
+                            {/* Item 3 - Android */}
                             <motion.div 
                                 variants={contItem}
                                 initial="hidden"
@@ -381,11 +431,11 @@ export default function Expertise() {
                                     core-stack-card group
                                 "
                             >
-                                <h4 className="card-section-header mb-3">Mobile</h4>
+                                <h4 className="card-section-header mb-3">Android</h4>
 
-                                {/* Mobile Development Tech Pill */}
+                                {/* Android Tech Pill */}
                                 <ul className="core-stack-content">
-                                    {mobileDev.map((tech) => (
+                                    {android.map((tech) => (
                                         <li
                                             key={tech.name}
                                             className="
@@ -400,7 +450,7 @@ export default function Expertise() {
                                 </ul>
                             </motion.div>
 
-                            {/* Item 4 - Database */}
+                            {/* Item 4 - Backend & Data */}
                             <motion.div 
                                 variants={contItem}
                                 initial="hidden"
@@ -410,11 +460,11 @@ export default function Expertise() {
                                     core-stack-card group
                                 "
                             >
-                                <h4 className="card-section-header mb-3">Database</h4>
+                                <h4 className="card-section-header mb-3">Backend & Data</h4>
 
-                                {/* Database Tech Pill */}
+                                {/* Backend & Data Tech Pill */}
                                 <ul className="core-stack-content">
-                                    {database.map((tech) => (
+                                    {backendData.map((tech) => (
                                         <li
                                             key={tech.name}
                                             className="
@@ -439,7 +489,7 @@ export default function Expertise() {
                                     core-stack-card group
                                 "
                             >
-                                <h4 className="card-section-header mb-3">Architecture</h4>
+                                <h4 className="card-section-header mb-3">Architecture & Testing</h4>
 
                                 {/* Architecture Tech Pill */}
                                 <ul className="core-stack-content">
