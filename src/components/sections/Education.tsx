@@ -347,7 +347,7 @@ export default function Education() {
                                                 secondary-body-text
                                             "
                                         >
-                                            Expected: Dec 2026 | GPA: 3.84
+                                            GPA: 3.84
                                         </motion.p>
 
                                         {/* Description --> Medium to Large Screen ONLY */}
@@ -945,7 +945,7 @@ export default function Education() {
                                                 secondary-body-text
                                             "
                                         >
-                                            Completed: 
+                                            
                                         </motion.p>
 
                                         {/* Description --> Medium to Large Screen ONLY */}
