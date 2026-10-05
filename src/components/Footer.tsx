@@ -269,7 +269,7 @@ export default function Footer() {
 
                                     {/* Download Resume */}
                                     <a
-                                        href="/resume.pdf"
+                                        href="/Golden_Allison_Resume.pdf"
                                         download="Golden_Allison_Resume.pdf"
                                         aria-label="Download PDF of Allison Golden's Resume"
                                         className="

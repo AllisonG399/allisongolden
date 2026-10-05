@@ -155,7 +155,7 @@ export default function Resume() {
                                 <motion.a
                                     aria-label="Download Allison Golden's resume as a PDF"
                                     variants={containerItem}
-                                    href="/resume.pdf"
+                                    href="/Golden_Allison_Resume.pdf"
                                     download="Golden_Allison_Resume.pdf"
                                     className="
                                         py-2 px-4 shrink-0
@@ -181,7 +181,7 @@ export default function Resume() {
                             >
 
                                 <object
-                                    data="/resume.pdf#view=FitH"
+                                    data="/Golden_Allison_Resume.pdf#view=FitH"
                                     type="application/pdf"
                                     aria-label="Preview of Allison Golden's resume"
                                     className="
@@ -201,7 +201,7 @@ export default function Resume() {
                                         </p>
 
                                         <a
-                                            href="/resume.pdf"
+                                            href="/Golden_Allison_Resume.pdf"
                                             target="_blank"
                                             rel="noopener noreferrer"
                                             aria-label="Open resume PDF in a new tab"
@@ -216,15 +216,10 @@ export default function Resume() {
                                             Open Resume
                                         </a>
                                     </div>
-
                                 </object>
-
                             </motion.div>
                         </div>
-
                     </div>
-                    
-
                 </div>
             </div>
         </section>

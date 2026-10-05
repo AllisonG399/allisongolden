@@ -313,7 +313,7 @@ export default function Hero() {
                                 {/* Resume */}
                                 <motion.a
                                     variants={iconItem}
-                                    href="/resume.pdf"
+                                    href="/Golden_Allison_Resume.pdf"
                                     download="Golden_Allison_Resume.pdf"
                                     aria-label="Download my Resume"
                                 >
