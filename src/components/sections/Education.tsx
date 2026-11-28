@@ -6,7 +6,12 @@ import {
     codecademyFullStackCoursework,
 } from "@/data/education";
 import type { Course } from "@/types/education";
-import { motion, useInView } from "framer-motion";
+import Image from "next/image";
+import { m, useInView } from "framer-motion";
+
+{/* Framer Motion wrapper around next/image so the logos keep their animations
+    while getting responsive, correctly sized files. */}
+const MotionImage = m.create(Image);
 
 {/* Gives each coursework item its own in-view tracking.
     Hooks can't be called inside .map(), so each item gets this small component instead. */}
@@ -146,7 +151,7 @@ export default function Education() {
     return (
 
         // Education Section
-        <motion.section 
+        <m.section 
             aria-labelledby="education-heading"
             id="education"
             initial="hidden"
@@ -170,7 +175,7 @@ export default function Education() {
                 <div className="relative flex flex-col items-center gap-10 w-full">
 
                     {/* Header */}
-                    <motion.div 
+                    <m.div 
                         variants={container}
                         initial="hidden"
                         whileInView="show"
@@ -181,7 +186,7 @@ export default function Education() {
                     >
 
                         {/* Header Divider */}
-                        <motion.div 
+                        <m.div 
                             variants={containerItem}
                             className="flex flex-row items-center"
                         >
@@ -191,20 +196,20 @@ export default function Education() {
                             >
                                 Foundation
                             </p>
-                        </motion.div>
+                        </m.div>
 
                         {/* Header */}
-                        <motion.h2 
+                        <m.h2 
                             id="education-heading"
                             variants={containerItem}
                             className="section-header"
                         >
                             Education
-                        </motion.h2>
-                    </motion.div>
+                        </m.h2>
+                    </m.div>
 
                     {/* Vertical Timeline Line */}
-                    <motion.div 
+                    <m.div 
                         variants={item}
                         initial="hidden"
                         whileInView="show"
@@ -214,7 +219,7 @@ export default function Education() {
                     />
 
                     {/* Item 1 - Penn State College */}
-                    <motion.div 
+                    <m.div 
                         variants={container}
                         initial="hidden"
                         whileInView="show"
@@ -223,16 +228,16 @@ export default function Education() {
                     >
 
                         {/* Timeline Dot */}
-                        <motion.div 
+                        <m.div 
                             variants={containerItem}
                             className="relative z-10 mt-2" 
                             aria-hidden="true"
                         >
                             <div className="h-[12px] w-[12px] rounded-full bg-accent animate-[pulseGlow_3s_ease-in-out_infinite] z-10"/>
-                        </motion.div>
+                        </m.div>
 
                         {/* Item 1- College - Card */}
-                        <motion.article 
+                        <m.article 
                             variants={containerItem}
                             className="
                                 w-full px-2 py-2 ms-3
@@ -244,7 +249,7 @@ export default function Education() {
                         >
 
                             {/* Column 1 - Image - Medium to Large Screen Only */}
-                            <motion.img 
+                            <MotionImage 
                                 variants={item}
                                 initial="hidden"
                                 whileInView="show"
@@ -252,6 +257,9 @@ export default function Education() {
                                 src="/images/education/pennState.png"
                                 alt=""
                                 aria-hidden="true"
+                                width={80}
+                                height={80}
+                                sizes="80px"
                                 className="
                                     hidden h-[80px] w-[80px] object-contain shrink-0
                                     p-1 me-4
@@ -265,7 +273,7 @@ export default function Education() {
                             <div className="w-full">
 
                                 {/* Status --> Small Screen ONLY */}
-                                <motion.div
+                                <m.div
                                     variants={item}
                                     initial="hidden"
                                     whileInView="show"
@@ -302,10 +310,10 @@ export default function Education() {
                                             In Progress
                                         </span>
                                     </div>
-                                </motion.div>
+                                </m.div>
 
                                 {/* Row 1 - Image + Location / Title + Status */}
-                                <motion.div 
+                                <m.div 
                                     variants={container}
                                     initial="hidden"
                                     whileInView="show"
@@ -314,10 +322,13 @@ export default function Education() {
                                 >
 
                                     {/* Column 1 - Image --> Small Screen Only*/}
-                                    <motion.img 
+                                    <MotionImage 
                                         variants={containerItem}
                                         src="/images/education/pennState.png"
                                         alt="Penn State University Logo"
+                                        width={60}
+                                        height={60}
+                                        sizes="60px"
                                         className="
                                             block h-[60px] w-[60px] object-contain shrink-0
                                             p-1 me-2
@@ -328,43 +339,43 @@ export default function Education() {
                                     />
 
                                     {/* Column 2 - Content */}
-                                    <motion.div 
+                                    <m.div 
                                         variants={container}
                                         className="flex-1 min-w-0"
                                     >
 
                                         {/* Location */}
-                                        <motion.h3 
+                                        <m.h3 
                                             variants={containerItem}
                                             className="
                                                 card-header
                                             "
                                         >
                                             Pennsylvania State University
-                                        </motion.h3>
+                                        </m.h3>
 
                                         {/* Title */}
-                                        <motion.p
+                                        <m.p
                                             variants={containerItem}
                                             className="
                                                 colored-body-text
                                             "
                                         >
                                             Associate of Science in Information Sciences and Technology (Application Development)
-                                        </motion.p>
+                                        </m.p>
 
                                         {/* Expected Date and GPA*/}
-                                        <motion.p 
+                                        <m.p 
                                             variants={containerItem}
                                             className="
                                                 secondary-body-text
                                             "
                                         >
                                             GPA: 3.84
-                                        </motion.p>
+                                        </m.p>
 
                                         {/* Description --> Medium to Large Screen ONLY */}
-                                        <motion.p 
+                                        <m.p 
                                             variants={containerItem}
                                             className="
                                                 mt-3 hidden md:block
@@ -372,12 +383,12 @@ export default function Education() {
                                             "
                                         >
                                             Focused on building a strong foundation in software development, system design, and modern application development.
-                                        </motion.p>
+                                        </m.p>
 
-                                    </motion.div>
+                                    </m.div>
 
                                     {/* Column 3 - Status --> Medium to Large Screen ONLY */}
-                                    <motion.div 
+                                    <m.div 
                                         variants={containerItem}
                                         aria-label="Degree currently in progress"
                                         className="
@@ -409,11 +420,11 @@ export default function Education() {
                                         >
                                             In Progress
                                         </span>
-                                    </motion.div>
-                                </motion.div>
+                                    </m.div>
+                                </m.div>
 
                                 {/* Row 2 - Description --> Small Screens ONLY*/}
-                                <motion.p 
+                                <m.p 
                                     variants={item}
                                     initial="hidden"
                                     whileInView="show"
@@ -425,11 +436,11 @@ export default function Education() {
                                     "
                                 >
                                     Focused on building a strong foundation in software development, system design, and modern application development.
-                                </motion.p>
+                                </m.p>
 
                                 {/* Row 3 - Relevant Coursework Container */}
                                 <div className="mt-4 flex flex-col gap-2">
-                                    <motion.h4 
+                                    <m.h4 
                                         variants={item}
                                         initial="hidden"
                                         whileInView="show"
@@ -437,7 +448,7 @@ export default function Education() {
                                         className="card-section-header"
                                     >
                                         Relevant Coursework
-                                    </motion.h4>
+                                    </m.h4>
 
                                     <ul className="flex flex-col gap-2">
                                         {/* Penn State Coursework Items */}
@@ -449,7 +460,7 @@ export default function Education() {
                                                         const shouldAnimate = isOpen && inView;
 
                                                         return (
-                                                        <motion.li
+                                                        <m.li
                                                             variants={item}
                                                             initial="hidden"
                                                             whileInView="show"
@@ -480,17 +491,20 @@ export default function Education() {
                                                                     transition-transform duration-500 ease-in-out
                                                                 "
                                                             >
-                                                                <motion.div 
+                                                                <m.div 
                                                                     variants={container}
                                                                     className="flex flex-row items-center gap-2 w-full"
                                                                 >
 
                                                                     {/* Coursework Image */}
-                                                                    <motion.img 
+                                                                    <MotionImage 
                                                                         variants={containerItem}
                                                                         aria-hidden="true"
                                                                         src={coursework.img}
                                                                         alt=""
+                                                                        width={28}
+                                                                        height={28}
+                                                                        sizes="(min-width: 768px) 28px, 20px"
                                                                         className="
                                                                             h-5 w-5
                                                                             md:h-7 md:w-7
@@ -498,7 +512,7 @@ export default function Education() {
                                                                     />
 
                                                                     {/* Coursework Category */}
-                                                                    <motion.h5 
+                                                                    <m.h5 
                                                                         variants={containerItem}
                                                                         className="
                                                                             dropdown-section-header
@@ -506,16 +520,16 @@ export default function Education() {
                                                                         "
                                                                     >
                                                                         {coursework.name}
-                                                                    </motion.h5>
+                                                                    </m.h5>
 
                                                                     {/* Right Side - Courses + Arrow */}
-                                                                    <motion.div 
+                                                                    <m.div 
                                                                         variants={container}
                                                                         className="ms-auto flex items-center gap-1 md:gap-2"
                                                                     >
 
                                                                         {/* Number of Courses */}
-                                                                        <motion.p 
+                                                                        <m.p 
                                                                             variants={containerItem}
                                                                             className="
                                                                                 font-body text-textMuted text-xs
@@ -524,10 +538,10 @@ export default function Education() {
                                                                             "
                                                                         >
                                                                             {coursework.courseList.length} Courses
-                                                                        </motion.p>
+                                                                        </m.p>
 
                                                                         {/* Down Arrow Icon */}
-                                                                        <motion.svg
+                                                                        <m.svg
                                                                             variants={containerItem}
                                                                             aria-hidden="true"
                                                                             animate={{ rotate: isOpen ? 180 : 0 }}
@@ -549,14 +563,14 @@ export default function Education() {
                                                                                 strokeWidth={2}
                                                                                 d="M19 9l-7 7-7-7"
                                                                             />
-                                                                        </motion.svg>
-                                                                    </motion.div>
-                                                                </motion.div>
+                                                                        </m.svg>
+                                                                    </m.div>
+                                                                </m.div>
                                                             </button>
 
 
                                                             {/* Hidden Content - Coursework List */}
-                                                            <motion.div
+                                                            <m.div
                                                                 ref={pennHidden}
                                                                 variants={accordianContainer}
                                                                 initial="hidden"
@@ -577,7 +591,7 @@ export default function Education() {
                                                             >
 
                                                                 {/* Animated Divider */}
-                                                                <motion.div
+                                                                <m.div
                                                                     variants={containerItem}
                                                                     aria-hidden="true"
                                                                     className={`
@@ -604,14 +618,14 @@ export default function Education() {
                                                                             md:animate-[dividerSlide_4s_ease-in-out_infinite_alternate]
                                                                         "
                                                                     />
-                                                                </motion.div>
+                                                                </m.div>
 
-                                                                <motion.ul
+                                                                <m.ul
                                                                     variants={listContainer}
                                                                     className="flex flex-row flex-wrap gap-3 mt-4"
                                                                 >
                                                                     {pennCourseWork[index].courseList.map((course, courseIndex) => (
-                                                                        <motion.li
+                                                                        <m.li
                                                                             variants={containerItem}
                                                                             key={courseIndex} 
                                                                         >
@@ -624,12 +638,12 @@ export default function Education() {
                                                                                 {course.name}
                                                                         
                                                                             </button>
-                                                                        </motion.li>
+                                                                        </m.li>
                                                                     ))}
-                                                                </motion.ul>
+                                                                </m.ul>
 
                                                                 {/* Information Hint */}
-                                                                <motion.div 
+                                                                <m.div 
                                                                     variants={containerItem}
                                                                     className="
                                                                         mt-5
@@ -655,10 +669,10 @@ export default function Education() {
                                                                         >
                                                                         Select a course to view its key concepts and description.
                                                                     </span>
-                                                                </motion.div>
-                                                            </motion.div>
+                                                                </m.div>
+                                                            </m.div>
                                                     
-                                                        </motion.li>
+                                                        </m.li>
                                                         );
                                                     }}
                                                 </InViewGate>
@@ -802,11 +816,11 @@ export default function Education() {
                                     )}
                                 </div>
                             </div>
-                        </motion.article>
-                    </motion.div>
+                        </m.article>
+                    </m.div>
 
                     {/* Item 2 - CodeCademy Full Stack */}
-                    <motion.div 
+                    <m.div 
                         variants={container}
                         initial="hidden"
                         whileInView="show"
@@ -815,7 +829,7 @@ export default function Education() {
                     >
 
                         {/* Timeline Dot */}
-                        <motion.div 
+                        <m.div 
                             variants={containerItem}
                             className="relative z-10 mt-2" 
                             aria-hidden="true"
@@ -827,10 +841,10 @@ export default function Education() {
                                     animate-[pulseGlow_3s_ease-in-out_infinite]
                                 "
                             />
-                        </motion.div>
+                        </m.div>
 
                         {/* Item 2 - Codecademy - Card */}
-                        <motion.article 
+                        <m.article 
                             variants={containerItem}
                             className="
                                 w-full px-2 py-2 ms-3 
@@ -842,7 +856,7 @@ export default function Education() {
                         >
 
                             {/* Column 1 - Image - Medium to Large Screen Only */}
-                            <motion.img 
+                            <MotionImage 
                                 variants={item}
                                 initial="hidden"
                                 whileInView="show"
@@ -850,6 +864,9 @@ export default function Education() {
                                 src="/images/education/codecademy.png"
                                 alt=""
                                 aria-hidden="true"
+                                width={80}
+                                height={80}
+                                sizes="80px"
                                 className="
                                     hidden
                                     h-[80px] w-[80px] p-1 me-4 object-contain shrink-0
@@ -863,7 +880,7 @@ export default function Education() {
                             <div className="w-full">
 
                                 {/* Status --> Small Screen ONLY */}
-                                <motion.div 
+                                <m.div 
                                     variants={item}
                                     initial="hidden"
                                     whileInView="show"
@@ -900,10 +917,10 @@ export default function Education() {
                                             In Progress
                                         </span>
                                     </div>
-                                </motion.div>
+                                </m.div>
 
                                 {/* Row 1 - Image + Location / Title + Status */}
-                                <motion.div 
+                                <m.div 
                                     variants={container}
                                     initial="hidden"
                                     whileInView="show"
@@ -912,10 +929,13 @@ export default function Education() {
                                 >
 
                                     {/* Column 1 - Image --> Small Screen Only*/}
-                                    <motion.img 
+                                    <MotionImage 
                                         variants={containerItem}
                                         src="/images/education/codecademy.png"
                                         alt="CodeCademy Logo"
+                                        width={60}
+                                        height={60}
+                                        sizes="60px"
                                         className="
                                             block p-1 me-2
                                             h-[60px] w-[60px] object-contain shrink-0
@@ -926,43 +946,43 @@ export default function Education() {
                                     />
 
                                     {/* Column 2 - Content */}
-                                    <motion.div 
+                                    <m.div 
                                         variants={container}
                                         className="flex-1 min-w-0 "
                                     >
 
                                         {/* Location */}
-                                        <motion.h3 
+                                        <m.h3 
                                             variants={containerItem}
                                             className="
                                                 card-header
                                             "
                                         >
                                             Codecademy
-                                        </motion.h3>
+                                        </m.h3>
 
                                         {/* Title */}
-                                        <motion.p 
+                                        <m.p 
                                             variants={containerItem}
                                             className="
                                                 colored-body-text
                                             "
                                         >
                                             Full-Stack Engineer Career Path Certificate
-                                        </motion.p>
+                                        </m.p>
 
                                         {/* Expected Date and GPA*/}
-                                        <motion.p 
+                                        <m.p 
                                             variants={containerItem}
                                             className="
                                                 secondary-body-text
                                             "
                                         >
                                             
-                                        </motion.p>
+                                        </m.p>
 
                                         {/* Description --> Medium to Large Screen ONLY */}
-                                        <motion.p 
+                                        <m.p 
                                             variants={containerItem}
                                             className="
                                                 mt-3 hidden md:block
@@ -970,11 +990,11 @@ export default function Education() {
                                             "
                                         >
                                             Comprehensive training in full-stack web development, including modern JavaScript, front-end frameworks, back-end development, and databases.
-                                        </motion.p>
-                                    </motion.div>
+                                        </m.p>
+                                    </m.div>
 
                                     {/* Column 3 - Status --> Medium to Large Screen ONLY */}
-                                    <motion.div 
+                                    <m.div 
                                         variants={containerItem}
                                         aria-label="Certificate currently in progress"
                                         className="
@@ -1006,11 +1026,11 @@ export default function Education() {
                                         >
                                             In Progress
                                         </span>
-                                    </motion.div>
-                                </motion.div>
+                                    </m.div>
+                                </m.div>
 
                                 {/* Row 2 - Description --> Small Screens ONLY*/}
-                                <motion.p 
+                                <m.p 
                                     variants={item}
                                     initial="hidden"
                                     whileInView="show"
@@ -1022,11 +1042,11 @@ export default function Education() {
                                         "
                                     >
                                     Comprehensive training in full-stack web development, including modern JavaScript, front-end frameworks, back-end development, and databases.
-                                </motion.p>
+                                </m.p>
 
                                 {/* Row 3 - Curriculum Highlights Container */}
                                 <div className="mt-4 flex flex-col gap-2">
-                                    <motion.h4 
+                                    <m.h4 
                                         variants={item}
                                         initial="hidden"
                                         whileInView="show"
@@ -1034,7 +1054,7 @@ export default function Education() {
                                         className="card-section-header"
                                     >
                                         Curriculum Highlights
-                                    </motion.h4>
+                                    </m.h4>
 
                                     <ul className="flex flex-col gap-2">
                                         {/* CodeCademy - Full Stack Engineer - Coursework Items */}
@@ -1046,7 +1066,7 @@ export default function Education() {
                                                         const shouldAnimate = isCodecademyOpen && inView;
 
                                                         return (
-                                                        <motion.li
+                                                        <m.li
                                                             variants={item}
                                                             initial="hidden"
                                                             whileInView="show"
@@ -1076,17 +1096,20 @@ export default function Education() {
                                                                 "
                                                             >
 
-                                                                <motion.div 
+                                                                <m.div 
                                                                     variants={container}
                                                                     className="flex flex-row items-center gap-2 w-full"
                                                                 >
 
                                                                     {/* Coursework Image */}
-                                                                    <motion.img 
+                                                                    <MotionImage 
                                                                         variants={containerItem}
                                                                         aria-hidden="true"
                                                                         src={coursework.img}
                                                                         alt=""
+                                                                        width={28}
+                                                                        height={28}
+                                                                        sizes="(min-width: 768px) 28px, 20px"
                                                                         className="
                                                                             h-5 w-5
                                                                             md:h-7 md:w-7
@@ -1094,7 +1117,7 @@ export default function Education() {
                                                                     />
 
                                                                     {/* Coursework Category */}
-                                                                    <motion.h5 
+                                                                    <m.h5 
                                                                         variants={containerItem}
                                                                         className="
                                                                             dropdown-section-header
@@ -1102,16 +1125,16 @@ export default function Education() {
                                                                         "
                                                                     >
                                                                         {coursework.name}
-                                                                    </motion.h5>
+                                                                    </m.h5>
 
                                                                     {/* Right Side - Courses + Arrow */}
-                                                                    <motion.div 
+                                                                    <m.div 
                                                                         variants={container}
                                                                         className="ms-auto flex items-center gap-1 md:gap-2"
                                                                     >
 
                                                                         {/* Number of Courses */}
-                                                                        <motion.p 
+                                                                        <m.p 
                                                                             variants={containerItem}
                                                                             className="
                                                                                 font-body text-textMuted text-xs
@@ -1120,10 +1143,10 @@ export default function Education() {
                                                                             "
                                                                         >
                                                                             {coursework.concepts.length} Topics
-                                                                        </motion.p>
+                                                                        </m.p>
 
                                                                         {/* Down Arrow Icon */}
-                                                                        <motion.svg
+                                                                        <m.svg
                                                                             variants={containerItem}
                                                                             aria-hidden="true"
                                                                             animate={{ rotate: isCodecademyOpen ? 180 : 0 }}
@@ -1145,13 +1168,13 @@ export default function Education() {
                                                                                 strokeWidth={2}
                                                                                 d="M19 9l-7 7-7-7"
                                                                             />
-                                                                        </motion.svg>
-                                                                    </motion.div>
-                                                                </motion.div>
+                                                                        </m.svg>
+                                                                    </m.div>
+                                                                </m.div>
                                                             </button>
 
                                                             {/* Hidden Content - Coursework List */}
-                                                            <motion.div 
+                                                            <m.div 
                                                                 ref={ccFullStackHidden}
                                                                 variants={accordianContainer}
                                                                 initial="hidden"
@@ -1171,7 +1194,7 @@ export default function Education() {
                                                             >
 
                                                                 {/* Animated Divider */}
-                                                                <motion.div
+                                                                <m.div
                                                                     variants={containerItem}
                                                                     aria-hidden="true"
                                                                     className={`
@@ -1198,26 +1221,26 @@ export default function Education() {
                                                                             md:animate-[dividerSlide_4s_ease-in-out_infinite_alternate]
                                                                         "
                                                                     />
-                                                                </motion.div>
+                                                                </m.div>
 
                                                                 {/* Curriculum Key Concepts */}
-                                                                <motion.ul
+                                                                <m.ul
                                                                     variants={listContainer} 
                                                                     className="flex flex-wrap gap-3 mt-4"
                                                                 >
                                                                     {codecademyFullStackCoursework[index].concepts.map((concept, courseIndex) => (
                                                                 
-                                                                        <motion.li
+                                                                        <m.li
                                                                             variants={containerItem}
                                                                             className="course-pill-noClick"
                                                                             key={courseIndex}
                                                                         >
                                                                             {concept}
-                                                                        </motion.li>
+                                                                        </m.li>
                                                                     ))}
-                                                                </motion.ul>
-                                                            </motion.div>
-                                                        </motion.li>
+                                                                </m.ul>
+                                                            </m.div>
+                                                        </m.li>
                                                         );
                                                     }}
                                                 </InViewGate>
@@ -1226,10 +1249,10 @@ export default function Education() {
                                     </ul>
                                 </div>
                             </div>
-                        </motion.article>
-                    </motion.div>
+                        </m.article>
+                    </m.div>
                 </div>
             </div>
-        </motion.section>
+        </m.section>
     );
 }

@@ -3,7 +3,7 @@ import { TypeAnimation } from "react-type-animation";
 import Image from "next/image";
 import TapHint from "@/components/ui/TapHint";
 import { techStack } from "@/data/techStack";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faGithub, faSquareLinkedin } from "@fortawesome/free-brands-svg-icons";
@@ -15,15 +15,6 @@ const loopSkills = [...techStack, ...techStack];
 export default function Hero() {
 
     {/* Motion for framer-motion */}
-    const textContainer = {
-        hidden: {},
-        show: {
-            transition: {
-            staggerChildren: 0.1,
-            delayChildren: 0.2,
-            },
-        },
-    };
     const mediaContainer = {
         hidden: {},
         show: {
@@ -33,31 +24,14 @@ export default function Hero() {
             },
         },
     };
+    {/* Only staggers the children. The card's own fade-in is a CSS animation
+        (animate-fade-in) so the text inside can paint before JavaScript loads. */}
     const bottomContainer = {
-        hidden: {
-            opacity: 0,
-        },
+        hidden: {},
         show: {
-            opacity: 1,
             transition: {
-            duration: 1.5,
-            ease: [0.22, 1, 0.36, 1] as const,
             delayChildren: 0.2,
             staggerChildren: 0.3,
-            },
-        },
-    };
-    const item = {
-        hidden: {
-            opacity: 0,
-            y: 16,
-        },
-        show: {
-            opacity: 1,
-            y: 0,
-            transition: {
-            duration: 0.65,
-            ease: [0.22, 1, 0.36, 1] as const,
             },
         },
     };
@@ -85,7 +59,7 @@ export default function Hero() {
     return (
 
         // Hero Section
-        <motion.section 
+        <m.section 
             initial="hidden"
             whileInView="show"
             viewport={{ once: true, amount: 0.25 }}
@@ -108,14 +82,15 @@ export default function Hero() {
                 <div className="flex flex-col items-center gap-10 w-full">
 
                     {/* Row 1 - Introduction Container */}
-                    <motion.div
-                        variants={textContainer}
+                    {/* CSS animations (not Framer) so the heading - the page's LCP element - paints before JavaScript loads */}
+                    <div
                         className="
                             flex flex-col items-start w-full
                         "
                     >
-                        <motion.h1 variants={item}
+                        <h1
                             className="
+                                animate-fade-up motion-reduce:animate-none [animation-delay:200ms]
                                 text-xl uppercase tracking-wide text-accent font-heading2 font-semibold
                                 sm:text-2xl
                                 lg:text-3xl
@@ -123,10 +98,11 @@ export default function Hero() {
                             "
                         >
                             Hi, I&apos;m Allison
-                        </motion.h1>
+                        </h1>
 
-                        <motion.div variants={item}
+                        <div
                             className="
+                                animate-fade-up motion-reduce:animate-none [animation-delay:300ms]
                                 flex flex-row items-start gap-2
                                 xl:mt-4
                             "
@@ -163,8 +139,8 @@ export default function Hero() {
                                     repeat={Infinity}
                                 />
                             </h1>
-                        </motion.div>
-                    </motion.div>
+                        </div>
+                    </div>
 
                     {/* Row 2 Container - 2 Columns */}
                     <div className="
@@ -177,7 +153,7 @@ export default function Hero() {
 
 
                         {/* Column 1 - Image Card */}
-                        <motion.div
+                        <m.div
                             variants={mediaContainer} 
                             className="
                                 relative flex flex-row items-center gap-4 
@@ -186,10 +162,10 @@ export default function Hero() {
                             "
                         >
 
-                            {/* Perspective Wrapper */}
-                            <motion.div 
-                                variants={item}
+                            {/* Perspective Wrapper - CSS animation so the headshot can paint before JavaScript loads */}
+                            <div
                                 className="
+                                    animate-fade-up motion-reduce:animate-none [animation-delay:100ms]
                                     flex justify-center
                                     group perspective 
                                     md:justify-start
@@ -223,6 +199,7 @@ export default function Hero() {
                                             src="/images/profile/headshot.jpeg"
                                             alt="Professional headshot of Allison Golden" 
                                             fill
+                                            sizes="(min-width: 1280px) 320px, (min-width: 1024px) 288px, (min-width: 640px) 256px, 192px"
                                             className="object-cover grayscale img "
                                             priority
                                         />
@@ -240,9 +217,9 @@ export default function Hero() {
                                         md:hidden
                                         "
                                     />
-                                    
+
                                 </div>
-                            </motion.div>
+                            </div>
 
                             {/* Links */}
                             <div className="
@@ -253,7 +230,7 @@ export default function Hero() {
                             >
 
                                 {/* Github */}
-                                <motion.a
+                                <m.a
                                     variants={iconItem}
                                     href="https://github.com/AllisonG399"
                                     target="_blank"
@@ -271,10 +248,10 @@ export default function Hero() {
                                             xl:text-4xl
                                         "
                                     />
-                                </motion.a>
+                                </m.a>
 
                                 {/* LinkedIn */}
-                                <motion.a
+                                <m.a
                                     variants={iconItem}
                                     href="https://www.linkedin.com/in/allison-golden301"
                                     target="_blank"
@@ -292,10 +269,10 @@ export default function Hero() {
                                             xl:text-4xl
                                         "
                                     />
-                                </motion.a>
+                                </m.a>
 
                                 {/* Resume */}
-                                <motion.a
+                                <m.a
                                     variants={iconItem}
                                     href="/documents/Golden_Allison_Resume.pdf"
                                     download="Golden_Allison_Resume.pdf"
@@ -312,19 +289,20 @@ export default function Hero() {
                                             xl:text-4xl
                                         "
                                     />
-                                </motion.a>
+                                </m.a>
                             </div>
-                        </motion.div>
+                        </m.div>
 
                         {/* Column 2 - About Me Information */}
-                        <motion.div 
+                        <m.div 
                             initial="hidden"
                             whileInView="show"
                             viewport={{ once: true, amount: 0.15 }}
                             variants={bottomContainer}
                             className="
-                                relative flex flex-col w-full mt-10 overflow-hidden 
-                                rounded-2xl bg-surface 
+                                animate-fade-in motion-reduce:animate-none
+                                relative flex flex-col w-full mt-10 overflow-hidden
+                                rounded-2xl bg-surface
                                 border border-border/30
                                 md:mt-0
                                 lg:w-3/4 lg:ml-10
@@ -332,7 +310,7 @@ export default function Hero() {
                         >
 
                             {/* Column 2 - Row 1 - Main 3 Card Container */}
-                            <motion.div 
+                            <m.div 
                                 variants={iconItem}
                                 className=" flex flex-col group overflow-hidden"
                             >
@@ -465,10 +443,10 @@ export default function Hero() {
                                         </p>
                                     </div>
                                 </div>
-                            </motion.div>
+                            </m.div>
 
                             {/* Column 2 - Row 2 - Skills Container */}
-                            <motion.div
+                            <m.div
                                 variants={iconItem} 
                                 className="relative w-full py-2 bg-surface border-y border-border/30 overflow-hidden" 
                                 aria-hidden="true"
@@ -499,12 +477,16 @@ export default function Hero() {
                                         ))}
                                     </div>
                                 </div>
-                            </motion.div>
+                            </m.div>
 
-                            {/* Column 2 - Row 3 - Description Container */}
-                            <motion.div 
-                                variants={iconItem}
-                                className="relative w-full p-3 pt-6 bg-surface"
+                            {/* Column 2 - Row 3 - Description Container
+                                CSS animation (not Framer) because this text is the page's
+                                Largest Contentful Paint element. */}
+                            <div
+                                className="
+                                    animate-fade-up motion-reduce:animate-none [animation-delay:150ms]
+                                    relative w-full p-3 pt-6 bg-surface
+                                "
                             >
 
                                 {/* Header */}
@@ -533,12 +515,12 @@ export default function Hero() {
                                     viewed on a phone, tablet, or desktop. From business management tools to interactive web experiences, I focus on building technology
                                     that genuinely helps people succeed.
                                 </p>
-                            </motion.div>
-                        </motion.div>
+                            </div>
+                        </m.div>
                     </div>
 
                     {/* Row 3 - Mouse Scroll Hint */}
-                    <motion.div 
+                    <m.div 
                         variants={icon}
                         initial="hidden"
                         whileInView="show"
@@ -560,9 +542,9 @@ export default function Hero() {
                             <div className="h-[7px] w-[7px] rounded-full bg-accent/50 opacity-flow delay-200" style={{ animationDelay: "0.3s" }}/>
                             <div className="h-[7px] w-[7px] rounded-full bg-accent/30 opacity-flow delay-300" style={{ animationDelay: "0.45s" }}/>
                         </div>
-                    </motion.div>
+                    </m.div>
                 </div>
             </div>
-        </motion.section>
+        </m.section>
     );
 }

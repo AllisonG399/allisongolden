@@ -3,7 +3,8 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faGithub } from "@fortawesome/free-brands-svg-icons";
 import { faCirclePlay, faChevronRight, faGlobe, faFilePdf, faDownload, faAngleDown } from "@fortawesome/free-solid-svg-icons";
 import type { Project } from "@/types/project";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
+import Image from "next/image";
 
 type ProjectCardProps = {
     project: Project;
@@ -47,7 +48,7 @@ export default function ProjectCard({
 
     return (
         // Project Container
-        <motion.div 
+        <m.div 
             initial="hidden"
             whileInView="show"
             viewport={{ once: true, amount: 0.25 }}
@@ -67,7 +68,7 @@ export default function ProjectCard({
         >
 
             {/* DONE - Button to open and close - indicator dot, name, project type, and down arrow */}
-            <motion.button
+            <m.button
                 variants={item}
                 initial="hidden"
                 whileInView="show"
@@ -157,7 +158,7 @@ export default function ProjectCard({
                     />
                 </svg>
                 
-            </motion.button>
+            </m.button>
 
             {/* Project Card Front Information - Short Purpose, 3+ Tech Skill, and Photo (medium +) */}    
             <div 
@@ -172,7 +173,7 @@ export default function ProjectCard({
                 `}
             >
 
-                <motion.div 
+                <m.div 
                     variants={container}
                     initial="hidden"
                     whileInView="show"
@@ -184,7 +185,7 @@ export default function ProjectCard({
                 >
 
                     {/* Short Purpose & Tech Skill */}
-                    <motion.div 
+                    <m.div 
                         variants={container}
                         initial="hidden"
                         whileInView="show"
@@ -195,24 +196,24 @@ export default function ProjectCard({
                     >
 
                         {/* Purpose */}
-                        <motion.p 
+                        <m.p 
                             variants={item}
                             className={`
                                 body-text
                             `}
                         >
                             {project.detailShort}
-                        </motion.p>
+                        </m.p>
 
                         {/* Tech Stack */}
-                        <motion.h4 
+                        <m.h4 
                             variants={item}
                             className="sr-only"
                         >
                             Technologies Used
-                        </motion.h4>
+                        </m.h4>
 
-                        <motion.ul
+                        <m.ul
                             variants={item}
                             aria-hidden={isOpen}
                             className={`
@@ -240,11 +241,11 @@ export default function ProjectCard({
                                 +{project.skills.length - 3}
                                 </li>
                             )}
-                        </motion.ul>
-                    </motion.div>
+                        </m.ul>
+                    </m.div>
 
                     {/* Image */}
-                    <motion.div 
+                    <m.div 
                         variants={item}
                         className="
                             flex justify-center
@@ -253,23 +254,29 @@ export default function ProjectCard({
                         "
                     >
 
-                        <img
+                        <Image
                             src={project.photo}
                             alt={`Screenshot of the ${project.name} application`}
+                            width={project.photoWidth}
+                            height={project.photoHeight}
+                            // Shown at max 200px tall, so its width is 200 × the photo's aspect ratio
+                            sizes={`${Math.ceil((200 * project.photoWidth) / project.photoHeight)}px`}
                             className="
                                 h-full w-auto object-contain 
                                 rounded-lg border border-border/30
                                 max-h-[200px]
                             "
                         />
-                    </motion.div>
-                </motion.div>
+                    </m.div>
+                </m.div>
             </div>
 
             {/* Hidden Content - Shown on Expansion */}
             <div 
                 id={`${project.id}-content`}
                 aria-hidden={!isOpen}
+                // inert removes the hidden links/buttons from keyboard tab order while collapsed
+                inert={!isOpen}
                 className={`grid transition-[grid-template-rows] duration-500 ease-in-out px-5 ${
                 isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
                 }`}
@@ -290,7 +297,7 @@ export default function ProjectCard({
                     >
 
                         {/* Column 1: Purpose Extend. & Key Achievement */}
-                        <motion.div 
+                        <m.div 
                             variants={container}
                             initial="hidden"
                             whileInView="show"
@@ -299,7 +306,7 @@ export default function ProjectCard({
                         >
 
                             {/* Purpose Extended */}
-                            <motion.div
+                            <m.div
                                 variants={item}
                             >
                                 <p 
@@ -309,10 +316,10 @@ export default function ProjectCard({
                                 >
                                     {project.detail}
                                 </p>
-                            </motion.div>
+                            </m.div>
 
                             {/* Achievements */}
-                            <motion.div 
+                            <m.div 
                                 variants={item}
                                 className="mt-2"
                             >
@@ -337,11 +344,11 @@ export default function ProjectCard({
                                         </li>
                                     ))}
                                 </ul>
-                            </motion.div>
-                        </motion.div>
+                            </m.div>
+                        </m.div>
 
                         {/* Column 2: Video */}
-                        <motion.div 
+                        <m.div 
                             variants={item}
                             initial="hidden"
                             whileInView="show"
@@ -361,9 +368,12 @@ export default function ProjectCard({
                                 className="relative inline-block cursor-pointer h-full flex items-center justify-center"
                             >
 
-                                <img
+                                <Image
                                     src={project.photo}
                                     alt={`Screenshot of the ${project.name} application`}
+                                    width={project.photoWidth}
+                                    height={project.photoHeight}
+                                    sizes="(min-width: 768px) 600px, 360px"
                                     className="
                                         object-contain
                                         rounded-lg border border-border/30
@@ -387,11 +397,11 @@ export default function ProjectCard({
                                     />
                                 </div>
                             </button>
-                        </motion.div>
+                        </m.div>
                     </div>
 
                     {/* Full Tech Stack */}
-                    <motion.div 
+                    <m.div 
                         variants={item}
                         initial="hidden"
                         whileInView="show"
@@ -418,10 +428,10 @@ export default function ProjectCard({
                                 </li>
                             ))}
                         </ul>
-                    </motion.div>
+                    </m.div>
 
                     {/* Button Link */}
-                    <motion.div 
+                    <m.div 
                         variants={item}
                         initial="hidden"
                         whileInView="show"
@@ -543,10 +553,10 @@ export default function ProjectCard({
                                 />
                             </a>
                         )}
-                    </motion.div>
+                    </m.div>
                 </div>
 
             </div>
-        </motion.div>
+        </m.div>
     );
 }

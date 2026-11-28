@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { atAGlance, coreStack } from "@/data/expertise";
 
 export default function Expertise() {
@@ -62,7 +62,7 @@ export default function Expertise() {
     return (
 
         // Expertise Section
-        <motion.section 
+        <m.section 
             aria-labelledby="expertise-heading"
             initial="hidden"
             whileInView="show"
@@ -85,7 +85,7 @@ export default function Expertise() {
                 <div className="flex flex-col items-center gap-10 w-full">
 
                     {/* Row 1 - Header */}
-                    <motion.div 
+                    <m.div 
                         variants={headerContainer}
                         initial="hidden"
                         whileInView="show"
@@ -94,7 +94,7 @@ export default function Expertise() {
                     >
 
                         {/* Header Divider */}
-                        <motion.div
+                        <m.div
                             variants={item} 
                             className="flex flex-row items-center"
                         >
@@ -105,20 +105,20 @@ export default function Expertise() {
                             >
                                 Capabilities
                             </p>
-                        </motion.div>
+                        </m.div>
 
                         {/* Header */}
-                        <motion.h2 
+                        <m.h2 
                             id="experetise-heading"
                             variants={item}
                             className="section-header"
                         >
                             Expertise
-                        </motion.h2>
-                    </motion.div>
+                        </m.h2>
+                    </m.div>
 
                     {/* Row 2 - At a Glance */}
-                    <motion.div 
+                    <m.div 
                         variants={atAGlanceContainer}
                         initial="hidden"
                         whileInView="show"
@@ -130,16 +130,16 @@ export default function Expertise() {
                             border border-border/20
                         "
                     >
-                        <motion.h3 
+                        <m.h3 
                             variants={item}
                             className="
                                 card-header
                             "
                         >
                             At a Glance
-                        </motion.h3>
+                        </m.h3>
 
-                        <motion.div 
+                        <m.div 
                             variants={atAGlanceContainer}
                             initial="hidden"
                             whileInView="show"
@@ -151,7 +151,7 @@ export default function Expertise() {
                         >
 
                             {atAGlance.map((stat) => (
-                                <motion.div
+                                <m.div
                                     key={stat.label}
                                     variants={item}
                                     className="
@@ -173,13 +173,13 @@ export default function Expertise() {
                                     >
                                         {stat.label}
                                     </span>
-                                </motion.div>
+                                </m.div>
                             ))}
-                        </motion.div>
-                    </motion.div>
+                        </m.div>
+                    </m.div>
 
                     {/* Row 3 - Core Stack */}
-                    <motion.div 
+                    <m.div 
                         variants={item}
                         initial="hidden"
                         whileInView="show"
@@ -192,7 +192,7 @@ export default function Expertise() {
                         "
                     >
 
-                        <motion.h3 
+                        <m.h3 
                             variants={item}
                             initial="hidden"
                             whileInView="show"
@@ -202,7 +202,7 @@ export default function Expertise() {
                             "
                         >
                             Core stack
-                        </motion.h3>
+                        </m.h3>
 
                         <div className="
                             grid grid-cols-1 gap-4 pt-3
@@ -212,7 +212,7 @@ export default function Expertise() {
                         >
 
                             {coreStack.map((group) => (
-                                <motion.div 
+                                <m.div 
                                     key={group.title}
                                     variants={contItem}
                                     initial="hidden"
@@ -239,12 +239,12 @@ export default function Expertise() {
                                             </li>
                                         ))}
                                     </ul>
-                                </motion.div>
+                                </m.div>
                             ))}
                         </div>
-                    </motion.div>
+                    </m.div>
                 </div>
             </div>
-        </motion.section>
+        </m.section>
     );
 }

@@ -7,6 +7,7 @@ import MobileNavbar from "@/components/layout/MobileNavbar";
 import Footer from "@/components/layout/Footer";
 import Background from "@/components/background/Background";
 import ScrollToTop from "@/components/layout/ScrollToTop";
+import MotionProvider from "@/components/layout/MotionProvider";
 
 import { config } from "@fortawesome/fontawesome-svg-core";
 import "@fortawesome/fontawesome-svg-core/styles.css";
@@ -60,20 +61,22 @@ export default function RootLayout({
       
       <body className="min-h-screen bg-background antialiased overflow-x-hidden w-full relative flex flex-col">
 
-        <Background />
+        <MotionProvider>
+          <Background />
 
-        <div className="relative z-10 flex-1">
+          <div className="relative z-10 flex-1">
 
-          <Navbar />
-          <MobileNavbar />
+            <Navbar />
+            <MobileNavbar />
 
-          <main className="flex-1">
-            <ScrollToTop />
-            {children}
-          </main>
+            <main className="flex-1">
+              <ScrollToTop />
+              {children}
+            </main>
 
-          <Footer />
-        </div>
+            <Footer />
+          </div>
+        </MotionProvider>
 
         <Analytics />
 

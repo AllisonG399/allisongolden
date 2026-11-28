@@ -1,147 +1,105 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+
+type Variant = "mobile" | "desktop";
+
+const DESKTOP_QUERY = "(min-width: 768px)";
+
+const sources: Record<Variant, { src: string; poster: string }> = {
+    mobile: {
+        src: "/videos/background_video_mobile.mp4",
+        poster: "/videos/background_video_mobile-poster.webp",
+    },
+    desktop: {
+        src: "/videos/background_video_desktop.mp4",
+        poster: "/videos/background_video_desktop-poster.webp",
+    },
+};
 
 export default function Video() {
-    const mobileVideoRef = useRef<HTMLVideoElement>(null);
-    const desktopVideoRef = useRef<HTMLVideoElement>(null);
+    const videoRef = useRef<HTMLVideoElement>(null);
+
+    {/* Which video to load. Starts as null on the server, then is set once the
+        screen size is known, so only ONE video is ever downloaded. */}
+    const [variant, setVariant] = useState<Variant | null>(null);
 
     useEffect(() => {
-        const mediaQuery = window.matchMedia("(min-width: 768px)");
+        const mediaQuery = window.matchMedia(DESKTOP_QUERY);
+        const update = () => setVariant(mediaQuery.matches ? "desktop" : "mobile");
 
-        const setupDesktopControls = () => {
-            // Don't add desktop controls on mobile
-            if (!mediaQuery.matches) {
-                return;
-            }
+        update();
+        mediaQuery.addEventListener("change", update);
 
-            const desktopVideo = desktopVideoRef.current;
+        return () => mediaQuery.removeEventListener("change", update);
+    }, []);
 
-            if (!desktopVideo) {
-                return;
-            }
+    {/* Desktop only: pause when the mouse leaves the window or the tab loses focus */}
+    useEffect(() => {
+        const video = videoRef.current;
 
-            const pauseVideo = () => {
-                desktopVideo.pause();
-            };
+        if (variant !== "desktop" || !video) {
+            return;
+        }
 
-            const playVideo = () => {
-                desktopVideo.play().catch(() => {});
-            };
-
-            const handleMouseOut = (event: MouseEvent) => {
-                // Mouse has left the browser viewport
-                if (!event.relatedTarget) {
-                    pauseVideo();
-                }
-            };
-
-            const handleMouseOver = (event: MouseEvent) => {
-                // Mouse has returned to the browser viewport
-                if (!event.relatedTarget) {
-                    playVideo();
-                }
-            };
-
-            const handleBlur = () => {
-                pauseVideo();
-            };
-
-            const handleFocus = () => {
-                playVideo();
-            };
-
-            document.addEventListener("mouseout", handleMouseOut);
-            document.addEventListener("mouseover", handleMouseOver);
-
-            window.addEventListener("blur", handleBlur);
-            window.addEventListener("focus", handleFocus);
-
-            return () => {
-                document.removeEventListener("mouseout", handleMouseOut);
-                document.removeEventListener("mouseover", handleMouseOver);
-
-                window.removeEventListener("blur", handleBlur);
-                window.removeEventListener("focus", handleFocus);
-            };
+        const pauseVideo = () => video.pause();
+        const playVideo = () => {
+            video.play().catch(() => {});
         };
 
-        let cleanup = setupDesktopControls();
-
-        const handleBreakpointChange = () => {
-            cleanup?.();
-            cleanup = setupDesktopControls();
+        const handleMouseOut = (event: MouseEvent) => {
+            // Mouse has left the browser viewport
+            if (!event.relatedTarget) pauseVideo();
         };
 
-        mediaQuery.addEventListener("change", handleBreakpointChange);
+        const handleMouseOver = (event: MouseEvent) => {
+            // Mouse has returned to the browser viewport
+            if (!event.relatedTarget) playVideo();
+        };
+
+        document.addEventListener("mouseout", handleMouseOut);
+        document.addEventListener("mouseover", handleMouseOver);
+        window.addEventListener("blur", pauseVideo);
+        window.addEventListener("focus", playVideo);
 
         return () => {
-            cleanup?.();
-            mediaQuery.removeEventListener("change", handleBreakpointChange);
+            document.removeEventListener("mouseout", handleMouseOut);
+            document.removeEventListener("mouseover", handleMouseOver);
+            window.removeEventListener("blur", pauseVideo);
+            window.removeEventListener("focus", playVideo);
         };
-    }, []);
+    }, [variant]);
 
     return (
         <div className="fixed inset-0 overflow-hidden bg-background">
 
             <div className="h-full w-full">
-
-                {/* Mobile — always plays */}
-                <video
-                    ref={mobileVideoRef}
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    className="
-                        h-full
-                        w-full
-                        shrink-0
-                        object-cover
-                        object-center
-                        md:hidden
-                        scale-[1.2]
-                    "
-                >
-                    <source
-                        src="/videos/background_video_mobile.mp4"
-                        type="video/mp4"
+                {variant && (
+                    <video
+                        // key forces a fresh element if the breakpoint changes
+                        key={variant}
+                        ref={videoRef}
+                        src={sources[variant].src}
+                        poster={sources[variant].poster}
+                        autoPlay
+                        loop
+                        muted
+                        playsInline
+                        preload="auto"
+                        className="
+                            h-full
+                            w-full
+                            shrink-0
+                            object-cover
+                            object-center
+                            scale-[1.2]
+                        "
                     />
-                </video>
-
-                {/* Desktop — pauses when mouse leaves */}
-                <video
-                    ref={desktopVideoRef}
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    className="
-                        hidden
-                        h-full
-                        w-full
-                        shrink-0
-                        object-cover
-                        object-center
-                        md:block
-                        scale-[1.2]
-                    "
-                >
-                    <source
-                        src="/videos/background_video_desktop.mp4"
-                        type="video/mp4"
-                    />
-                </video>
-
+                )}
             </div>
-
-            
 
             {/* Overlay */}
             <div className="absolute inset-0 bg-background/[88%] blur-2px" />
-
-            
-
 
         </div>
     );

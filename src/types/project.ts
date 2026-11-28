@@ -17,6 +17,9 @@ export type Project = {
     achievements: Achievement[];
     video: string;
     photo: string;
+    /* Intrinsic pixel size of the photo file, used by next/image */
+    photoWidth: number;
+    photoHeight: number;
     link: string;
     liveLink: string;
     caseStudy: string;

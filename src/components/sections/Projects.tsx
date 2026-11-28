@@ -5,7 +5,7 @@ import ProjectCard from "@/components/ui/ProjectCard";
 import { projects } from "@/data/projects";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCircleXmark } from "@fortawesome/free-solid-svg-icons";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 
 export default function Projects() {
 
@@ -90,7 +90,7 @@ export default function Projects() {
     return (
 
         // Projects Section
-        <motion.section 
+        <m.section 
             aria-labelledby="project-heading"
             initial="hidden"
             whileInView="show"
@@ -114,7 +114,7 @@ export default function Projects() {
                 <div className="flex flex-col items-center gap-10 w-full">
 
                     {/* Header */}
-                    <motion.div 
+                    <m.div 
                         variants={headerContainer}
                         initial="hidden"
                         whileInView="show"
@@ -125,7 +125,7 @@ export default function Projects() {
                     >
 
                         {/* Header Divider */}
-                        <motion.div 
+                        <m.div 
                             variants={item}
                             className="flex flex-row items-center"
                         >
@@ -137,17 +137,17 @@ export default function Projects() {
                             >
                                 Experience
                             </p>
-                        </motion.div>
+                        </m.div>
 
                         {/* Header */}
-                        <motion.h2 
+                        <m.h2 
                             id="project-heading"
                             variants={item}
                             className="section-header"
                         >
                             Projects
-                        </motion.h2>
-                    </motion.div>
+                        </m.h2>
+                    </m.div>
 
                     {/* Projects */}
                     {projects.map((project) => (
@@ -227,6 +227,6 @@ export default function Projects() {
             </div>
 
             
-        </motion.section>
+        </m.section>
     );
 }
