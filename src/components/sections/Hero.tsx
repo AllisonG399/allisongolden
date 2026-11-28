@@ -13,17 +13,17 @@ export default function Hero() {
 
     {/* Skills list for loop*/}
     const skills = useMemo(() => [
-        { name: "Next.js", img: "/next-js.svg"},
-        { name: "Kotlin", img: "/kotlin-2.svg"},
-        { name: "Java", img: "/java-14.svg"},
-        { name: "Git", img: "/git-icon.svg"},
-        { name: "JavaScript", img: "/javascript-2.svg"},
-        { name: "mySQL", img: "/mysql-logo-pure.svg"},
-        { name: "Tailwind", img: "/tailwindcss.svg"},
-        { name: "React", img: "/react-native-1.svg"},
-        { name: "HTML", img: "/html5-2.svg"},
-        { name: "Android Studio", img: "/android-studio-1.svg"},
-        { name: "TypeScript", img: "/typescript.svg"},
+        { name: "Next.js", img: "/icons/tech/next-js.svg"},
+        { name: "Kotlin", img: "/icons/tech/kotlin.svg"},
+        { name: "Java", img: "/icons/tech/java.svg"},
+        { name: "Git", img: "/icons/tech/git.svg"},
+        { name: "JavaScript", img: "/icons/tech/javascript.svg"},
+        { name: "mySQL", img: "/icons/tech/mysql.svg"},
+        { name: "Tailwind", img: "/icons/tech/tailwindcss.svg"},
+        { name: "React", img: "/icons/tech/react-native.svg"},
+        { name: "HTML", img: "/icons/tech/html5.svg"},
+        { name: "Android Studio", img: "/icons/tech/android-studio.svg"},
+        { name: "TypeScript", img: "/icons/tech/typescript.svg"},
         { name: "Node", img: "nodejs-icon.svg"}
     ], []);
 
@@ -236,7 +236,7 @@ export default function Hero() {
                                     >
 
                                         <Image
-                                            src="/headshot.png"
+                                            src="/images/profile/headshot.png"
                                             alt="Professional headshot of Allison Golden" 
                                             fill
                                             className="object-cover grayscale img "
@@ -313,7 +313,7 @@ export default function Hero() {
                                 {/* Resume */}
                                 <motion.a
                                     variants={iconItem}
-                                    href="/Golden_Allison_Resume.pdf"
+                                    href="/documents/Golden_Allison_Resume.pdf"
                                     download="Golden_Allison_Resume.pdf"
                                     aria-label="Download my Resume"
                                 >
@@ -563,7 +563,7 @@ export default function Hero() {
                         aria-hidden="true"
                     >
                         <Image
-                            src="/mouseIcon.png"
+                            src="/icons/ui/mouse-icon.png"
                             alt="" 
                             width="16"
                             height="16"

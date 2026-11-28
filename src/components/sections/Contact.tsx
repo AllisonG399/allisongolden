@@ -217,7 +217,7 @@ export default function Contact() {
                             {/* Contact Symbol */}
                             <motion.img
                                 variants={containerItem}
-                                src="/Icons/contact_sym.png"
+                                src="/icons/ui/contact-symbol.png"
                                 alt=""
                                 aria-hidden="true"
                                 className="
@@ -329,7 +329,7 @@ export default function Contact() {
 
                                 {/* Icon */}
                                 <img
-                                    src="/Icons/email_link_sym.png"
+                                    src="/icons/ui/email-link-symbol.png"
                                     alt=""
                                     aria-hidden="true"
                                     className=" 
@@ -370,7 +370,7 @@ export default function Contact() {
 
                                 {/* Icon */}
                                 <img
-                                    src="/Icons/linkedin_link_sym.png"
+                                    src="/icons/ui/linkedin-link-symbol.png"
                                     alt=""
                                     aria-hidden="true"
                                     className=" 
@@ -413,7 +413,7 @@ export default function Contact() {
 
                                 {/* Icon */}
                                 <img
-                                    src="/Icons/github_link_sym.png"
+                                    src="/icons/ui/github-link-symbol.png"
                                     alt=""
                                     aria-hidden="true"
                                     className=" 
@@ -455,7 +455,7 @@ export default function Contact() {
 
                                 {/* Icon */}
                                 <img
-                                    src="/Icons/location_link_sym.png"
+                                    src="/icons/ui/location-link-symbol.png"
                                     alt=""
                                     aria-hidden="true"
                                     className=" 
@@ -564,7 +564,7 @@ export default function Contact() {
                                     <div className="contact-input-container">
 
                                         <img
-                                            src="/Icons/name_sym.png"
+                                            src="/icons/ui/name-icon.png"
                                             alt=""
                                             aria-hidden="true"
                                             className="contact-input-icon"
@@ -599,7 +599,7 @@ export default function Contact() {
                                     <div className="contact-input-container">
 
                                         <img
-                                            src="/Icons/envelope_sym.png"
+                                            src="/icons/ui/envelope-icon.png"
                                             alt=""
                                             aria-hidden="true"
                                             className="contact-input-icon"
@@ -639,7 +639,7 @@ export default function Contact() {
                                 <div className="contact-input-container">
 
                                     <img
-                                        src="/Icons/tag_sym.png"
+                                        src="/icons/ui/tag-icon.png"
                                         alt=""
                                         aria-hidden="true"
                                         className="contact-input-icon"
@@ -691,7 +691,7 @@ export default function Contact() {
                                 >
 
                                     <img
-                                        src="/Icons/chat_sym.png"
+                                        src="/icons/ui/chat-icon.png"
                                         alt=""
                                         aria-hidden="true"
                                         className="contact-input-icon"

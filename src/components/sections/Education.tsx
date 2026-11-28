@@ -236,7 +236,7 @@ export default function Education() {
                                 initial="hidden"
                                 whileInView="show"
                                 viewport={{ once: true, amount: 0.2 }}
-                                src="/pennState.png"
+                                src="/images/education/pennState.png"
                                 alt=""
                                 aria-hidden="true"
                                 className="
@@ -303,7 +303,7 @@ export default function Education() {
                                     {/* Column 1 - Image --> Small Screen Only*/}
                                     <motion.img 
                                         variants={containerItem}
-                                        src="/pennState.png"
+                                        src="/images/education/pennState.png"
                                         alt="Penn State University Logo"
                                         className="
                                             block h-[60px] w-[60px] object-contain shrink-0
@@ -628,7 +628,7 @@ export default function Education() {
                                                             "
                                                         >
                                                             <img
-                                                                src="/Icons/information_symb.png"
+                                                                src="/icons/ui/information-icon.png"
                                                                 alt=""
                                                                 aria-hidden="true"
                                                                 className="
@@ -834,7 +834,7 @@ export default function Education() {
                                 initial="hidden"
                                 whileInView="show"
                                 viewport={{ once: true, amount: 0.2 }}
-                                src="/codecademy.png"
+                                src="/images/education/codecademy.png"
                                 alt=""
                                 aria-hidden="true"
                                 className="
@@ -901,7 +901,7 @@ export default function Education() {
                                     {/* Column 1 - Image --> Small Screen Only*/}
                                     <motion.img 
                                         variants={containerItem}
-                                        src="/codecademy.png"
+                                        src="/images/education/codecademy.png"
                                         alt="CodeCademy Logo"
                                         className="
                                             block p-1 me-2

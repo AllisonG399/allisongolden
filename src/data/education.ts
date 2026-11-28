@@ -200,22 +200,22 @@ export const pennDesign: Course[] = [
 export const pennCourseWork: CourseCategory[] = [
     {
         name: "Software Development",
-        img: "/Icons/code_sym.png",
+        img: "/icons/ui/code-symbol.png",
         courseList: pennSoftwareDevelopment,
     },
     {
         name: "Systems & Architecture",
-        img: "/Icons/arch_symb.png",
+        img: "/icons/ui/architecture-symbol.png",
         courseList: pennSystemsArchitecture,
     },
     {
         name: "Data & Security",
-        img: "/Icons/data_symb.png",
+        img: "/icons/ui/data-symbol.png",
         courseList: pennDataSecurity,
     },
     {
         name: "UI & Design",
-        img: "/Icons/design_symb.png",
+        img: "/icons/ui/design-symbol.png",
         courseList: pennDesign,
     },
 ];
@@ -229,7 +229,7 @@ export const codecademyFullStackCoursework: CodecademyTrack[] = [
             "Website Deployment",
             "Accessibility Fundamentals"
         ],
-        img: "/Icons/web_sym.png"
+        img: "/icons/ui/web-symbol.png"
     },
     {
         name: "Building Interactive Websites",
@@ -242,7 +242,7 @@ export const codecademyFullStackCoursework: CodecademyTrack[] = [
             "Git & GitHub Workflows",
             "Web Accessibility",
         ],
-        img: "/Icons/responsive_sym.png"
+        img: "/icons/ui/responsive-symbol.png"
     },
     {
         name: "Front-End Development",
@@ -257,7 +257,7 @@ export const codecademyFullStackCoursework: CodecademyTrack[] = [
             "Frontend Deployment",
             "Coollaborative Git Workflows",
         ],
-        img: "/Icons/frontend_sym.png"
+        img: "/icons/ui/frontend-symbol.png"
     },
     {
         name: "Back-End Development",
@@ -273,7 +273,7 @@ export const codecademyFullStackCoursework: CodecademyTrack[] = [
             "Backend Testing",
             "API Documentation with Swagger / OpenAPI",
         ],
-        img: "/Icons/backend_sym.png"
+        img: "/icons/ui/backend-symbol.png"
     },
     {
         name: "Full-Stack Development",
@@ -288,6 +288,6 @@ export const codecademyFullStackCoursework: CodecademyTrack[] = [
             "Operating System Fundamentals",
             "DevOps & Deployment Workflows",
         ],
-        img: "/Icons/fullstack_sym.png"
+        img: "/icons/ui/fullstack-symbol.png"
     }
 ];

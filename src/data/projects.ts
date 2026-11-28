@@ -83,11 +83,11 @@ export const projects: Project[] = [
                 desc: `Designed application workflows around real-world booth vendor operations, translating business requirements into mobile features and data-driven functionality`
             }
         ],
-        video: "/boothbuddy-video.mp4",
-        photo: "/boothbuddy-cover.png",
+        video: "/projects/boothbuddy/boothbuddy-video.mp4",
+        photo: "/projects/boothbuddy/boothbuddy-cover.png",
         link: "https://github.com/AllisonG399/BoothBuddy",
         liveLink: "",
-        caseStudy: "/caseStudy-BoothBuddy.pdf",
+        caseStudy: "/projects/boothbuddy/case-study-boothbuddy.pdf",
     },
 
     {
@@ -137,10 +137,10 @@ export const projects: Project[] = [
                 desc: `Implemented client-side image processing and compression for user-added memory images`
             }
         ],
-        video: "/love-letter-video.mp4",
-        photo: "/love-letter-cover.png",
+        video: "/projects/love-letter/loveletter-video.mp4",
+        photo: "/projects/love-letter/loveletter-cover.png",
         link: "https://github.com/AllisonG399/love-letter",
         liveLink: "https://allisong399.github.io/love-letter/",
-        caseStudy: "/caseStudy-LoveLetter.pdf",
+        caseStudy: "/projects/love-letter/case-study-loveletter.pdf",
     },
 ];

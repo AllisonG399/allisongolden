@@ -60,7 +60,7 @@ export default function Footer() {
                             >
 
                                 <img 
-                                    src="favicon_96x96.png"
+                                    src="/favicons/favicon_96x96.png"
                                     alt=""
                                     aria-hidden="true"
                                     className="
@@ -269,7 +269,7 @@ export default function Footer() {
 
                                     {/* Download Resume */}
                                     <a
-                                        href="/Golden_Allison_Resume.pdf"
+                                        href="/documents/Golden_Allison_Resume.pdf"
                                         download="Golden_Allison_Resume.pdf"
                                         aria-label="Download PDF of Allison Golden's Resume"
                                         className="
