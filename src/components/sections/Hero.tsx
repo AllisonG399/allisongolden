@@ -220,7 +220,7 @@ export default function Hero() {
                                     >
 
                                         <Image
-                                            src="/images/profile/headshot.png"
+                                            src="/images/profile/headshot.jpeg"
                                             alt="Professional headshot of Allison Golden" 
                                             fill
                                             className="object-cover grayscale img "
