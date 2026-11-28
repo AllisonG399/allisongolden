@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import "../styles/globals.css";
 import { Caudex, Hind_Vadodara, Raleway } from "next/font/google";
-import Navbar from "@/components/Navbar";
-import MobileNavbar from "@/components/MobileNavbar";
-import Footer from "@/components/Footer";
+import Navbar from "@/components/layout/Navbar";
+import MobileNavbar from "@/components/layout/MobileNavbar";
+import Footer from "@/components/layout/Footer";
 import Background from "@/components/background/Background";
-import ScrollToTop from "@/components/ScrollToTop";
+import ScrollToTop from "@/components/layout/ScrollToTop";
 
 import { config } from "@fortawesome/fontawesome-svg-core";
 import "@fortawesome/fontawesome-svg-core/styles.css";

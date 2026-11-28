@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import ProjectCard from "../ProjectCard";
+import ProjectCard from "../ui/ProjectCard";
 import { projects } from "../../data/projects";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCircleXmark } from "@fortawesome/free-solid-svg-icons";

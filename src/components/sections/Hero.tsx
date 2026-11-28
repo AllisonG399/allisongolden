@@ -1,7 +1,7 @@
 "use client";
 import { TypeAnimation } from "react-type-animation";
 import Image from "next/image";
-import TapHint from "../TapHint";
+import TapHint from "../ui/TapHint";
 import { useMemo } from "react";
 import { motion } from "framer-motion";
 
