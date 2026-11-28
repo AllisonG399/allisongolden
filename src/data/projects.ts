@@ -87,7 +87,7 @@ export const projects: Project[] = [
         photo: "/boothbuddy-cover.png",
         link: "https://github.com/AllisonG399/BoothBuddy",
         liveLink: "",
-        caseStudy: "",
+        caseStudy: "/caseStudy-BoothBuddy.pdf",
     },
 
     {
