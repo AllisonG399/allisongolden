@@ -1,17 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { navLinks } from "@/data/navigation";
 
 export default function Navbar() {
-
-    {/* Menu navigation links */}
-    const navLinks = [
-        { label: "Home", href: "#hero" },
-        { label: "Expertise", href: "#expertise" },
-        { label: "Projects", href: "#projects" },
-        { label: "Education", href: "#education" },
-        { label: "Resume", href: "#resume" },
-    ]
 
     {/* State to track whether the screen has been scrolled down.
     When the screen is scrolled down, it sets the nav bar background to white and blurred.

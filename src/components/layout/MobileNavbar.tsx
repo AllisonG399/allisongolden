@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useRef } from "react";
+import { navLinks } from "@/data/navigation";
 
 export default function MobileNavbar() {
 
@@ -10,15 +11,6 @@ export default function MobileNavbar() {
     useEffect(() => {
         document.body.style.overflow = isMenuOpen ? "hidden" : "";
     }, [isMenuOpen]);
-
-    {/* Menu navigation links */}
-    const navLinks = [
-        { label: "Home", href: "#hero" },
-        { label: "Expertise", href: "#expertise" },
-        { label: "Projects", href: "#projects" },
-        { label: "Education", href: "#education" },
-        { label: "Resume", href: "#resume" },
-    ]
 
     {/* State to track whether the screen has been scrolled down.
         When the screen is scrolled down, it sets the nav bar background to white and blurred.

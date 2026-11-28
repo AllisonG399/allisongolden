@@ -2,7 +2,7 @@ import { useRef, useEffect, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faGithub } from "@fortawesome/free-brands-svg-icons";
 import { faCirclePlay, faChevronRight, faGlobe, faFilePdf, faDownload, faAngleDown } from "@fortawesome/free-solid-svg-icons";
-import type { Project } from "../../types/project";
+import type { Project } from "@/types/project";
 import { motion } from "framer-motion";
 
 type ProjectCardProps = {

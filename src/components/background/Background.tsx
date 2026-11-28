@@ -1,7 +1,7 @@
 "use client";
 
-import Video from "./Video";
-import Gradient from "./Gradient";
+import Video from "@/components/background/Video";
+import Gradient from "@/components/background/Gradient";
 
 export default function Background() {
     return (

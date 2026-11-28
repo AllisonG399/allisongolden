@@ -1,34 +1,18 @@
 "use client";
 import { TypeAnimation } from "react-type-animation";
 import Image from "next/image";
-import TapHint from "../ui/TapHint";
-import { useMemo } from "react";
+import TapHint from "@/components/ui/TapHint";
+import { techStack } from "@/data/techStack";
 import { motion } from "framer-motion";
 
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faGithub, faSquareLinkedin } from "@fortawesome/free-brands-svg-icons";
 import { faFileArrowDown } from "@fortawesome/free-solid-svg-icons";
 
+{/* Skills list doubled so the marquee loops seamlessly */}
+const loopSkills = [...techStack, ...techStack];
+
 export default function Hero() {
-
-    {/* Skills list for loop*/}
-    const skills = useMemo(() => [
-        { name: "Next.js", img: "/icons/tech/next-js.svg"},
-        { name: "Kotlin", img: "/icons/tech/kotlin.svg"},
-        { name: "Java", img: "/icons/tech/java.svg"},
-        { name: "Git", img: "/icons/tech/git.svg"},
-        { name: "JavaScript", img: "/icons/tech/javascript.svg"},
-        { name: "mySQL", img: "/icons/tech/mysql.svg"},
-        { name: "Tailwind", img: "/icons/tech/tailwindcss.svg"},
-        { name: "React", img: "/icons/tech/react-native.svg"},
-        { name: "HTML", img: "/icons/tech/html5.svg"},
-        { name: "Android Studio", img: "/icons/tech/android-studio.svg"},
-        { name: "TypeScript", img: "/icons/tech/typescript.svg"},
-        { name: "Node", img: "nodejs-icon.svg"}
-    ], []);
-
-    {/* Loops through skills list */}
-    const loopSkills = useMemo(() => [...skills, ...skills], [skills]);
 
     {/* Motion for framer-motion */}
     const textContainer = {
@@ -138,7 +122,7 @@ export default function Hero() {
                                 xl:text-4xl
                             "
                         >
-                            Hi, I'm Allison
+                            Hi, I&apos;m Allison
                         </motion.h1>
 
                         <motion.div variants={item}
@@ -154,7 +138,7 @@ export default function Hero() {
                                 xl:text-5xl
                                 "
                             >
-                                I'm
+                                I&apos;m
                             </span>
 
                             <span className="sr-only">

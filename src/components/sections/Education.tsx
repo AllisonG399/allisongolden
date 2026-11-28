@@ -1,11 +1,24 @@
 "use client";
 
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState, useRef, type ReactNode, type RefObject } from "react";
 import {
     pennCourseWork,
     codecademyFullStackCoursework,
 } from "@/data/education";
+import type { Course } from "@/types/education";
 import { motion, useInView } from "framer-motion";
+
+{/* Gives each coursework item its own in-view tracking.
+    Hooks can't be called inside .map(), so each item gets this small component instead. */}
+function InViewGate({
+    children,
+}: {
+    children: (ref: RefObject<HTMLDivElement | null>, inView: boolean) => ReactNode;
+}) {
+    const ref = useRef<HTMLDivElement>(null);
+    const inView = useInView(ref, { once: false, amount: 0.2 });
+    return <>{children(ref, inView)}</>;
+}
 
 export default function Education() {
 
@@ -15,7 +28,7 @@ export default function Education() {
     };
 
     {/* Handle opening Penn State selected course details */}
-    const [selectedCourse, setSelectedCourse] = useState<any | null>(null);
+    const [selectedCourse, setSelectedCourse] = useState<Course | null>(null);
     const closeButtonRef = useRef<HTMLButtonElement>(null);
     useEffect(() => {
         if (selectedCourse) {
@@ -430,225 +443,225 @@ export default function Education() {
                                         {/* Penn State Coursework Items */}
                                         {pennCourseWork.map((coursework, index) => {
                                             const isOpen = openIndex === index;
-
-                                            const pennHidden = useRef(null);
-                                            const inView = useInView(pennHidden, {
-                                                once: false,
-                                                amount: 0.2,
-                                            });
-                                            const shouldAnimate = isOpen && inView;
-
                                             return (
-                                                <motion.li
-                                                    variants={item}
-                                                    initial="hidden"
-                                                    whileInView="show"
-                                                    viewport={{ once: true, amount: 0.25 }}
-                                                    key={index}
-                                                    className={`
-                                                        w-full py-2 px-2 overflow-hidden 
-                                                        flex flex-col justify-center
-                                                        rounded-lg bg-surface 
-                                                        border border-border/40
-                                                        transition-all duration-500 ease-in-out
-                                                        md:px-3
-                                                        ${isOpen 
-                                                            ? "max-h-[500px] shadow-2xl shadow-hover/60" 
-                                                            : "h-[40px] md:h-[50px] md:hover:bg-hover/10 md:hover:border-hover/60" 
-                                                        }
-                                                    `}
-                                                >
+                                                <InViewGate key={index}>
+                                                    {(pennHidden, inView) => {
+                                                        const shouldAnimate = isOpen && inView;
 
-                                                    {/* Coursework Category --> Expands to show list of courses */}
-                                                    <button 
-                                                        onClick={() => handleToggle(index)}
-                                                        aria-expanded={isOpen}
-                                                        aria-controls={`coursework-panel-${index}`}
-                                                        id={`coursework-button-${index}`}
-                                                        aria-label={`${coursework.name}, ${coursework.courseList.length} courses, ${isOpen ? "Collapse" : "Expand"}`}
-                                                        className="
-                                                            transition-transform duration-500 ease-in-out
-                                                        "
-                                                    >
-                                                        <motion.div 
-                                                            variants={container}
-                                                            className="flex flex-row items-center gap-2 w-full"
-                                                        >
-
-                                                            {/* Coursework Image */}
-                                                            <motion.img 
-                                                                variants={containerItem}
-                                                                aria-hidden="true"
-                                                                src={coursework.img}
-                                                                alt=""
-                                                                className="
-                                                                    h-5 w-5
-                                                                    md:h-7 md:w-7
-                                                                "
-                                                            />
-
-                                                            {/* Coursework Category */}
-                                                            <motion.h5 
-                                                                variants={containerItem}
-                                                                className="
-                                                                    dropdown-section-header
-                                                                    md:ps-3
-                                                                "
-                                                            >
-                                                                {coursework.name}
-                                                            </motion.h5>
-
-                                                            {/* Right Side - Courses + Arrow */}
-                                                            <motion.div 
-                                                                variants={container}
-                                                                className="ms-auto flex items-center gap-1 md:gap-2"
-                                                            >
-
-                                                                {/* Number of Courses */}
-                                                                <motion.p 
-                                                                    variants={containerItem}
-                                                                    className="
-                                                                        font-body text-textMuted text-xs
-                                                                        md:text-sm 
-                                                                        lg:text-base
-                                                                    "
-                                                                >
-                                                                    {coursework.courseList.length} Courses
-                                                                </motion.p>
-
-                                                                {/* Down Arrow Icon */}
-                                                                <motion.svg
-                                                                    variants={containerItem}
-                                                                    aria-hidden="true"
-                                                                    animate={{ rotate: isOpen ? 180 : 0 }}
-                                                                    transition={{ duration: 0.1 }}
-                                                                    className={`
-                                                                        w-4 h-4 
-                                                                        text-highlight 
-                                                                        transition-transform duration-300 
-                                                                        md:w-6 md:h-6
-                                                                        `
-                                                                    }
-                                                                    fill="none"
-                                                                    viewBox="0 0 24 24"
-                                                                    stroke="currentColor"
-                                                                >
-                                                                    <path
-                                                                        strokeLinecap="round"
-                                                                        strokeLinejoin="round"
-                                                                        strokeWidth={2}
-                                                                        d="M19 9l-7 7-7-7"
-                                                                    />
-                                                                </motion.svg>
-                                                            </motion.div>
-                                                        </motion.div>
-                                                    </button>
-
-
-                                                    {/* Hidden Content - Coursework List */}
-                                                    <motion.div
-                                                        ref={pennHidden}
-                                                        variants={accordianContainer}
-                                                        initial="hidden"
-                                                        animate={shouldAnimate ? "show" : "hidden"}
-                                                        id={`coursework-panel-${index}`}
-                                                        role="region"
-                                                        aria-labelledby={`coursework-button-${index}`} 
-                                                        aria-hidden={!isOpen}
-                                                        inert={!isOpen}
-                                                        className={`
-                                                            transition-all duration-500 ease-in-out
-                                                            overflow-hidden
-                                                            ${isOpen 
-                                                                ? "opacity-100 translate-y-0 mt-2 pb-2" 
-                                                                : "opacity-0 -translate-y-3 max-h-0"
-                                                            }
-                                                        `}
-                                                    >
-
-                                                        {/* Animated Divider */}
-                                                        <motion.div
-                                                            variants={containerItem}
-                                                            aria-hidden="true"
+                                                        return (
+                                                        <motion.li
+                                                            variants={item}
+                                                            initial="hidden"
+                                                            whileInView="show"
+                                                            viewport={{ once: true, amount: 0.25 }}
+                                                            key={index}
                                                             className={`
-                                                                relative w-full h-[1.5px] overflow-hidden
-                                                                transition-opacity duration-100
-                                                                md:h-[2.5px]
+                                                                w-full py-2 px-2 overflow-hidden 
+                                                                flex flex-col justify-center
+                                                                rounded-lg bg-surface 
+                                                                border border-border/40
+                                                                transition-all duration-500 ease-in-out
+                                                                md:px-3
                                                                 ${isOpen 
-                                                                    ? "opacity-100" 
-                                                                    : "opacity-0"
+                                                                    ? "max-h-[500px] shadow-2xl shadow-hover/60" 
+                                                                    : "h-[40px] md:h-[50px] md:hover:bg-hover/10 md:hover:border-hover/60" 
                                                                 }
                                                             `}
                                                         >
 
-                                                            {/* Base Line */}
-                                                            <div className="absolute inset-0 bg-border/20" />
-
-                                                            {/* Moving Shine */}
-                                                            <div
+                                                            {/* Coursework Category --> Expands to show list of courses */}
+                                                            <button 
+                                                                onClick={() => handleToggle(index)}
+                                                                aria-expanded={isOpen}
+                                                                aria-controls={`coursework-panel-${index}`}
+                                                                id={`coursework-button-${index}`}
+                                                                aria-label={`${coursework.name}, ${coursework.courseList.length} courses, ${isOpen ? "Collapse" : "Expand"}`}
                                                                 className="
-                                                                    absolute top-0 left-[-30%]
-                                                                    h-full w-1/2
-                                                                    bg-gradient-to-r from-transparent via-accent/40 to-transparent blur-[1px]
-                                                                    animate-[dividerSlide_2.5s_ease-in-out_infinite_alternate]
-                                                                    md:animate-[dividerSlide_4s_ease-in-out_infinite_alternate]
+                                                                    transition-transform duration-500 ease-in-out
                                                                 "
-                                                            />
-                                                        </motion.div>
-
-                                                        <motion.ul
-                                                            variants={listContainer}
-                                                            className="flex flex-row flex-wrap gap-3 mt-4"
-                                                        >
-                                                            {pennCourseWork[index].courseList.map((course, courseIndex) => (
-                                                                <motion.li
-                                                                    variants={containerItem}
-                                                                    key={courseIndex} 
+                                                            >
+                                                                <motion.div 
+                                                                    variants={container}
+                                                                    className="flex flex-row items-center gap-2 w-full"
                                                                 >
-                                                                    <button 
-                                                                        onClick={() => setSelectedCourse(course)}
-                                                                        aria-label={`View details for ${course.name}`}
-                                                                        className="course-pill"
-                                                                    >
-                                                                        
-                                                                        {course.name}
-                                                                        
-                                                                    </button>
-                                                                </motion.li>
-                                                            ))}
-                                                        </motion.ul>
 
-                                                        {/* Information Hint */}
-                                                        <motion.div 
-                                                            variants={containerItem}
-                                                            className="
-                                                                mt-5
-                                                                flex flex-row items-center 
-                                                                md:items-end 
-                                                            "
-                                                        >
-                                                            <img
-                                                                src="/icons/ui/information-icon.png"
-                                                                alt=""
-                                                                aria-hidden="true"
-                                                                className="
-                                                                    inline-block h-3 w-3 ms-2
-                                                                    md:h-4 md:w-4
-                                                                "
-                                                            />
-                                                            <span 
-                                                                className="
-                                                                    ms-2 w-2/3
-                                                                    text-xs text-textMuted font-body
-                                                                    lg:text-sm 
+                                                                    {/* Coursework Image */}
+                                                                    <motion.img 
+                                                                        variants={containerItem}
+                                                                        aria-hidden="true"
+                                                                        src={coursework.img}
+                                                                        alt=""
+                                                                        className="
+                                                                            h-5 w-5
+                                                                            md:h-7 md:w-7
+                                                                        "
+                                                                    />
+
+                                                                    {/* Coursework Category */}
+                                                                    <motion.h5 
+                                                                        variants={containerItem}
+                                                                        className="
+                                                                            dropdown-section-header
+                                                                            md:ps-3
+                                                                        "
+                                                                    >
+                                                                        {coursework.name}
+                                                                    </motion.h5>
+
+                                                                    {/* Right Side - Courses + Arrow */}
+                                                                    <motion.div 
+                                                                        variants={container}
+                                                                        className="ms-auto flex items-center gap-1 md:gap-2"
+                                                                    >
+
+                                                                        {/* Number of Courses */}
+                                                                        <motion.p 
+                                                                            variants={containerItem}
+                                                                            className="
+                                                                                font-body text-textMuted text-xs
+                                                                                md:text-sm 
+                                                                                lg:text-base
+                                                                            "
+                                                                        >
+                                                                            {coursework.courseList.length} Courses
+                                                                        </motion.p>
+
+                                                                        {/* Down Arrow Icon */}
+                                                                        <motion.svg
+                                                                            variants={containerItem}
+                                                                            aria-hidden="true"
+                                                                            animate={{ rotate: isOpen ? 180 : 0 }}
+                                                                            transition={{ duration: 0.1 }}
+                                                                            className={`
+                                                                                w-4 h-4 
+                                                                                text-highlight 
+                                                                                transition-transform duration-300 
+                                                                                md:w-6 md:h-6
+                                                                                `
+                                                                            }
+                                                                            fill="none"
+                                                                            viewBox="0 0 24 24"
+                                                                            stroke="currentColor"
+                                                                        >
+                                                                            <path
+                                                                                strokeLinecap="round"
+                                                                                strokeLinejoin="round"
+                                                                                strokeWidth={2}
+                                                                                d="M19 9l-7 7-7-7"
+                                                                            />
+                                                                        </motion.svg>
+                                                                    </motion.div>
+                                                                </motion.div>
+                                                            </button>
+
+
+                                                            {/* Hidden Content - Coursework List */}
+                                                            <motion.div
+                                                                ref={pennHidden}
+                                                                variants={accordianContainer}
+                                                                initial="hidden"
+                                                                animate={shouldAnimate ? "show" : "hidden"}
+                                                                id={`coursework-panel-${index}`}
+                                                                role="region"
+                                                                aria-labelledby={`coursework-button-${index}`} 
+                                                                aria-hidden={!isOpen}
+                                                                inert={!isOpen}
+                                                                className={`
+                                                                    transition-all duration-500 ease-in-out
+                                                                    overflow-hidden
+                                                                    ${isOpen 
+                                                                        ? "opacity-100 translate-y-0 mt-2 pb-2" 
+                                                                        : "opacity-0 -translate-y-3 max-h-0"
+                                                                    }
+                                                                `}
+                                                            >
+
+                                                                {/* Animated Divider */}
+                                                                <motion.div
+                                                                    variants={containerItem}
+                                                                    aria-hidden="true"
+                                                                    className={`
+                                                                        relative w-full h-[1.5px] overflow-hidden
+                                                                        transition-opacity duration-100
+                                                                        md:h-[2.5px]
+                                                                        ${isOpen 
+                                                                            ? "opacity-100" 
+                                                                            : "opacity-0"
+                                                                        }
+                                                                    `}
+                                                                >
+
+                                                                    {/* Base Line */}
+                                                                    <div className="absolute inset-0 bg-border/20" />
+
+                                                                    {/* Moving Shine */}
+                                                                    <div
+                                                                        className="
+                                                                            absolute top-0 left-[-30%]
+                                                                            h-full w-1/2
+                                                                            bg-gradient-to-r from-transparent via-accent/40 to-transparent blur-[1px]
+                                                                            animate-[dividerSlide_2.5s_ease-in-out_infinite_alternate]
+                                                                            md:animate-[dividerSlide_4s_ease-in-out_infinite_alternate]
+                                                                        "
+                                                                    />
+                                                                </motion.div>
+
+                                                                <motion.ul
+                                                                    variants={listContainer}
+                                                                    className="flex flex-row flex-wrap gap-3 mt-4"
+                                                                >
+                                                                    {pennCourseWork[index].courseList.map((course, courseIndex) => (
+                                                                        <motion.li
+                                                                            variants={containerItem}
+                                                                            key={courseIndex} 
+                                                                        >
+                                                                            <button 
+                                                                                onClick={() => setSelectedCourse(course)}
+                                                                                aria-label={`View details for ${course.name}`}
+                                                                                className="course-pill"
+                                                                            >
+                                                                        
+                                                                                {course.name}
+                                                                        
+                                                                            </button>
+                                                                        </motion.li>
+                                                                    ))}
+                                                                </motion.ul>
+
+                                                                {/* Information Hint */}
+                                                                <motion.div 
+                                                                    variants={containerItem}
+                                                                    className="
+                                                                        mt-5
+                                                                        flex flex-row items-center 
+                                                                        md:items-end 
                                                                     "
                                                                 >
-                                                                Select a course to view its key concepts and description.
-                                                            </span>
-                                                        </motion.div>
-                                                    </motion.div>
+                                                                    <img
+                                                                        src="/icons/ui/information-icon.png"
+                                                                        alt=""
+                                                                        aria-hidden="true"
+                                                                        className="
+                                                                            inline-block h-3 w-3 ms-2
+                                                                            md:h-4 md:w-4
+                                                                        "
+                                                                    />
+                                                                    <span 
+                                                                        className="
+                                                                            ms-2 w-2/3
+                                                                            text-xs text-textMuted font-body
+                                                                            lg:text-sm 
+                                                                            "
+                                                                        >
+                                                                        Select a course to view its key concepts and description.
+                                                                    </span>
+                                                                </motion.div>
+                                                            </motion.div>
                                                     
-                                                </motion.li>
+                                                        </motion.li>
+                                                        );
+                                                    }}
+                                                </InViewGate>
                                             )
                                         })}
                                     </ul>
@@ -1027,187 +1040,187 @@ export default function Education() {
                                         {/* CodeCademy - Full Stack Engineer - Coursework Items */}
                                         {codecademyFullStackCoursework.map((coursework, index) => {
                                             const isCodecademyOpen = openCodecademyIndex === index;
-
-                                            const ccFullStackHidden = useRef(null);
-                                            const inView = useInView(ccFullStackHidden, {
-                                                once: false,
-                                                amount: 0.2,
-                                            });
-                                            const shouldAnimate = isCodecademyOpen && inView;
-
                                             return (
-                                                <motion.li
-                                                    variants={item}
-                                                    initial="hidden"
-                                                    whileInView="show"
-                                                    viewport={{ once: true, amount: 0.25 }}
-                                                    key={index}
-                                                    className={`
-                                                        w-full py-2 px-2
-                                                        flex flex-col justify-center
-                                                        bg-surface rounded-lg
-                                                        border border-border/40
-                                                        overflow-hidden transition-all duration-500 ease-in-out
-                                                        md:px-3
-                                                        ${isCodecademyOpen 
-                                                            ? "max-h-[500px] shadow-2xl shadow-hover/60" 
-                                                            : "h-[40px] md:h-[50px] md:hover:bg-hover/10 md:hover:border-hover/60" 
-                                                        }
-                                                    `}
-                                                >
-                                                    <button 
-                                                        onClick={() => handleCodecademyToggle(index)}
-                                                        aria-expanded={isCodecademyOpen}
-                                                        aria-controls={`cc-coursework-panel-${index}`}
-                                                        id={`cc-coursework-button-${index}`}
-                                                        aria-label={`${coursework.name}, ${coursework.concepts.length} topics, ${isCodecademyOpen ? "Collapse" : "Expand"}`}
-                                                        className="
-                                                            transition-transform duration-300 ease-in-out
-                                                        "
-                                                    >
+                                                <InViewGate key={index}>
+                                                    {(ccFullStackHidden, inView) => {
+                                                        const shouldAnimate = isCodecademyOpen && inView;
 
-                                                        <motion.div 
-                                                            variants={container}
-                                                            className="flex flex-row items-center gap-2 w-full"
-                                                        >
-
-                                                            {/* Coursework Image */}
-                                                            <motion.img 
-                                                                variants={containerItem}
-                                                                aria-hidden="true"
-                                                                src={coursework.img}
-                                                                alt=""
-                                                                className="
-                                                                    h-5 w-5
-                                                                    md:h-7 md:w-7
-                                                                "
-                                                            />
-
-                                                            {/* Coursework Category */}
-                                                            <motion.h5 
-                                                                variants={containerItem}
-                                                                className="
-                                                                    dropdown-section-header
-                                                                    md:ps-3
-                                                                "
-                                                            >
-                                                                {coursework.name}
-                                                            </motion.h5>
-
-                                                            {/* Right Side - Courses + Arrow */}
-                                                            <motion.div 
-                                                                variants={container}
-                                                                className="ms-auto flex items-center gap-1 md:gap-2"
-                                                            >
-
-                                                                {/* Number of Courses */}
-                                                                <motion.p 
-                                                                    variants={containerItem}
-                                                                    className="
-                                                                        font-body text-textMuted text-xs
-                                                                        md:text-sm 
-                                                                        lg:text-base
-                                                                    "
-                                                                >
-                                                                    {coursework.concepts.length} Topics
-                                                                </motion.p>
-
-                                                                {/* Down Arrow Icon */}
-                                                                <motion.svg
-                                                                    variants={containerItem}
-                                                                    aria-hidden="true"
-                                                                    animate={{ rotate: isCodecademyOpen ? 180 : 0 }}
-                                                                    transition={{ duration: 0.1 }}
-                                                                    focusable="false"
-                                                                    className={`
-                                                                        w-4 h-4 
-                                                                        text-highlight 
-                                                                        transition-transform duration-300 
-                                                                        md:w-6 md:h-6
-                                                                    `}
-                                                                    fill="none"
-                                                                    viewBox="0 0 24 24"
-                                                                    stroke="currentColor"
-                                                                >
-                                                                    <path
-                                                                        strokeLinecap="round"
-                                                                        strokeLinejoin="round"
-                                                                        strokeWidth={2}
-                                                                        d="M19 9l-7 7-7-7"
-                                                                    />
-                                                                </motion.svg>
-                                                            </motion.div>
-                                                        </motion.div>
-                                                    </button>
-
-                                                    {/* Hidden Content - Coursework List */}
-                                                    <motion.div 
-                                                        ref={ccFullStackHidden}
-                                                        variants={accordianContainer}
-                                                        initial="hidden"
-                                                        animate={shouldAnimate ? "show" : "hidden"}
-                                                        id={`cc-coursework-panel-${index}`}
-                                                        role="region"
-                                                        aria-labelledby={`cc-coursework-button-${index}`}
-                                                        aria-hidden={!isCodecademyOpen}
-                                                        className={`
-                                                            transition-all duration-500 ease-in-out
-                                                            overflow-hidden
-                                                            ${isCodecademyOpen 
-                                                                ? "opacity-100 translate-y-0 mt-2 pb-2" 
-                                                                : "opacity-0 -translate-y-3 max-h-0"
-                                                            }
-                                                        `}
-                                                    >
-
-                                                        {/* Animated Divider */}
-                                                        <motion.div
-                                                            variants={containerItem}
-                                                            aria-hidden="true"
+                                                        return (
+                                                        <motion.li
+                                                            variants={item}
+                                                            initial="hidden"
+                                                            whileInView="show"
+                                                            viewport={{ once: true, amount: 0.25 }}
+                                                            key={index}
                                                             className={`
-                                                                relative w-full h-[1.5px] overflow-hidden
-                                                                transition-opacity duration-100
-                                                                md:h-[2.5px]
+                                                                w-full py-2 px-2
+                                                                flex flex-col justify-center
+                                                                bg-surface rounded-lg
+                                                                border border-border/40
+                                                                overflow-hidden transition-all duration-500 ease-in-out
+                                                                md:px-3
                                                                 ${isCodecademyOpen 
-                                                                    ? "opacity-100" 
-                                                                    : "opacity-0"
+                                                                    ? "max-h-[500px] shadow-2xl shadow-hover/60" 
+                                                                    : "h-[40px] md:h-[50px] md:hover:bg-hover/10 md:hover:border-hover/60" 
                                                                 }
                                                             `}
                                                         >
-
-                                                            {/* Base Line */}
-                                                            <div className="absolute inset-0 bg-border/20" />
-
-                                                            {/* Moving Shine */}
-                                                            <div
+                                                            <button 
+                                                                onClick={() => handleCodecademyToggle(index)}
+                                                                aria-expanded={isCodecademyOpen}
+                                                                aria-controls={`cc-coursework-panel-${index}`}
+                                                                id={`cc-coursework-button-${index}`}
+                                                                aria-label={`${coursework.name}, ${coursework.concepts.length} topics, ${isCodecademyOpen ? "Collapse" : "Expand"}`}
                                                                 className="
-                                                                    absolute top-0 left-[-30%]
-                                                                    h-full w-1/2
-                                                                    bg-gradient-to-r from-transparent via-accent/40 to-transparent blur-[1px]
-                                                                    animate-[dividerSlide_2.5s_ease-in-out_infinite_alternate]
-                                                                    md:animate-[dividerSlide_4s_ease-in-out_infinite_alternate]
+                                                                    transition-transform duration-300 ease-in-out
                                                                 "
-                                                            />
-                                                        </motion.div>
+                                                            >
 
-                                                        {/* Curriculum Key Concepts */}
-                                                        <motion.ul
-                                                            variants={listContainer} 
-                                                            className="flex flex-wrap gap-3 mt-4"
-                                                        >
-                                                            {codecademyFullStackCoursework[index].concepts.map((concept, courseIndex) => (
-                                                                
-                                                                <motion.li
-                                                                    variants={containerItem}
-                                                                    className="course-pill-noClick"
-                                                                    key={courseIndex}
+                                                                <motion.div 
+                                                                    variants={container}
+                                                                    className="flex flex-row items-center gap-2 w-full"
                                                                 >
-                                                                    {concept}
-                                                                </motion.li>
-                                                            ))}
-                                                        </motion.ul>
-                                                    </motion.div>
-                                                </motion.li>
+
+                                                                    {/* Coursework Image */}
+                                                                    <motion.img 
+                                                                        variants={containerItem}
+                                                                        aria-hidden="true"
+                                                                        src={coursework.img}
+                                                                        alt=""
+                                                                        className="
+                                                                            h-5 w-5
+                                                                            md:h-7 md:w-7
+                                                                        "
+                                                                    />
+
+                                                                    {/* Coursework Category */}
+                                                                    <motion.h5 
+                                                                        variants={containerItem}
+                                                                        className="
+                                                                            dropdown-section-header
+                                                                            md:ps-3
+                                                                        "
+                                                                    >
+                                                                        {coursework.name}
+                                                                    </motion.h5>
+
+                                                                    {/* Right Side - Courses + Arrow */}
+                                                                    <motion.div 
+                                                                        variants={container}
+                                                                        className="ms-auto flex items-center gap-1 md:gap-2"
+                                                                    >
+
+                                                                        {/* Number of Courses */}
+                                                                        <motion.p 
+                                                                            variants={containerItem}
+                                                                            className="
+                                                                                font-body text-textMuted text-xs
+                                                                                md:text-sm 
+                                                                                lg:text-base
+                                                                            "
+                                                                        >
+                                                                            {coursework.concepts.length} Topics
+                                                                        </motion.p>
+
+                                                                        {/* Down Arrow Icon */}
+                                                                        <motion.svg
+                                                                            variants={containerItem}
+                                                                            aria-hidden="true"
+                                                                            animate={{ rotate: isCodecademyOpen ? 180 : 0 }}
+                                                                            transition={{ duration: 0.1 }}
+                                                                            focusable="false"
+                                                                            className={`
+                                                                                w-4 h-4 
+                                                                                text-highlight 
+                                                                                transition-transform duration-300 
+                                                                                md:w-6 md:h-6
+                                                                            `}
+                                                                            fill="none"
+                                                                            viewBox="0 0 24 24"
+                                                                            stroke="currentColor"
+                                                                        >
+                                                                            <path
+                                                                                strokeLinecap="round"
+                                                                                strokeLinejoin="round"
+                                                                                strokeWidth={2}
+                                                                                d="M19 9l-7 7-7-7"
+                                                                            />
+                                                                        </motion.svg>
+                                                                    </motion.div>
+                                                                </motion.div>
+                                                            </button>
+
+                                                            {/* Hidden Content - Coursework List */}
+                                                            <motion.div 
+                                                                ref={ccFullStackHidden}
+                                                                variants={accordianContainer}
+                                                                initial="hidden"
+                                                                animate={shouldAnimate ? "show" : "hidden"}
+                                                                id={`cc-coursework-panel-${index}`}
+                                                                role="region"
+                                                                aria-labelledby={`cc-coursework-button-${index}`}
+                                                                aria-hidden={!isCodecademyOpen}
+                                                                className={`
+                                                                    transition-all duration-500 ease-in-out
+                                                                    overflow-hidden
+                                                                    ${isCodecademyOpen 
+                                                                        ? "opacity-100 translate-y-0 mt-2 pb-2" 
+                                                                        : "opacity-0 -translate-y-3 max-h-0"
+                                                                    }
+                                                                `}
+                                                            >
+
+                                                                {/* Animated Divider */}
+                                                                <motion.div
+                                                                    variants={containerItem}
+                                                                    aria-hidden="true"
+                                                                    className={`
+                                                                        relative w-full h-[1.5px] overflow-hidden
+                                                                        transition-opacity duration-100
+                                                                        md:h-[2.5px]
+                                                                        ${isCodecademyOpen 
+                                                                            ? "opacity-100" 
+                                                                            : "opacity-0"
+                                                                        }
+                                                                    `}
+                                                                >
+
+                                                                    {/* Base Line */}
+                                                                    <div className="absolute inset-0 bg-border/20" />
+
+                                                                    {/* Moving Shine */}
+                                                                    <div
+                                                                        className="
+                                                                            absolute top-0 left-[-30%]
+                                                                            h-full w-1/2
+                                                                            bg-gradient-to-r from-transparent via-accent/40 to-transparent blur-[1px]
+                                                                            animate-[dividerSlide_2.5s_ease-in-out_infinite_alternate]
+                                                                            md:animate-[dividerSlide_4s_ease-in-out_infinite_alternate]
+                                                                        "
+                                                                    />
+                                                                </motion.div>
+
+                                                                {/* Curriculum Key Concepts */}
+                                                                <motion.ul
+                                                                    variants={listContainer} 
+                                                                    className="flex flex-wrap gap-3 mt-4"
+                                                                >
+                                                                    {codecademyFullStackCoursework[index].concepts.map((concept, courseIndex) => (
+                                                                
+                                                                        <motion.li
+                                                                            variants={containerItem}
+                                                                            className="course-pill-noClick"
+                                                                            key={courseIndex}
+                                                                        >
+                                                                            {concept}
+                                                                        </motion.li>
+                                                                    ))}
+                                                                </motion.ul>
+                                                            </motion.div>
+                                                        </motion.li>
+                                                        );
+                                                    }}
+                                                </InViewGate>
                                             )
                                         })}
                                     </ul>
