@@ -1,8 +1,14 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { m, useInView } from "framer-motion";
 
 export default function Resume() {
+
+    {/* Only load the PDF preview once the viewer is close to the screen.
+        Loading it with the page cost a large download and Chrome's PDF plugin up front. */}
+    const viewerRef = useRef<HTMLDivElement>(null);
+    const shouldLoadPdf = useInView(viewerRef, { once: true, margin: "600px 0px" });
 
     {/* Motion for framer-motion */}
     const container = {
@@ -67,7 +73,7 @@ export default function Resume() {
                 <div className="relative flex flex-col items-center gap-10 w-full">
 
                     {/* Row 1 - Header */}
-                    <motion.div 
+                    <m.div 
                         variants={container}
                         initial="hidden"
                         whileInView="show"
@@ -78,7 +84,7 @@ export default function Resume() {
                     >
 
                         {/* Header Divider */}
-                        <motion.div 
+                        <m.div 
                             variants={containerItem}
                             className="
                                 flex flex-row items-center
@@ -88,17 +94,17 @@ export default function Resume() {
                             <p className="section-subheader">
                                 Credentials
                             </p>
-                        </motion.div>
+                        </m.div>
 
                         {/* Header */}
-                        <motion.h2 
+                        <m.h2 
                             id="resume-heading"
                             variants={containerItem}
                             className="section-header"
                         >
                             Resume
-                        </motion.h2>
-                    </motion.div>
+                        </m.h2>
+                    </m.div>
 
                     {/* Resume Viewer */}
                     <div className="
@@ -121,7 +127,7 @@ export default function Resume() {
                         >
 
                             {/* Viewer Toolbar */}
-                            <motion.div
+                            <m.div
                                 variants={container}
                                 initial="hidden"
                                 whileInView="show"
@@ -135,7 +141,7 @@ export default function Resume() {
                             >
 
                                 {/* File Name */}
-                                <motion.div 
+                                <m.div 
                                     variants={containerItem}
                                     className="flex items-center gap-2"
                                 >
@@ -147,15 +153,15 @@ export default function Resume() {
                                         Golden_Allison_Resume.pdf
                                     </p>
 
-                                </motion.div>
+                                </m.div>
 
                             
 
                                 {/* Download */}
-                                <motion.a
+                                <m.a
                                     aria-label="Download Allison Golden's resume as a PDF"
                                     variants={containerItem}
-                                    href="/resume.pdf"
+                                    href="/documents/Golden_Allison_Resume.pdf"
                                     download="Golden_Allison_Resume.pdf"
                                     className="
                                         py-2 px-4 shrink-0
@@ -168,20 +174,27 @@ export default function Resume() {
                                     "
                                 >
                                     Download
-                                </motion.a>
-                            </motion.div>
+                                </m.a>
+                            </m.div>
 
                             {/* PDF Viewer */}
-                            <motion.div
-                                variants={item} 
+                            <m.div
+                                ref={viewerRef}
+                                variants={item}
                                 initial="hidden"
                                 whileInView="show"
                                 viewport={{ once: true, amount: 0.2 }}
                                 className="h-[75vh] w-full overflow-hidden bg-[#2b2b31] p-4"
                             >
 
+                                {!shouldLoadPdf ? (
+                                    <div
+                                        className="w-full h-full rounded-xl bg-white"
+                                        aria-hidden="true"
+                                    />
+                                ) : (
                                 <object
-                                    data="/resume.pdf#view=FitH"
+                                    data="/documents/Golden_Allison_Resume.pdf#view=FitH"
                                     type="application/pdf"
                                     aria-label="Preview of Allison Golden's resume"
                                     className="
@@ -201,7 +214,7 @@ export default function Resume() {
                                         </p>
 
                                         <a
-                                            href="/resume.pdf"
+                                            href="/documents/Golden_Allison_Resume.pdf"
                                             target="_blank"
                                             rel="noopener noreferrer"
                                             aria-label="Open resume PDF in a new tab"
@@ -216,15 +229,11 @@ export default function Resume() {
                                             Open Resume
                                         </a>
                                     </div>
-
                                 </object>
-
-                            </motion.div>
+                                )}
+                            </m.div>
                         </div>
-
                     </div>
-                    
-
                 </div>
             </div>
         </section>

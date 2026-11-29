@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
-import "../styles/globals.css";
+import "@/styles/globals.css";
 import { Caudex, Hind_Vadodara, Raleway } from "next/font/google";
-import Navbar from "@/components/Navbar";
-import MobileNavbar from "@/components/MobileNavbar";
-import Footer from "@/components/Footer";
+import Navbar from "@/components/layout/Navbar";
+import MobileNavbar from "@/components/layout/MobileNavbar";
+import Footer from "@/components/layout/Footer";
 import Background from "@/components/background/Background";
-import ScrollToTop from "@/components/ScrollToTop";
+import ScrollToTop from "@/components/layout/ScrollToTop";
+import MotionProvider from "@/components/layout/MotionProvider";
 
 import { config } from "@fortawesome/fontawesome-svg-core";
 import "@fortawesome/fontawesome-svg-core/styles.css";
@@ -39,9 +40,9 @@ export const metadata: Metadata = {
   description: "Portfolio website for Allison Golden",
   icons: {
      icon: [
-      { url: "/favicon_32x32.png", sizes: "32x32", type: "image/png" },
-      { url: "/favicon_16x16.png", sizes: "16x16", type: "image/png" },
-      { url: "/favicon_96x96.png", sizes: "96x96", type: "image/png" },
+      { url: "/favicons/favicon_32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicons/favicon_16x16.png", sizes: "16x16", type: "image/png" },
+      { url: "/favicons/favicon_96x96.png", sizes: "96x96", type: "image/png" },
     ],
   },
 };
@@ -60,20 +61,22 @@ export default function RootLayout({
       
       <body className="min-h-screen bg-background antialiased overflow-x-hidden w-full relative flex flex-col">
 
-        <Background />
+        <MotionProvider>
+          <Background />
 
-        <div className="relative z-10 flex-1">
+          <div className="relative z-10 flex-1">
 
-          <Navbar />
-          <MobileNavbar />
+            <Navbar />
+            <MobileNavbar />
 
-          <main className="flex-1">
-            <ScrollToTop />
-            {children}
-          </main>
+            <main className="flex-1">
+              <ScrollToTop />
+              {children}
+            </main>
 
-          <Footer />
-        </div>
+            <Footer />
+          </div>
+        </MotionProvider>
 
         <Analytics />
 

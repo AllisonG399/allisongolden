@@ -96,35 +96,50 @@ body {
     md:text-base
   }
 
-  /* Text Button */
-  .text-button {
-    @apply uppercase text-surface font-heading1 text-xs
+  /* Link Button - shared base (Project Card links) */
+  .link-button {
+    @apply inline-flex flex-row items-center justify-center gap-2
+    min-h-[44px] px-5 rounded-full
+    border-2 border-highlight
+    font-heading1 font-semibold uppercase tracking-wide text-xs
+    transition-all duration-300 ease-in-out
     sm:text-sm
     xl:text-base
-    transition-all duration-300 ease-in-out
+    md:hover:-translate-y-0.5 md:hover:shadow-md md:hover:shadow-accent/20
+    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-highlight
+    focus-visible:ring-offset-2 focus-visible:ring-offset-surface
   }
 
-  .text-button-icon {
-    @apply text-surface text-lg
-    sm:text-xl
-    xl:text-2xl
-    transition-all duration-300 ease-in-out
+  /* Main link (GitHub) - solid, darkens on hover */
+  .link-button-primary {
+    @apply bg-highlight text-surface
+    md:hover:bg-cardDark md:hover:border-cardDark
   }
 
-  .text-button-arrow {
-    @apply text-surface text-xs
-    xl:text-sm
-    transition-all duration-300 ease-in-out
+  /* Other links - outlined, fills on hover */
+  .link-button-secondary {
+    @apply bg-transparent text-highlight
+    md:hover:bg-highlight md:hover:text-surface
   }
 
-  .text-button-cont {
-    @apply px-2 py-1
-    flex flex-row justify-between items-center gap-3
-    bg-highlight rounded-full
-    shadow-sm shadow-accent/30
-    transition-all duration-300 ease-in-out
-    md:hover:shadow-highlightGlow md:hover:bg-hover/40 md:hover:scale-105 md:hover:-translate-y-0.5
-    sm:py-2 sm:px-4
+  .link-button-icon {
+    @apply text-base
+    sm:text-lg
+    xl:text-xl
+  }
+
+  /* External-link arrow - nudges up/right on hover */
+  .link-button-arrow {
+    @apply text-[0.75em]
+    transition-transform duration-300 ease-in-out
+    md:group-hover:translate-x-0.5 md:group-hover:-translate-y-0.5
+  }
+
+  /* Small "PDF" tag on the Case Study link */
+  .link-button-tag {
+    @apply px-1.5 rounded
+    border border-current
+    text-[0.7em] leading-tight tracking-normal
   }
 
   /* Navbar */

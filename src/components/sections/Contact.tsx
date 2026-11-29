@@ -2,7 +2,7 @@
 import React, { useState  } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faPaperPlane } from "@fortawesome/free-solid-svg-icons";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 
 export default function Contact() {
 
@@ -182,7 +182,7 @@ export default function Contact() {
             >
 
                 {/* Contact Card */}
-                <motion.div 
+                <m.div 
                     initial="hidden"
                     whileInView="show"
                     viewport={{ once: true, amount: 0.20 }}
@@ -203,7 +203,7 @@ export default function Contact() {
                     >
 
                         {/* Contact Header */}
-                        <motion.div 
+                        <m.div 
                             variants={container}
                             initial="hidden"
                             whileInView="show"
@@ -215,9 +215,9 @@ export default function Contact() {
                         >
 
                             {/* Contact Symbol */}
-                            <motion.img
+                            <m.img
                                 variants={containerItem}
-                                src="/Icons/contact_sym.png"
+                                src="/icons/ui/contact-symbol.png"
                                 alt=""
                                 aria-hidden="true"
                                 className="
@@ -228,7 +228,7 @@ export default function Contact() {
                             />
 
                             {/* Contact Header */}
-                            <motion.div 
+                            <m.div 
                                 variants={containerItem}
                                 className="ms-4"
                             >
@@ -250,14 +250,14 @@ export default function Contact() {
                                         body-text
                                     "
                                 >
-                                    Let's connect! I'm always open to discussing new opportunities,
+                                    Let&apos;s connect! I&apos;m always open to discussing new opportunities,
                                     collaborating on exciting projects, or just having a chat.
                                 </p>
-                            </motion.div>
-                        </motion.div>
+                            </m.div>
+                        </m.div>
 
                         {/* Horizontal Divider */}
-                        <motion.div
+                        <m.div
                             variants={item}
                             initial="hidden"
                             whileInView="show"
@@ -287,10 +287,10 @@ export default function Contact() {
                                     md:animate-[dividerSlide_4s_ease-in-out_infinite_alternate]
                                 "
                             />
-                        </motion.div>
+                        </m.div>
 
                         {/* Get In Touch Text */}
-                        <motion.div 
+                        <m.div 
                             variants={item}
                             initial="hidden"
                             whileInView="show"
@@ -303,12 +303,12 @@ export default function Contact() {
                             </h3>
 
                             <p className="secondary-body-text">
-                                I'm currently seeking opportunities in software engineering and open to internships, full-time roles, and collaborative projects.
+                                I&apos;m currently seeking opportunities in software engineering and open to internships, full-time roles, and collaborative projects.
                             </p>
-                        </motion.div>
+                        </m.div>
 
                         {/* Contact Links */}
-                        <motion.div 
+                        <m.div 
                             variants={container}
                             initial="hidden"
                             whileInView="show"
@@ -320,7 +320,7 @@ export default function Contact() {
                         >
 
                             {/* Email */}
-                            <motion.a 
+                            <m.a 
                                 variants={containerItem}
                                 className="contact-card"
                                 href="mailto:adgolden301@gmail.com"
@@ -329,7 +329,7 @@ export default function Contact() {
 
                                 {/* Icon */}
                                 <img
-                                    src="/Icons/email_link_sym.png"
+                                    src="/icons/ui/email-link-symbol.png"
                                     alt=""
                                     aria-hidden="true"
                                     className=" 
@@ -356,10 +356,10 @@ export default function Contact() {
                                         adgolden301@gmail.com
                                     </p>
                                 </div>
-                            </motion.a>
+                            </m.a>
 
                             {/* LinkedIn */}
-                            <motion.a 
+                            <m.a 
                                 variants={containerItem}
                                 className="contact-card"
                                 href="https://www.linkedin.com/in/allison-golden301"
@@ -370,7 +370,7 @@ export default function Contact() {
 
                                 {/* Icon */}
                                 <img
-                                    src="/Icons/linkedin_link_sym.png"
+                                    src="/icons/ui/linkedin-link-symbol.png"
                                     alt=""
                                     aria-hidden="true"
                                     className=" 
@@ -399,10 +399,10 @@ export default function Contact() {
                                         linkedin.com/in/allison-golden301
                                     </p>
                                 </div>
-                            </motion.a>
+                            </m.a>
 
                             {/* Git Hub */}
-                            <motion.a 
+                            <m.a 
                                 variants={containerItem}
                                 className="contact-card"
                                 href="https://github.com/AllisonG399"
@@ -413,7 +413,7 @@ export default function Contact() {
 
                                 {/* Icon */}
                                 <img
-                                    src="/Icons/github_link_sym.png"
+                                    src="/icons/ui/github-link-symbol.png"
                                     alt=""
                                     aria-hidden="true"
                                     className=" 
@@ -441,10 +441,10 @@ export default function Contact() {
                                        github.com/AllisonG399
                                     </p>
                                 </div>
-                            </motion.a>
+                            </m.a>
 
                             {/* Location */}
-                            <motion.a
+                            <m.a
                                 variants={containerItem} 
                                 className="contact-card"
                                 href="https://www.google.com/maps/place/St+Robert,+MO/@37.8249831,-92.1443954,12z/data=!3m1!4b1!4m6!3m5!1s0x87dadd7b8de6051b:0xc662e12992dc3554!8m2!3d37.8280961!4d-92.1776664!16zL20vMHd6aG4?entry=ttu&g_ep=EgoyMDI2MDUyNi4wIKXMDSoASAFQAw%3D%3D"
@@ -455,7 +455,7 @@ export default function Contact() {
 
                                 {/* Icon */}
                                 <img
-                                    src="/Icons/location_link_sym.png"
+                                    src="/icons/ui/location-link-symbol.png"
                                     alt=""
                                     aria-hidden="true"
                                     className=" 
@@ -483,12 +483,12 @@ export default function Contact() {
                                         St Robert, Missouri
                                     </p>
                                 </div>
-                            </motion.a>
-                        </motion.div>
+                            </m.a>
+                        </m.div>
                     </div>
 
                     {/* Contact Vertical Divider */}
-                    <motion.div 
+                    <m.div 
                         variants={item}
                         initial="hidden"
                         whileInView="show"
@@ -509,7 +509,7 @@ export default function Contact() {
                     >
 
                         {/* Header */}
-                        <motion.div
+                        <m.div
                             variants={item}
                             initial="hidden"
                             whileInView="show"
@@ -527,10 +527,10 @@ export default function Contact() {
                             >
                                 Fill out the form below and I’ll get back to you shortly.
                             </p>
-                        </motion.div>
+                        </m.div>
 
                         {/* Form */}
-                        <motion.form
+                        <m.form
                             variants={container}
                             initial="hidden"
                             whileInView="show"
@@ -542,7 +542,7 @@ export default function Contact() {
                         >
 
                             {/* Row */}
-                            <motion.div 
+                            <m.div 
                                 variants={container}
                                 initial="hidden"
                                 whileInView="show"
@@ -551,7 +551,7 @@ export default function Contact() {
                             >
 
                                 {/* Name */}
-                                <motion.div
+                                <m.div
                                     variants={containerItem}
                                 >
                                     <label 
@@ -564,7 +564,7 @@ export default function Contact() {
                                     <div className="contact-input-container">
 
                                         <img
-                                            src="/Icons/name_sym.png"
+                                            src="/icons/ui/name-icon.png"
                                             alt=""
                                             aria-hidden="true"
                                             className="contact-input-icon"
@@ -583,10 +583,10 @@ export default function Contact() {
                                             autoComplete="name"
                                         />
                                     </div>
-                                </motion.div>
+                                </m.div>
 
                                 {/* Email */}
-                                <motion.div
+                                <m.div
                                     variants={containerItem}
                                 >
                                     <label 
@@ -599,7 +599,7 @@ export default function Contact() {
                                     <div className="contact-input-container">
 
                                         <img
-                                            src="/Icons/envelope_sym.png"
+                                            src="/icons/ui/envelope-icon.png"
                                             alt=""
                                             aria-hidden="true"
                                             className="contact-input-icon"
@@ -618,11 +618,11 @@ export default function Contact() {
                                             autoComplete="email"
                                         />
                                     </div>
-                                </motion.div>
-                            </motion.div>
+                                </m.div>
+                            </m.div>
 
                             {/* Subject */}
-                            <motion.div
+                            <m.div
                                 initial="hidden"
                                 whileInView="show"
                                 viewport={{ once: true, amount: 0.2 }}
@@ -639,7 +639,7 @@ export default function Contact() {
                                 <div className="contact-input-container">
 
                                     <img
-                                        src="/Icons/tag_sym.png"
+                                        src="/icons/ui/tag-icon.png"
                                         alt=""
                                         aria-hidden="true"
                                         className="contact-input-icon"
@@ -658,10 +658,10 @@ export default function Contact() {
                                         spellCheck
                                     />
                                 </div>
-                            </motion.div>
+                            </m.div>
 
                             {/* Message */}
-                            <motion.div
+                            <m.div
                                 variants={containerItem}
                                 initial="hidden"
                                 whileInView="show"
@@ -691,7 +691,7 @@ export default function Contact() {
                                 >
 
                                     <img
-                                        src="/Icons/chat_sym.png"
+                                        src="/icons/ui/chat-icon.png"
                                         alt=""
                                         aria-hidden="true"
                                         className="contact-input-icon"
@@ -719,7 +719,7 @@ export default function Contact() {
                                         spellCheck
                                     />
                                 </div>
-                            </motion.div>
+                            </m.div>
 
                             {/* Honey Pot */}
                             <div
@@ -753,7 +753,7 @@ export default function Contact() {
                             </div>
 
                             {/* Bottom Row */}
-                            <motion.div
+                            <m.div
                                 variants={item}
                                 initial="hidden"
                                 whileInView="show"
@@ -795,10 +795,10 @@ export default function Contact() {
 
                                     {isSending ? "Sending..." : "Send Message"}
                                 </button>
-                            </motion.div>
-                        </motion.form>
+                            </m.div>
+                        </m.form>
                     </div>
-                </motion.div>
+                </m.div>
             </div>  
         </section>
     )

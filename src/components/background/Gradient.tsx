@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useScroll, useTransform } from "framer-motion";
+import { m, useScroll, useTransform } from "framer-motion";
 
 export default function Gradient() {
     const { scrollY } = useScroll();
@@ -72,7 +72,7 @@ export default function Gradient() {
                 This is what frames the hero.
             ========================================================= */}
 
-            <motion.div
+            <m.div
                 style={{ y: heroY }}
                 className="
                     absolute
@@ -96,7 +96,7 @@ export default function Gradient() {
                 Very subtle warm contrast.
             ========================================================= */}
 
-            <motion.div
+            <m.div
                 style={{ y: heroY }}
                 className="
                     absolute
@@ -118,7 +118,7 @@ export default function Gradient() {
                 RIGHT SAGE ATMOSPHERE
             ========================================================= */}
 
-            <motion.div
+            <m.div
                 style={{ y: heroY }}
                 className="
                     absolute
@@ -140,7 +140,7 @@ export default function Gradient() {
                 SMALL WARM EDGE GLOW
             ========================================================= */}
 
-            <motion.div
+            <m.div
                 style={{ y: heroY }}
                 className="
                     absolute
