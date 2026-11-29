@@ -275,8 +275,9 @@ export default function Hero() {
                                 <m.a
                                     variants={iconItem}
                                     href="/documents/Golden_Allison_Resume.pdf"
-                                    download="Golden_Allison_Resume.pdf"
-                                    aria-label="Download my Resume"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label="View Allison Golden's Resume in a new tab"
                                 >
                                     <FontAwesomeIcon 
                                         icon={faFileArrowDown} 
