@@ -1,5 +1,5 @@
 "use client";
-import React, { useState  } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faPaperPlane } from "@fortawesome/free-solid-svg-icons";
 import { m } from "framer-motion";
@@ -16,12 +16,32 @@ export default function Contact() {
 
     const [isSending, setIsSending] = useState(false);
     const [statusMessage, setStatusMessage] = useState("");
+    const [statusType, setStatusType] = useState<"success" | "error">("success");
+    const [showEmailFallback, setShowEmailFallback] = useState(false);
 
-    const isFormValid =
-        formData.name.trim() &&
-        formData.email.trim() &&
-        formData.message.trim()
-    ;
+    // Signed timing token from the server (proves the page was loaded first)
+    const [formToken, setFormToken] = useState("");
+
+    const fetchFormToken = useCallback(() => {
+        return fetch("/api/contact-token", { cache: "no-store" })
+            .then((response) => response.json())
+            .then((data) => {
+                setFormToken(typeof data?.token === "string" ? data.token : "");
+            })
+            .catch(() => {
+                // Submit still works: the server will ask the visitor to retry
+                setFormToken("");
+            });
+    }, []);
+
+    useEffect(() => {
+        void fetchFormToken();
+    }, [fetchFormToken]);
+
+    const showStatus = (message: string, type: "success" | "error") => {
+        setStatusMessage(message);
+        setStatusType(type);
+    };
 
     const handleChange = (
         e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -44,15 +64,16 @@ export default function Contact() {
             return;
         }
 
-        // Client-side rate limiter
-        const CLIENT_COOLDOWN = 10_000; // 10 seconds
+        // Client-side rate limiter (matches the server's 1 minute window)
+        const CLIENT_COOLDOWN = 60_000; // 1 minute
 
         if (
             lastSentTime !== null &&
             Date.now() - lastSentTime < CLIENT_COOLDOWN
         ) {
-            setStatusMessage(
-                "Please wait a few seconds before sending another message."
+            showStatus(
+                "Please wait a minute before sending another message.",
+                "error"
             );
             return;
         }
@@ -63,14 +84,16 @@ export default function Contact() {
             !formData.email.trim() ||
             !formData.message.trim()
         ) {
-            setStatusMessage(
-                "Please enter your name, email, and message."
+            showStatus(
+                "Please enter your name, email, and message.",
+                "error"
             );
             return;
         }
 
         setIsSending(true);
         setStatusMessage("");
+        setShowEmailFallback(false);
 
         try {
             const response = await fetch("/api/contact", {
@@ -84,22 +107,38 @@ export default function Contact() {
                     subject: formData.subject,
                     message: formData.message,
                     honeypot: formData.honeypot,
+                    formToken,
                 }),
             });
 
-            const data = await response.json();
+            // Firewall responses may not be JSON, so parse safely
+            const data = await response.json().catch(() => ({}));
 
             if (!response.ok) {
-                setStatusMessage(
-                    data.message || "Failed to send message."
-                );
+                if (data.code === "CAP_REACHED") {
+                    setShowEmailFallback(true);
+                    showStatus(
+                        "I'm receiving a lot of messages right now. Please email me directly at",
+                        "error"
+                    );
+                } else if (response.status === 429) {
+                    showStatus(
+                        data.message || "Too many messages. Please try again in a few minutes.",
+                        "error"
+                    );
+                } else {
+                    showStatus(
+                        data.message || "Failed to send message.",
+                        "error"
+                    );
+                }
                 return;
             }
 
             // Only start cooldown after a successful request
             setLastSentTime(Date.now());
 
-            setStatusMessage("Message sent successfully!");
+            showStatus("Message sent successfully!", "success");
 
             // Clear form after successful submission
             setFormData({
@@ -113,12 +152,16 @@ export default function Contact() {
         } catch (error) {
             console.error("Failed to contact server:", error);
 
-            setStatusMessage(
-                "Unable to send your message. Please try again later."
+            showStatus(
+                "Unable to send your message. Please try again later.",
+                "error"
             );
 
         } finally {
             setIsSending(false);
+
+            // Tokens are refreshed after every attempt
+            fetchFormToken();
         }
     };
 
@@ -744,12 +787,26 @@ export default function Contact() {
                             <div
                                 role="status"
                                 aria-live="polite"
-                                className="
+                                className={`
                                     min-h-[1.5rem]
                                     colored-body-text
-                                "
+                                    ${statusType === "success" ? "text-accent" : ""}
+                                `}
                             >
                                 {statusMessage}
+
+                                {showEmailFallback && (
+                                    <>
+                                        {" "}
+                                        <a
+                                            href="mailto:adgolden301@gmail.com"
+                                            className="underline"
+                                        >
+                                            adgolden301@gmail.com
+                                        </a>
+                                        .
+                                    </>
+                                )}
                             </div>
 
                             {/* Bottom Row */}
@@ -767,7 +824,7 @@ export default function Contact() {
                                 {/* Submit */}
                                 <button
                                     type="submit"
-                                    disabled={isSending || !isFormValid}
+                                    disabled={isSending}
                                     className="
                                         flex items-center justify-center gap-3 group
                                         py-4 px-6 rounded-2xl
@@ -796,6 +853,11 @@ export default function Contact() {
                                     {isSending ? "Sending..." : "Send Message"}
                                 </button>
                             </m.div>
+
+                            {/* Privacy Note */}
+                            <p className="secondary-body-text text-center -mt-3">
+                                Your name and email are only used to reply to your message.
+                            </p>
                         </m.form>
                     </div>
                 </m.div>
