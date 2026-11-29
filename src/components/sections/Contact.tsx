@@ -3,6 +3,7 @@ import React, { useCallback, useEffect, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faPaperPlane } from "@fortawesome/free-solid-svg-icons";
 import { m } from "framer-motion";
+import PrivacyPolicy from "@/components/ui/PrivacyPolicy";
 
 export default function Contact() {
 
@@ -856,7 +857,8 @@ export default function Contact() {
 
                             {/* Privacy Note */}
                             <p className="secondary-body-text text-center -mt-3">
-                                Your name and email are only used to reply to your message.
+                                Your name and email are only used to reply to your message.{" "}
+                                <PrivacyPolicy triggerLabel="Privacy Policy" />
                             </p>
                         </m.form>
                     </div>

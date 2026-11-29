@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { TypeAnimation } from "react-type-animation";
+import PrivacyPolicy from "@/components/ui/PrivacyPolicy";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faGithub, faSquareLinkedin } from "@fortawesome/free-brands-svg-icons";
 import { faEnvelope, faFileArrowDown, faBars, faBookOpen, faLocationArrow, faCode, faLocationDot, faCalendarDays} from "@fortawesome/free-solid-svg-icons";
@@ -747,6 +748,8 @@ export default function Footer() {
                         "
                     >
                        © 2026 Allison Golden. All rights reserved.
+                       <span aria-hidden="true" className="mx-2">·</span>
+                       <PrivacyPolicy />
                     </p>
 
                     <div 
