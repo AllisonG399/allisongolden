@@ -1,10 +1,11 @@
 import { useRef, useEffect, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faGithub } from "@fortawesome/free-brands-svg-icons";
-import { faCirclePlay, faChevronRight, faGlobe, faFilePdf, faDownload, faAngleDown } from "@fortawesome/free-solid-svg-icons";
+import { faPlay, faGlobe, faFilePdf, faArrowUpRightFromSquare } from "@fortawesome/free-solid-svg-icons";
 import type { Project } from "@/types/project";
 import { m } from "framer-motion";
 import Image from "next/image";
+import StatusBadge from "./StatusBadge";
 
 type ProjectCardProps = {
     project: Project;
@@ -46,6 +47,12 @@ export default function ProjectCard({
         },
     };
 
+    {/* Expanded layout: first paragraph is the intro beside the video, the rest flow below it */}
+    const [intro, ...rest] = project.detail;
+
+    {/* Tall (phone) screenshots get a narrower framed video column */}
+    const isPortrait = project.photoHeight > project.photoWidth;
+
     return (
         // Project Container
         <m.div 
@@ -67,7 +74,7 @@ export default function ProjectCard({
             `}
         >
 
-            {/* DONE - Button to open and close - indicator dot, name, project type, and down arrow */}
+            {/* Button to open and close - indicator dot, name, project type, and down arrow */}
             <m.button
                 variants={item}
                 initial="hidden"
@@ -77,87 +84,119 @@ export default function ProjectCard({
                 onClick={() => handleToggle(project.id)}
                 aria-expanded={isOpen}
                 aria-controls={`${project.id}-content`}
-                aria-label={`${project.name} project details`}
+                aria-label={`${project.name} project details${project.inProgress ? ", in progress" : ""}`}
                 className="
-                    group w-full px-5 pt-5 pb-3 cursor-pointer 
-                    flex justify-between items-center gap-3
+                    group w-full px-5 pt-5 pb-3 cursor-pointer
+                    block text-left
                     md:hover:bg-hover/5
                 "
             >
 
-                {/* Indicator Dot and Title */}
+                {/* In Progress - Small Screen ONLY, own row at the top right (above the down arrow) */}
+                {project.inProgress && (
+                    <div className="flex justify-end mb-2 md:hidden">
+                        <StatusBadge />
+                    </div>
+                )}
+
+                {/* Title row - title on the left, (badge +) down arrow always on the far right
+                    Small Screen: top-aligned so the arrow lines up with the project name */}
                 <div className="
-                    flex flex-row items-center gap-4
+                    flex flex-row justify-between items-start gap-3
+                    md:items-center
                     "
                 >
-                    {/* Indicator Dot */}
-                    <div
-                        aria-hidden="true"
-                        className={`
-                            w-[15px] h-[15px] rounded-full shrink-0
-                            transition-colors duration-300 ease-in-out
-                            md:group-hover:bg-highlight/100 
-                            xl:w-[20px] xl:h-[20px]
-                            ${isOpen 
-                                ? "bg-highlight/100" 
-                                : "bg-highlight/50"
-                            }
-                        `}
-                    />
 
-                    {/* Title */}
-                    <div className="flex flex-row gap-2 items-center">
+                    {/* Indicator Dot and Title */}
+                    <div className="
+                        flex flex-row items-start gap-4 min-w-0
+                        md:items-center
+                        "
+                    >
+                        {/* Indicator Dot - lined up with the project name on small screens */}
+                        <div
+                            aria-hidden="true"
+                            className={`
+                                w-[15px] h-[15px] rounded-full shrink-0
+                                mt-1.5 md:mt-0
+                                transition-colors duration-300 ease-in-out
+                                md:group-hover:bg-highlight/100 
+                                xl:w-[20px] xl:h-[20px]
+                                ${isOpen 
+                                    ? "bg-highlight/100" 
+                                    : "bg-highlight/50"
+                                }
+                            `}
+                        />
 
-                        {/* Project Name */}
-                        <h3 className="
-                            whitespace-nowrap flex-shrink-0
-                            card-header
+                        {/* Title - Small Screen: name with type below / Medium +: name ── type */}
+                        <div className="
+                            flex flex-col items-start min-w-0
+                            md:flex-row md:items-center md:gap-2
                             "
                         >
-                            {project.name}
-                        </h3>
 
-                        <div aria-hidden="true" className="h-0.5 w-5 bg-accent/50 rounded-full flex-shrink-0"/>
+                            {/* Project Name - wraps on small screens instead of running under the arrow */}
+                            <h3 className="
+                                break-words
+                                card-header
+                                md:whitespace-nowrap md:flex-shrink-0
+                                "
+                            >
+                                {project.name}
+                            </h3>
 
-                        {/* Project Type */}
-                        <p className="
-                            flex-wrap
-                            font-body uppercase text-textMuted text-xs 
-                            md:text-base 
-                            lg:text-lg
-                            "
+                            {/* Dash between name and type - Medium + ONLY */}
+                            <div aria-hidden="true" className="hidden h-0.5 w-5 bg-accent/50 rounded-full flex-shrink-0 md:block"/>
+
+                            {/* Project Type */}
+                            <p className="
+                                font-body uppercase text-textMuted text-xs 
+                                md:text-base 
+                                lg:text-lg
+                                "
+                            >
+                                {project.type}
+                            </p>
+                        </div>
+                    </div>
+
+                    {/* In Progress (Medium + ONLY) and Down Arrow */}
+                    <div className="flex flex-row items-center gap-4 shrink-0 lg:gap-6">
+
+                        {project.inProgress && (
+                            <StatusBadge className="hidden md:inline-flex" />
+                        )}
+
+                        {/* Down Arrow*/}
+                        <svg
+                            aria-hidden="true"
+                            className={`
+                                w-5 h-5 shrink-0
+                                mt-1 md:mt-0
+                                text-highlight
+                                transition-transform duration-300 
+                                md:w-7 md:h-7 
+                                lg:w-8 lg:h-8
+                                ${isOpen 
+                                    ? "rotate-180" 
+                                    : ""
+                                }
+                            `}
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
                         >
-                            {project.type}
-                        </p>
+                            <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                strokeWidth={2}
+                                d="M19 9l-7 7-7-7"
+                            />
+                        </svg>
                     </div>
                 </div>
 
-                {/* Down Arrow*/}
-                <svg
-                    aria-hidden="true"
-                    className={`
-                        w-5 h-5 shrink-0
-                        text-highlight 
-                        transition-transform duration-300 
-                        md:w-7 md:h-7 
-                        lg:w-8 lg:h-8
-                        ${isOpen 
-                            ? "rotate-180" 
-                            : ""
-                        }
-                    `}
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                >
-                    <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M19 9l-7 7-7-7"
-                    />
-                </svg>
-                
             </m.button>
 
             {/* Project Card Front Information - Short Purpose, 3+ Tech Skill, and Photo (medium +) */}    
@@ -272,7 +311,7 @@ export default function ProjectCard({
             </div>
 
             {/* Hidden Content - Shown on Expansion */}
-            <div 
+            <div
                 id={`${project.id}-content`}
                 aria-hidden={!isOpen}
                 // inert removes the hidden links/buttons from keyboard tab order while collapsed
@@ -281,279 +320,332 @@ export default function ProjectCard({
                 isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
                 }`}
             >
-                <div 
+                <div
                     className="
                         overflow-hidden
                     "
                 >
 
-                    {/* Column 1: Purpose Extend. & Key Achievement - Column 2: Video 
-                        Small Screen: Rows */}
-                    <div className="
-                        flex flex-col
-                        md:flex-row md:gap-4
-                        lg:gap-8
-                        "
+                    {/* Story Layout
+                        Small Screen: one column in DOM order - Intro, Paragraphs, Achievements, Video, Tech Stack, Links
+                        Medium +: grid areas -
+                            Intro + Links | Video
+                            Paragraphs (full card width)
+                            Achievements (full width, 2 columns)
+                            Tech Stack (full width) */}
+                    <div className={`
+                        grid grid-cols-1 gap-y-5 pb-6
+                        md:gap-x-8 md:gap-y-6
+                        md:[grid-template-areas:'intro_media'_'links_media'_'body_body'_'achievements_achievements'_'tech_tech']
+                        lg:gap-x-12
+                        ${isPortrait
+                            ? "md:grid-cols-[13fr_7fr]"
+                            : "md:grid-cols-[1fr_1fr]"
+                        }
+                        `}
                     >
 
-                        {/* Column 1: Purpose Extend. & Key Achievement */}
-                        <m.div 
-                            variants={container}
+                        {/* Intro - first paragraph */}
+                        <m.p
+                            variants={item}
                             initial="hidden"
                             whileInView="show"
                             viewport={{ once: true, amount: 0.2 }}
-                            className="md:flex-1"
+                            className="
+                                body-text
+                                md:[grid-area:intro] md:self-end
+                                md:text-primaryText md:text-base
+                                lg:text-lg
+                            "
                         >
+                            {intro}
+                        </m.p>
 
-                            {/* Purpose Extended */}
+                        {/* Remaining Paragraphs */}
+                        {rest.length > 0 && (
                             <m.div
                                 variants={item}
+                                initial="hidden"
+                                whileInView="show"
+                                viewport={{ once: true, amount: 0.1 }}
+                                className="
+                                    flex flex-col gap-4
+                                    md:[grid-area:body]
+                                "
                             >
-                                <p 
-                                    className={`
-                                        body-text
-                                    `}
-                                >
-                                    {project.detail}
-                                </p>
+                                {rest.map((paragraph, index) => (
+                                    <p key={index} className="body-text">
+                                        {paragraph}
+                                    </p>
+                                ))}
                             </m.div>
+                        )}
 
-                            {/* Achievements */}
-                            <m.div 
-                                variants={item}
-                                className="mt-2"
+                        {/* Achievements */}
+                        <m.div
+                            variants={item}
+                            initial="hidden"
+                            whileInView="show"
+                            viewport={{ once: true, amount: 0.2 }}
+                            className="
+                                md:[grid-area:achievements]
+                            "
+                        >
+                            <h4 className="
+                                card-section-header
+                                "
                             >
-                                <h4 className="
-                                    mt-5
-                                    card-section-header
-                                    "
-                                >
-                                    Key Achievements
-                                </h4>
+                                Key Achievements
+                            </h4>
 
-                                <ul>
-                                    {project.achievements.map((item) => (
-                                        <li
-                                            key={item.id}
-                                            className="
-                                                flex flex-row flex-1 items-center 
-                                                mt-1
-                                                body-text"
-                                        >
-                                            ● {item.desc}
-                                        </li>
-                                    ))}
-                                </ul>
-                            </m.div>
+                            <ul className="
+                                mt-2 grid grid-cols-1 gap-y-2
+                                md:grid-cols-2 md:gap-x-8 md:gap-y-3
+                                "
+                            >
+                                {project.achievements.map((achievement) => (
+                                    <li
+                                        key={achievement.id}
+                                        className="
+                                            flex flex-row items-start gap-2
+                                            body-text
+                                        "
+                                    >
+                                        <span aria-hidden="true" className="text-highlight">●</span>
+                                        <span>{achievement.desc}</span>
+                                    </li>
+                                ))}
+                            </ul>
                         </m.div>
 
-                        {/* Column 2: Video */}
-                        <m.div 
+                        {/* Video - screenshot with a "Watch Demo" overlay */}
+                        <m.div
                             variants={item}
                             initial="hidden"
                             whileInView="show"
                             viewport={{ once: true, amount: 0.25 }}
                             className="
-                                mt-5 flex justify-center
-                                md:flex-1 md:mt-0
+                                flex justify-center
+                                md:[grid-area:media] md:self-center
                             "
                         >
-                            
-                            <button 
+
+                            <button
+                                type="button"
                                 onClick={(e) => {
                                     e.stopPropagation();
                                     setActiveVideo(project.video);
                                 }}
                                 aria-label={`Play ${project.name} demo video`}
-                                className="relative inline-block cursor-pointer h-full flex items-center justify-center"
+                                className={`
+                                    group relative overflow-hidden cursor-pointer
+                                    flex items-center justify-center
+                                    rounded-xl border border-border/30
+                                    shadow-lg shadow-accent/10
+                                    ${isPortrait
+                                        ? "w-full max-w-[360px] bg-cardDark/10 py-5"
+                                        : "w-full"
+                                    }
+                                `}
                             >
+
+                                {/* Tall screenshots: blurred copy fills the frame behind the phone shot */}
+                                {isPortrait && (
+                                    <Image
+                                        src={project.photo}
+                                        alt=""
+                                        aria-hidden="true"
+                                        fill
+                                        sizes="200px"
+                                        className="object-cover scale-110 blur-2xl opacity-60"
+                                    />
+                                )}
 
                                 <Image
                                     src={project.photo}
                                     alt={`Screenshot of the ${project.name} application`}
                                     width={project.photoWidth}
                                     height={project.photoHeight}
-                                    sizes="(min-width: 768px) 600px, 360px"
+                                    sizes={isPortrait
+                                        ? "220px"
+                                        : "(min-width: 768px) 50vw, 100vw"
+                                    }
+                                    className={`
+                                        relative object-contain
+                                        ${isPortrait
+                                            ? "h-auto w-auto max-h-[300px] rounded-lg border border-border/30 md:max-h-[360px] lg:max-h-[400px]"
+                                            : "h-auto w-full"
+                                        }
+                                    `}
+                                />
+
+                                {/* Overlay - light blur + dim, clears on hover (medium +) */}
+                                <div
+                                    aria-hidden="true"
                                     className="
-                                        object-contain
-                                        rounded-lg border border-border/30
-                                        max-h-[250px]
-                                        md:max-h-[350px] md:max-w-[85%]
-                                        lg:max-h-[400px]
+                                        absolute inset-0
+                                        bg-gradient-to-t from-cardDark/70 via-cardDark/30 to-cardDark/10
+                                        backdrop-blur-[2px]
+                                        transition-all duration-500 ease-in-out
+                                        md:group-hover:backdrop-blur-0 md:group-hover:opacity-60
                                     "
                                 />
 
-                                {/* Play icon */}
-                                <div className="absolute inset-0 flex items-center justify-center">
-                                    <FontAwesomeIcon
-                                        icon={faCirclePlay}
-                                        className="
-                                            text-4xl text-highlight
-                                            bg-surface/60 px-1 py-2 rounded-full
-                                            transition-all duration-300 ease-in-out
-                                            md:hover:text-5xl md:hover:text-hover 
-                                            lg:text-5xl lg:hover:text-6xl
+                                {/* Play button + label */}
+                                <div
+                                    aria-hidden="true"
+                                    className="
+                                        absolute inset-0
+                                        flex flex-col items-center justify-center gap-3
+                                    "
+                                >
+                                    <span className="
+                                        flex items-center justify-center
+                                        h-14 w-14 rounded-full
+                                        bg-surface/90 text-highlight
+                                        ring-4 ring-highlight/40
+                                        transition-all duration-300 ease-in-out
+                                        md:h-16 md:w-16
+                                        md:group-hover:scale-110 md:group-hover:ring-highlight/80
+                                        lg:h-20 lg:w-20
                                         "
-                                    />
+                                    >
+                                        <FontAwesomeIcon
+                                            icon={faPlay}
+                                            className="
+                                                ms-1 text-xl
+                                                md:text-2xl
+                                                lg:text-3xl
+                                            "
+                                        />
+                                    </span>
+
+                                    <span className="
+                                        font-heading1 font-bold uppercase tracking-widest
+                                        text-surface text-xs
+                                        drop-shadow
+                                        md:text-sm
+                                        "
+                                    >
+                                        Watch Demo
+                                    </span>
                                 </div>
                             </button>
                         </m.div>
-                    </div>
 
-                    {/* Full Tech Stack */}
-                    <m.div 
-                        variants={item}
-                        initial="hidden"
-                        whileInView="show"
-                        viewport={{ once: true, amount: 0.2 }}
-                        className="mt-5"
-                    >
-                        <div className="h-[1px] w-100 bg-accent/50 rounded-full mb-2" aria-hidden="true"/>
-                        <h4 className="
-                            card-section-header
-                            "
-                        >
-                            Tech Stack
-                        </h4>
-
-                        <ul 
-                            className="mt-2 flex flex-wrap gap-2"
-                        >
-                            {project.skills.map((tech) => (
-                                <li
-                                key={tech.name}
-                                className="pill-noClick"
-                                >
-                                    {tech.name}
-                                </li>
-                            ))}
-                        </ul>
-                    </m.div>
-
-                    {/* Button Link */}
-                    <m.div 
-                        variants={item}
-                        initial="hidden"
-                        whileInView="show"
-                        viewport={{ once: true, amount: 0.2 }}
-                        className="
-                            w-full mt-8 pb-6
-                            flex flex-row flex-wrap justify-center gap-3
-                            sm:gap-5
-                            md:gap-8
-                        "
-                    >
-                        {/* GitHub */}
-                        <a
-                            href={project.link}
-                            aria-label={`View ${project.name} source code on GitHub`}
-                            target="_blank"
-                            rel="noopener noreferrer"
+                        {/* Full Tech Stack */}
+                        <m.div
+                            variants={item}
+                            initial="hidden"
+                            whileInView="show"
+                            viewport={{ once: true, amount: 0.2 }}
                             className="
-                                text-button-cont group
+                                md:[grid-area:tech]
                             "
                         >
-                            <FontAwesomeIcon 
-                                icon={faGithub}
-                                aria-hidden="true" 
-                                className="
-                                    text-button-icon 
-                                    md:group-hover:text-primaryText
-                                    "
-                            />
-
-                            <span className="text-button 
-                                md:group-hover:text-primaryText md:group-hover:font-bold
+                            <div className="h-[1px] w-full bg-accent/50 rounded-full mb-2" aria-hidden="true"/>
+                            <h4 className="
+                                card-section-header
                                 "
                             >
-                                View Github
-                            </span>
+                                Tech Stack
+                            </h4>
 
-                            <FontAwesomeIcon
-                                icon={faChevronRight}
-                                aria-hidden="true"
-                                className="
-                                    text-button-arrow 
-                                    md:group-hover:text-primaryText
-                                    "
-                            />
-                        </a>
+                            <ul
+                                className="mt-2 flex flex-wrap gap-2"
+                            >
+                                {project.skills.map((tech) => (
+                                    <li
+                                    key={tech.name}
+                                    className="pill-noClick"
+                                    >
+                                        {tech.name}
+                                    </li>
+                                ))}
+                            </ul>
+                        </m.div>
 
-                        {/* Live Website */}
-                        {project.liveLink && (
+                        {/* Button Links - last on small screens, under the intro on medium +
+                            GitHub is the main (solid) button since every project has one; the rest are outlined */}
+                        <m.div
+                            variants={item}
+                            initial="hidden"
+                            whileInView="show"
+                            viewport={{ once: true, amount: 0.2 }}
+                            className="
+                                w-full mt-3
+                                flex flex-col gap-3
+                                sm:flex-row sm:flex-wrap sm:justify-center
+                                md:[grid-area:links] md:self-start md:mt-0
+                                md:justify-start
+                            "
+                        >
+                            {/* GitHub - main */}
                             <a
-                                href={project.liveLink}
-                                aria-label={`View ${project.name} live`}
+                                href={project.link}
+                                aria-label={`View ${project.name} source code on GitHub (opens in new tab)`}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="
-                                    text-button-cont group
-                                "
+                                className="link-button link-button-primary group"
                             >
-                                <FontAwesomeIcon 
-                                    icon={faGlobe}
-                                    aria-hidden="true" 
-                                    className="text-button-icon 
-                                    md:group-hover:text-primaryText
-                                    "
-                                />
-
-                                <span className="
-                                    text-button 
-                                    md:group-hover:text-primaryText md:group-hover:font-bold
-                                    "
-                                >
-                                    Live Website
-                                </span>
-
                                 <FontAwesomeIcon
-                                    icon={faChevronRight}
+                                    icon={faGithub}
                                     aria-hidden="true"
-                                    className="text-button-arrow 
-                                        md:group-hover:text-primaryText
-                                    "
+                                    className="link-button-icon"
+                                />
+                                <span>View GitHub</span>
+                                <FontAwesomeIcon
+                                    icon={faArrowUpRightFromSquare}
+                                    aria-hidden="true"
+                                    className="link-button-arrow"
                                 />
                             </a>
-                        )}
 
-                    
-                        {/* Case Study */}
-                        {project.caseStudy && (
-                            <a
-                                href={project.caseStudy}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label={`View the case study on ${project.name}`}
-                                className="
-                                    text-button-cont group
-                                "
-                            >
-                                <FontAwesomeIcon 
-                                    icon={faFilePdf}
-                                    aria-hidden="true" 
-                                    className="text-button-icon 
-                                    md:group-hover:text-primaryText
-                                    "
-                                />
-
-                                <span className="
-                                    text-button 
-                                    md:group-hover:text-primaryText md:group-hover:font-bold
-                                    "
+                            {/* Live Website */}
+                            {project.liveLink && (
+                                <a
+                                    href={project.liveLink}
+                                    aria-label={`View ${project.name} live website (opens in new tab)`}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="link-button link-button-secondary group"
                                 >
-                                    Case Study
-                                </span>
+                                    <FontAwesomeIcon
+                                        icon={faGlobe}
+                                        aria-hidden="true"
+                                        className="link-button-icon"
+                                    />
+                                    <span>Live Website</span>
+                                    <FontAwesomeIcon
+                                        icon={faArrowUpRightFromSquare}
+                                        aria-hidden="true"
+                                        className="link-button-arrow"
+                                    />
+                                </a>
+                            )}
 
-                                <FontAwesomeIcon
-                                    icon={faAngleDown}
-                                    aria-hidden="true"
-                                    className="text-button-arrow 
-                                        md:group-hover:text-primaryText
-                                    "
-                                />
-                            </a>
-                        )}
-                    </m.div>
+                            {/* Case Study */}
+                            {project.caseStudy && (
+                                <a
+                                    href={project.caseStudy}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label={`View the ${project.name} case study PDF (opens in new tab)`}
+                                    className="link-button link-button-secondary group"
+                                >
+                                    <FontAwesomeIcon
+                                        icon={faFilePdf}
+                                        aria-hidden="true"
+                                        className="link-button-icon"
+                                    />
+                                    <span>Case Study</span>
+                                    <span aria-hidden="true" className="link-button-tag">
+                                        PDF
+                                    </span>
+                                </a>
+                            )}
+                        </m.div>
+                    </div>
                 </div>
 
             </div>

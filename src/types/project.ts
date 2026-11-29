@@ -12,7 +12,8 @@ export type Project = {
     name: string;
     type: string;
     detailShort: string;
-    detail: string;
+    /* One entry per paragraph */
+    detail: string[];
     skills: Tech[];
     achievements: Achievement[];
     video: string;
@@ -23,4 +24,6 @@ export type Project = {
     link: string;
     liveLink: string;
     caseStudy: string;
+    /* Shows the "In Progress" badge in the card header */
+    inProgress?: boolean;
 };
