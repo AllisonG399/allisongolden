@@ -71,7 +71,7 @@ export default function Video() {
     }, [variant]);
 
     return (
-        <div className="fixed inset-0 overflow-hidden bg-background">
+        <div className="fixed inset-x-0 top-0 h-lvh overflow-hidden bg-background">
 
             <div className="h-full w-full">
                 {variant && (

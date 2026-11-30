@@ -27,7 +27,9 @@ export default function Gradient() {
             aria-hidden="true"
             className="
                 fixed
-                inset-0
+                inset-x-0
+                top-0
+                h-lvh
                 z-[1]
                 pointer-events-none
                 overflow-hidden
