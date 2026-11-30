@@ -1,7 +1,9 @@
 "use client";
 
+/* Section links are plain <a> on purpose: they jump within the home page without
+   Next.js client navigation, which would leave the navbar's section tracker stale. */
+/* eslint-disable @next/next/no-html-link-for-pages */
 
-import Link from "next/link";
 import { useEffect, useState, useRef } from "react";
 import { navLinks } from "@/data/navigation";
 
@@ -134,7 +136,7 @@ export default function MobileNavbar() {
                 >
 
                     {/* Main Navigation Link - "Meet Allison" */}
-                    <Link
+                    <a
                         href="/#hero"
                         onClick={handleClick}
                         className="
@@ -154,7 +156,7 @@ export default function MobileNavbar() {
                                 ${clicked ? "w-full" : "w-0"}
                             `}
                         />
-                    </Link>
+                    </a>
 
                     {/* Hamburger Menu Button */}
                     <button className="
@@ -216,7 +218,7 @@ export default function MobileNavbar() {
 
                     {/* Navigation Links */}
                     {navLinks.map((link) => (
-                        <Link
+                        <a
                             key={link.href}
                             href={`/${link.href}`}
                             aria-current={
@@ -234,12 +236,12 @@ export default function MobileNavbar() {
                             `}
                         >
                             {link.label}
-                        </Link>
+                        </a>
                     ))}
 
                     {/* Call-to-Action Button - "Get in touch" */}
                     <div className="w-full mt-2">
-                        <Link
+                        <a
                             href="/#contact"
                             onClick={() => setIsMenuOpen(false)}
                             className="
@@ -254,7 +256,7 @@ export default function MobileNavbar() {
                             <span className="relative z-10">
                                 Get in touch
                             </span>
-                        </Link>
+                        </a>
                     </div>
                 </nav>
             </div>
