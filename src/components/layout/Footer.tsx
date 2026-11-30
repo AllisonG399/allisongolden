@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { TypeAnimation } from "react-type-animation";
+import PrivacyPolicy from "@/components/ui/PrivacyPolicy";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faGithub, faSquareLinkedin } from "@fortawesome/free-brands-svg-icons";
 import { faEnvelope, faFileArrowDown, faBars, faBookOpen, faLocationArrow, faCode, faLocationDot, faCalendarDays} from "@fortawesome/free-solid-svg-icons";
@@ -270,8 +271,9 @@ export default function Footer() {
                                     {/* Download Resume */}
                                     <a
                                         href="/documents/Golden_Allison_Resume.pdf"
-                                        download="Golden_Allison_Resume.pdf"
-                                        aria-label="Download PDF of Allison Golden's Resume"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        aria-label="View Allison Golden's Resume in a new tab"
                                         className="
                                             group
                                             transition-all duration-300 ease-in-out
@@ -746,6 +748,8 @@ export default function Footer() {
                         "
                     >
                        © 2026 Allison Golden. All rights reserved.
+                       <span aria-hidden="true" className="mx-2">·</span>
+                       <PrivacyPolicy />
                     </p>
 
                     <div 

@@ -475,7 +475,7 @@ export default function Education() {
                                                                 md:px-3
                                                                 ${isOpen 
                                                                     ? "max-h-[500px] shadow-2xl shadow-hover/60" 
-                                                                    : "h-[40px] md:h-[50px] md:hover:bg-hover/10 md:hover:border-hover/60" 
+                                                                    : "min-h-[40px] md:min-h-[50px] md:hover:bg-hover/10 md:hover:border-hover/60"
                                                                 }
                                                             `}
                                                         >
@@ -488,6 +488,7 @@ export default function Education() {
                                                                 id={`coursework-button-${index}`}
                                                                 aria-label={`${coursework.name}, ${coursework.courseList.length} courses, ${isOpen ? "Collapse" : "Expand"}`}
                                                                 className="
+                                                                    w-full text-left
                                                                     transition-transform duration-500 ease-in-out
                                                                 "
                                                             >
@@ -506,7 +507,7 @@ export default function Education() {
                                                                         height={28}
                                                                         sizes="(min-width: 768px) 28px, 20px"
                                                                         className="
-                                                                            h-5 w-5
+                                                                            h-5 w-5 shrink-0
                                                                             md:h-7 md:w-7
                                                                         "
                                                                     />
@@ -515,6 +516,7 @@ export default function Education() {
                                                                     <m.h5 
                                                                         variants={containerItem}
                                                                         className="
+                                                                            flex-1 min-w-0 text-left
                                                                             dropdown-section-header
                                                                             md:ps-3
                                                                         "
@@ -525,15 +527,16 @@ export default function Education() {
                                                                     {/* Right Side - Courses + Arrow */}
                                                                     <m.div 
                                                                         variants={container}
-                                                                        className="ms-auto flex items-center gap-1 md:gap-2"
+                                                                        className="ms-auto shrink-0 flex items-center gap-1 md:gap-2"
                                                                     >
 
                                                                         {/* Number of Courses */}
                                                                         <m.p 
                                                                             variants={containerItem}
                                                                             className="
+                                                                                whitespace-nowrap
                                                                                 font-body text-textMuted text-xs
-                                                                                md:text-sm 
+                                                                                md:text-sm
                                                                                 lg:text-base
                                                                             "
                                                                         >
@@ -1081,7 +1084,7 @@ export default function Education() {
                                                                 md:px-3
                                                                 ${isCodecademyOpen 
                                                                     ? "max-h-[500px] shadow-2xl shadow-hover/60" 
-                                                                    : "h-[40px] md:h-[50px] md:hover:bg-hover/10 md:hover:border-hover/60" 
+                                                                    : "min-h-[40px] md:min-h-[50px] md:hover:bg-hover/10 md:hover:border-hover/60"
                                                                 }
                                                             `}
                                                         >
@@ -1092,6 +1095,7 @@ export default function Education() {
                                                                 id={`cc-coursework-button-${index}`}
                                                                 aria-label={`${coursework.name}, ${coursework.concepts.length} topics, ${isCodecademyOpen ? "Collapse" : "Expand"}`}
                                                                 className="
+                                                                    w-full text-left
                                                                     transition-transform duration-300 ease-in-out
                                                                 "
                                                             >
@@ -1111,7 +1115,7 @@ export default function Education() {
                                                                         height={28}
                                                                         sizes="(min-width: 768px) 28px, 20px"
                                                                         className="
-                                                                            h-5 w-5
+                                                                            h-5 w-5 shrink-0
                                                                             md:h-7 md:w-7
                                                                         "
                                                                     />
@@ -1120,6 +1124,7 @@ export default function Education() {
                                                                     <m.h5 
                                                                         variants={containerItem}
                                                                         className="
+                                                                            flex-1 min-w-0 text-left
                                                                             dropdown-section-header
                                                                             md:ps-3
                                                                         "
@@ -1130,15 +1135,16 @@ export default function Education() {
                                                                     {/* Right Side - Courses + Arrow */}
                                                                     <m.div 
                                                                         variants={container}
-                                                                        className="ms-auto flex items-center gap-1 md:gap-2"
+                                                                        className="ms-auto shrink-0 flex items-center gap-1 md:gap-2"
                                                                     >
 
                                                                         {/* Number of Courses */}
                                                                         <m.p 
                                                                             variants={containerItem}
                                                                             className="
+                                                                                whitespace-nowrap
                                                                                 font-body text-textMuted text-xs
-                                                                                md:text-sm 
+                                                                                md:text-sm
                                                                                 lg:text-base
                                                                             "
                                                                         >
