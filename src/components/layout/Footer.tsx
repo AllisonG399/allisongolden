@@ -1,5 +1,7 @@
 "use client";
 
+
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { TypeAnimation } from "react-type-animation";
 import PrivacyPolicy from "@/components/ui/PrivacyPolicy";
@@ -384,8 +386,8 @@ export default function Footer() {
                             >
 
                                 {/* Home */}
-                                <a
-                                    href="#hero"
+                                <Link
+                                    href="/#hero"
                                     className="
                                         nav-links
                                     "
@@ -393,11 +395,11 @@ export default function Footer() {
                                     aria-label="Navigate to Home section"
                                 >
                                     Home
-                                </a>
+                                </Link>
 
                                 {/* Expertise */}
-                                <a
-                                    href="#expertise"
+                                <Link
+                                    href="/#expertise"
                                     className="
                                         nav-links
                                     "
@@ -405,11 +407,11 @@ export default function Footer() {
                                     aria-label="Navigate to Expertise section"
                                 >
                                     Expertise
-                                </a>
+                                </Link>
 
                                 {/* Projects */}
-                                <a
-                                    href="#projects"
+                                <Link
+                                    href="/#projects"
                                     className="
                                         nav-links
                                     "
@@ -417,11 +419,11 @@ export default function Footer() {
                                     aria-label="Navigate to Projects section"
                                 >
                                     Projects
-                                </a>
+                                </Link>
 
                                 {/* Education */}
-                                <a
-                                    href="#education"
+                                <Link
+                                    href="/#education"
                                     className="
                                         nav-links
                                     "
@@ -429,11 +431,11 @@ export default function Footer() {
                                     aria-label="Navigate to Education section"
                                 >
                                     Education
-                                </a>
+                                </Link>
 
                                 {/* Resume */}
-                                <a
-                                    href="#resume"
+                                <Link
+                                    href="/#resume"
                                     className="
                                         nav-links
                                     "
@@ -441,11 +443,11 @@ export default function Footer() {
                                     aria-label="Navigate to Resume section"
                                 >
                                     Resume
-                                </a>
+                                </Link>
 
                                 {/* Contact */}
-                                <a
-                                    href="#contact"
+                                <Link
+                                    href="/#contact"
                                     className="
                                         nav-links
                                     "
@@ -453,7 +455,7 @@ export default function Footer() {
                                     aria-label="Navigate to Contact section"
                                 >
                                     Contact
-                                </a>
+                                </Link>
 
                             </div>
                             
@@ -547,24 +549,24 @@ export default function Footer() {
                             >
 
                                 {/* BoothBuddy */}
-                                <a
-                                    href="#boothbuddy"
+                                <Link
+                                    href="/#boothbuddy"
                                     className="nav-links"
                                     aria-label="Navigate to project BoothBuddy"
                                 >
                                     BoothBuddy
-                                </a>
+                                </Link>
 
                                 {/* Love Story */}
-                                <a
-                                    href="#lovestory"
+                                <Link
+                                    href="/#lovestory"
                                     className="
                                         nav-links
                                     "
                                     aria-label="Navigate to project Love Story"
                                 >
                                     Love Story
-                                </a>
+                                </Link>
                             </div>
 
                         </div>

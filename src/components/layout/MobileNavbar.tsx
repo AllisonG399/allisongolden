@@ -1,5 +1,7 @@
 "use client";
 
+
+import Link from "next/link";
 import { useEffect, useState, useRef } from "react";
 import { navLinks } from "@/data/navigation";
 
@@ -132,8 +134,8 @@ export default function MobileNavbar() {
                 >
 
                     {/* Main Navigation Link - "Meet Allison" */}
-                    <a
-                        href="#hero"
+                    <Link
+                        href="/#hero"
                         onClick={handleClick}
                         className="
                             relative min-h-[48px] flex items-center
@@ -152,7 +154,7 @@ export default function MobileNavbar() {
                                 ${clicked ? "w-full" : "w-0"}
                             `}
                         />
-                    </a>
+                    </Link>
 
                     {/* Hamburger Menu Button */}
                     <button className="
@@ -214,9 +216,9 @@ export default function MobileNavbar() {
 
                     {/* Navigation Links */}
                     {navLinks.map((link) => (
-                        <a
+                        <Link
                             key={link.href}
-                            href={link.href}
+                            href={`/${link.href}`}
                             aria-current={
                                 activeSection === link.href.replace("#", "")
                                     ? "page"
@@ -232,13 +234,13 @@ export default function MobileNavbar() {
                             `}
                         >
                             {link.label}
-                        </a>
+                        </Link>
                     ))}
 
                     {/* Call-to-Action Button - "Get in touch" */}
                     <div className="w-full mt-2">
-                        <a
-                            href="#contact"
+                        <Link
+                            href="/#contact"
                             onClick={() => setIsMenuOpen(false)}
                             className="
                                 group relative block w-full text-center py-3 px-6 overflow-hidden
@@ -252,7 +254,7 @@ export default function MobileNavbar() {
                             <span className="relative z-10">
                                 Get in touch
                             </span>
-                        </a>
+                        </Link>
                     </div>
                 </nav>
             </div>
