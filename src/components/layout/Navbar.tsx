@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { navLinks } from "@/data/navigation";
 
@@ -87,10 +88,10 @@ export default function Navbar() {
             <div className="2xl:max-w-[80%] mx-auto px-4 sm:px-6 h-16 flex justify-between items-center relative z-50">
 
                 {/*Main Navigation Link - "Meet Allison" */}
-                <a className="
+                <Link className="
                     relative group min-h-[48px] flex items-center cursor-pointer
                     "
-                    href="#hero"
+                    href="/#hero"
                 >
                     <span className="
                         text-xl font-bold tracking-tight text-primaryText font-heading1
@@ -100,7 +101,7 @@ export default function Navbar() {
                         Meet Allison
                     </span>
                     <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-hover transition-all duration-300 group-hover:w-full"/>
-                </a>
+                </Link>
 
                 {/* Navigation Links Container */}
                 <div className="flex items-center gap-3">
@@ -110,9 +111,9 @@ export default function Navbar() {
 
                         {/* Navigation Links */}
                         {navLinks.map((link) => (
-                            <a
+                            <Link
                                 key={link.href}
-                                href={link.href}
+                                href={`/${link.href}`}
                                 className={`
                                     nav-pill
                                     ${activeSection === link.href.replace("#", "") 
@@ -127,12 +128,12 @@ export default function Navbar() {
                                 }
                             >
                                 <span className="relative z-10">{link.label}</span>
-                            </a>
+                            </Link>
                         ))}
                     </div>
 
                     {/* Call-to-Action Button - "Contact" */}
-                    <a className="
+                    <Link className="
                         group relative ml-1 inline-flex h-11 items-center justify-center overflow-hidden rounded-full px-6
                         cursor-pointer 
                         text-sm font-heading1 text-surface font-bold 
@@ -140,14 +141,14 @@ export default function Navbar() {
                         hover:scale-105 hover:-translate-y-0.5 hover:shadow-lg hover:text-primaryText
                         xl:text-base
                         " 
-                        href="#contact"
+                        href="/#contact"
                     >
                         <span className="absolute inset-0 bg-highlight rounded-full transition-all duration-300 group-hover:bg-hover/40"/>
                         <span className="shimmer"/>
                         <span className="relative z-10">
                             Contact
                         </span>
-                    </a>
+                    </Link>
                 </div>
             </div>
         </nav>
