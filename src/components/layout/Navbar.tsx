@@ -1,6 +1,9 @@
 "use client";
 
-import Link from "next/link";
+/* Section links are plain <a> on purpose: they jump within the home page without
+   Next.js client navigation, which would leave the navbar's section tracker stale. */
+/* eslint-disable @next/next/no-html-link-for-pages */
+
 import { useEffect, useState } from "react";
 import { navLinks } from "@/data/navigation";
 
@@ -32,7 +35,6 @@ export default function Navbar() {
 
         return () => window.removeEventListener("scroll", handleScroll);
     }, []);
-
 
     {/* State to track what section is active on the screen.
         The current section active on the screen is highlighted in the menu. */}    
@@ -88,7 +90,7 @@ export default function Navbar() {
             <div className="2xl:max-w-[80%] mx-auto px-4 sm:px-6 h-16 flex justify-between items-center relative z-50">
 
                 {/*Main Navigation Link - "Meet Allison" */}
-                <Link className="
+                <a className="
                     relative group min-h-[48px] flex items-center cursor-pointer
                     "
                     href="/#hero"
@@ -101,7 +103,7 @@ export default function Navbar() {
                         Meet Allison
                     </span>
                     <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-hover transition-all duration-300 group-hover:w-full"/>
-                </Link>
+                </a>
 
                 {/* Navigation Links Container */}
                 <div className="flex items-center gap-3">
@@ -111,7 +113,7 @@ export default function Navbar() {
 
                         {/* Navigation Links */}
                         {navLinks.map((link) => (
-                            <Link
+                            <a
                                 key={link.href}
                                 href={`/${link.href}`}
                                 className={`
@@ -128,12 +130,12 @@ export default function Navbar() {
                                 }
                             >
                                 <span className="relative z-10">{link.label}</span>
-                            </Link>
+                            </a>
                         ))}
                     </div>
 
                     {/* Call-to-Action Button - "Contact" */}
-                    <Link className="
+                    <a className="
                         group relative ml-1 inline-flex h-11 items-center justify-center overflow-hidden rounded-full px-6
                         cursor-pointer 
                         text-sm font-heading1 text-surface font-bold 
@@ -148,7 +150,7 @@ export default function Navbar() {
                         <span className="relative z-10">
                             Contact
                         </span>
-                    </Link>
+                    </a>
                 </div>
             </div>
         </nav>

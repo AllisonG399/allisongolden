@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faHouse } from "@fortawesome/free-solid-svg-icons";
 import GrowingPlant from "@/components/ui/GrowingPlant";
+
+/* Plain <a> links on purpose: a full page load lets the navbar's section
+   tracker start fresh on the home page. */
+/* eslint-disable @next/next/no-html-link-for-pages */
 
 export const metadata: Metadata = {
     // Next.js adds a noindex robots tag to 404 pages automatically
@@ -53,18 +56,18 @@ export default function NotFound() {
 
                     {/* Links */}
                     <div className="mt-8 flex flex-wrap justify-center gap-3 md:justify-start">
-                        <Link href="/" className="link-button link-button-primary">
+                        <a href="/" className="link-button link-button-primary">
                             <FontAwesomeIcon icon={faHouse} className="link-button-icon" aria-hidden="true" />
                             Back to Home
-                        </Link>
+                        </a>
 
-                        <Link href="/#projects" className="link-button link-button-secondary">
+                        <a href="/#projects" className="link-button link-button-secondary">
                             View Projects
-                        </Link>
+                        </a>
 
-                        <Link href="/#contact" className="link-button link-button-secondary">
+                        <a href="/#contact" className="link-button link-button-secondary">
                             Get in Touch
-                        </Link>
+                        </a>
                     </div>
                 </div>
 
