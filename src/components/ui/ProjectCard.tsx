@@ -74,130 +74,134 @@ export default function ProjectCard({
             `}
         >
 
-            {/* Button to open and close - indicator dot, name, project type, and down arrow */}
-            <m.button
-                variants={item}
-                initial="hidden"
-                whileInView="show"
-                viewport={{ once: true, amount: 0.2 }}
-                type="button"
-                onClick={() => handleToggle(project.id)}
-                aria-expanded={isOpen}
-                aria-controls={`${project.id}-content`}
-                aria-label={`${project.name} project details${project.inProgress ? ", in progress" : ""}`}
-                className="
-                    group w-full px-5 pt-5 pb-3 cursor-pointer
-                    block text-left
-                    md:hover:bg-hover/5
-                "
-            >
-
-                {/* In Progress - Small Screen ONLY, own row at the top right (above the down arrow) */}
-                {project.inProgress && (
-                    <div className="flex justify-end mb-2 md:hidden">
-                        <StatusBadge />
-                    </div>
-                )}
-
-                {/* Title row - title on the left, (badge +) down arrow always on the far right
-                    Small Screen: top-aligned so the arrow lines up with the project name */}
-                <div className="
-                    flex flex-row justify-between items-start gap-3
-                    md:items-center
+            {/* Button to open and close - indicator dot, name, project type, and down arrow.
+                The heading wraps the button (a heading inside a button loses its heading role).
+                The h3 has no styles of its own, so the button looks exactly as before. */}
+            <h3>
+                <m.button
+                    variants={item}
+                    initial="hidden"
+                    whileInView="show"
+                    viewport={{ once: true, amount: 0.2 }}
+                    type="button"
+                    onClick={() => handleToggle(project.id)}
+                    aria-expanded={isOpen}
+                    aria-controls={`${project.id}-content`}
+                    aria-label={`${project.name} project details${project.inProgress ? ", in progress" : ""}`}
+                    className="
+                        group w-full px-5 pt-5 pb-3 cursor-pointer
+                        block text-left
+                        md:hover:bg-hover/5
                     "
                 >
 
-                    {/* Indicator Dot and Title */}
-                    <div className="
-                        flex flex-row items-start gap-4 min-w-0
+                    {/* In Progress - Small Screen ONLY, own row at the top right (above the down arrow) */}
+                    {project.inProgress && (
+                        <span className="flex justify-end mb-2 md:hidden">
+                            <StatusBadge />
+                        </span>
+                    )}
+
+                    {/* Title row - title on the left, (badge +) down arrow always on the far right
+                        Small Screen: top-aligned so the arrow lines up with the project name */}
+                    <span className="
+                        flex flex-row justify-between items-start gap-3
                         md:items-center
                         "
                     >
-                        {/* Indicator Dot - lined up with the project name on small screens */}
-                        <div
-                            aria-hidden="true"
-                            className={`
-                                w-[15px] h-[15px] rounded-full shrink-0
-                                mt-1.5 md:mt-0
-                                transition-colors duration-300 ease-in-out
-                                md:group-hover:bg-highlight/100 
-                                xl:w-[20px] xl:h-[20px]
-                                ${isOpen 
-                                    ? "bg-highlight/100" 
-                                    : "bg-highlight/50"
-                                }
-                            `}
-                        />
 
-                        {/* Title - Small Screen: name with type below / Medium +: name ── type */}
-                        <div className="
-                            flex flex-col items-start min-w-0
-                            md:flex-row md:items-center md:gap-2
+                        {/* Indicator Dot and Title */}
+                        <span className="
+                            flex flex-row items-start gap-4 min-w-0
+                            md:items-center
                             "
                         >
-
-                            {/* Project Name - wraps on small screens instead of running under the arrow */}
-                            <h3 className="
-                                break-words
-                                card-header
-                                md:whitespace-nowrap md:flex-shrink-0
-                                "
-                            >
-                                {project.name}
-                            </h3>
-
-                            {/* Dash between name and type - Medium + ONLY */}
-                            <div aria-hidden="true" className="hidden h-0.5 w-5 bg-accent/50 rounded-full flex-shrink-0 md:block"/>
-
-                            {/* Project Type */}
-                            <p className="
-                                font-body uppercase text-textMuted text-xs 
-                                md:text-base 
-                                lg:text-lg
-                                "
-                            >
-                                {project.type}
-                            </p>
-                        </div>
-                    </div>
-
-                    {/* In Progress (Medium + ONLY) and Down Arrow */}
-                    <div className="flex flex-row items-center gap-4 shrink-0 lg:gap-6">
-
-                        {project.inProgress && (
-                            <StatusBadge className="hidden md:inline-flex" />
-                        )}
-
-                        {/* Down Arrow*/}
-                        <svg
-                            aria-hidden="true"
-                            className={`
-                                w-5 h-5 shrink-0
-                                mt-1 md:mt-0
-                                text-highlight
-                                transition-transform duration-300 
-                                md:w-7 md:h-7 
-                                lg:w-8 lg:h-8
-                                ${isOpen 
-                                    ? "rotate-180" 
-                                    : ""
-                                }
-                            `}
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                        >
-                            <path
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                strokeWidth={2}
-                                d="M19 9l-7 7-7-7"
+                            {/* Indicator Dot - lined up with the project name on small screens */}
+                            <span
+                                aria-hidden="true"
+                                className={`
+                                    w-[15px] h-[15px] rounded-full shrink-0
+                                    mt-1.5 md:mt-0
+                                    transition-colors duration-300 ease-in-out
+                                    md:group-hover:bg-highlight/100 
+                                    xl:w-[20px] xl:h-[20px]
+                                    ${isOpen 
+                                        ? "bg-highlight/100" 
+                                        : "bg-highlight/50"
+                                    }
+                                `}
                             />
-                        </svg>
-                    </div>
-                </div>
 
-            </m.button>
+                            {/* Title - Small Screen: name with type below / Medium +: name ── type */}
+                            <span className="
+                                flex flex-col items-start min-w-0
+                                md:flex-row md:items-center md:gap-2
+                                "
+                            >
+
+                                {/* Project Name - wraps on small screens instead of running under the arrow */}
+                                <span className="
+                                    block break-words
+                                    card-header
+                                    md:whitespace-nowrap md:flex-shrink-0
+                                    "
+                                >
+                                    {project.name}
+                                </span>
+
+                                {/* Dash between name and type - Medium + ONLY */}
+                                <span aria-hidden="true" className="hidden h-0.5 w-5 bg-accent/50 rounded-full flex-shrink-0 md:block"/>
+
+                                {/* Project Type */}
+                                <span className="
+                                    block font-body uppercase text-textMuted text-xs 
+                                    md:text-base 
+                                    lg:text-lg
+                                    "
+                                >
+                                    {project.type}
+                                </span>
+                            </span>
+                        </span>
+
+                        {/* In Progress (Medium + ONLY) and Down Arrow */}
+                        <span className="flex flex-row items-center gap-4 shrink-0 lg:gap-6">
+
+                            {project.inProgress && (
+                                <StatusBadge className="hidden md:inline-flex" />
+                            )}
+
+                            {/* Down Arrow*/}
+                            <svg
+                                aria-hidden="true"
+                                className={`
+                                    w-5 h-5 shrink-0
+                                    mt-1 md:mt-0
+                                    text-highlight
+                                    transition-transform duration-300 
+                                    md:w-7 md:h-7 
+                                    lg:w-8 lg:h-8
+                                    ${isOpen 
+                                        ? "rotate-180" 
+                                        : ""
+                                    }
+                                `}
+                                fill="none"
+                                viewBox="0 0 24 24"
+                                stroke="currentColor"
+                            >
+                                <path
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    strokeWidth={2}
+                                    d="M19 9l-7 7-7-7"
+                                />
+                            </svg>
+                        </span>
+                    </span>
+
+                </m.button>
+            </h3>
 
             {/* Project Card Front Information - Short Purpose, 3+ Tech Skill, and Photo (medium +) */}    
             <div 
@@ -436,7 +440,7 @@ export default function ProjectCard({
                                     e.stopPropagation();
                                     setActiveVideo(project.video);
                                 }}
-                                aria-label={`Play ${project.name} demo video`}
+                                aria-label={`Watch Demo: ${project.name}`}
                                 className={`
                                     group relative overflow-hidden cursor-pointer
                                     flex items-center justify-center
@@ -583,7 +587,7 @@ export default function ProjectCard({
                             {/* GitHub - main */}
                             <a
                                 href={project.link}
-                                aria-label={`View ${project.name} source code on GitHub (opens in new tab)`}
+                                aria-label={`View GitHub: ${project.name} source code (opens in new tab)`}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="link-button link-button-primary group"
@@ -605,7 +609,7 @@ export default function ProjectCard({
                             {project.liveLink && (
                                 <a
                                     href={project.liveLink}
-                                    aria-label={`View ${project.name} live website (opens in new tab)`}
+                                    aria-label={`Live Website: ${project.name} (opens in new tab)`}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="link-button link-button-secondary group"
@@ -630,7 +634,7 @@ export default function ProjectCard({
                                     href={project.caseStudy}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    aria-label={`View the ${project.name} case study PDF (opens in new tab)`}
+                                    aria-label={`Case Study: ${project.name} PDF (opens in new tab)`}
                                     className="link-button link-button-secondary group"
                                 >
                                     <FontAwesomeIcon

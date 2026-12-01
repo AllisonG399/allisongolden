@@ -3,8 +3,14 @@
 @tailwind utilities;
 
 html {
-  scroll-behavior: smooth;
   scroll-padding-top: 80px;
+}
+
+/* Smooth in-page scrolling only for people who haven't asked for reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 
@@ -269,14 +275,17 @@ body {
     md:text-base;
   }
 
+  /* Form field box. The input inside has no outline of its own,
+     so the box shows a highlight ring while the field has focus. */
   .contact-input-container {
       @apply flex items-center
       rounded-2xl
-      border border-border/20
+      border border-fieldBorder
       bg-highlight/5
       px-3 py-3
       transition-all duration-300
-      focus-within:border-hover
+      focus-within:border-highlight
+      focus-within:ring-2 focus-within:ring-highlight
       focus-within:bg-hover/5
       focus-within:shadow-lg
       focus-within:shadow-accent/10;
@@ -475,6 +484,35 @@ body {
   }
 }
 
+/* Looping animations, named so the reduced-motion rules at the end of this file can stop them */
+
+/* Shine that slides along the animated dividers */
+.divider-slide {
+  animation: dividerSlide 2.5s ease-in-out infinite alternate;
+}
+
+@media (min-width: 768px) {
+  .divider-slide {
+    animation-duration: 4s;
+  }
+}
+
+/* "In Progress" loader ring */
+.spin-slow {
+  animation: spin 2s linear infinite;
+}
+
+/* Education timeline dots */
+.pulse-glow {
+  animation: pulseGlow 3s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 /* Scroll Bar - Used in: Education */
 .custom-scrollbar::-webkit-scrollbar {
   width: 8px;
@@ -563,4 +601,54 @@ body {
   .plant-leaf, .plant-bloom { animation: none; transform: none; }
   .plant-sway { animation: none; }
   .plant-drop { animation: none; }
+}
+
+/* Reduced motion: looping animations play for about 5 seconds, then hold still.
+   Each iteration count is (about 5s) / (one loop's duration).
+   The typing text and background video are stopped in JavaScript (TypingText.tsx, Video.tsx). */
+@media (prefers-reduced-motion: reduce) {
+  /* Hero skills marquee: 25s loop -> 5s */
+  .marquee {
+    animation-iteration-count: 0.2;
+    animation-fill-mode: forwards;
+  }
+
+  /* Button shimmers: end with the shine off the button (3s x 2, 6s x 1) */
+  .shimmer {
+    animation-iteration-count: 2;
+  }
+
+  .wideShimmer {
+    animation-iteration-count: 1;
+  }
+
+  /* Hero scroll-hint dots: 2s x 2.5 -> 5s, ending fully visible */
+  .opacity-flow {
+    animation-iteration-count: 2.5;
+    animation-fill-mode: forwards;
+  }
+
+  /* Loader rings: 2s x 2.5 -> 5s */
+  .spin-slow {
+    animation-iteration-count: 2.5;
+    animation-fill-mode: forwards;
+  }
+
+  /* Timeline dots: 3s x 2 -> 6s, ending on the resting glow */
+  .pulse-glow {
+    animation-iteration-count: 2;
+  }
+
+  /* Divider shine: 2.5s x 2 -> 5s on small screens */
+  .divider-slide {
+    animation-iteration-count: 2;
+    animation-fill-mode: forwards;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) and (min-width: 768px) {
+  /* Divider shine: 4s x 1.25 -> 5s on medium screens and up */
+  .divider-slide {
+    animation-iteration-count: 1.25;
+  }
 }

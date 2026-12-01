@@ -1,5 +1,6 @@
 "use client";
-import { TypeAnimation } from "react-type-animation";
+import { useId, useState } from "react";
+import TypingText from "@/components/ui/TypingText";
 import Image from "next/image";
 import TapHint from "@/components/ui/TapHint";
 import { techStack } from "@/data/techStack";
@@ -12,7 +13,60 @@ import { faFileArrowDown } from "@fortawesome/free-solid-svg-icons";
 {/* Skills list doubled so the marquee loops seamlessly */}
 const loopSkills = [...techStack, ...techStack];
 
+{/* The three overlapping "About" cards.
+    closedOffset: how far each card sits down (partly hidden) on medium screens and up,
+    plus the hover/focus rise. openOffset: the raised position once tapped open. */}
+const heroCards = [
+    {
+        title: "Development Focus",
+        description: [
+            "Full-stack application development with React, Next.js, Kotlin, Java, and database-driven systems.",
+        ],
+        layout: "items-start pl-2 pr-4 -rotate-3 translate-y-2",
+        textAlign: "text-left",
+        zIndex: "z-10",
+        closedOffset: "md:translate-y-1/2 md:hover:translate-y-2 md:has-[:focus-visible]:translate-y-2",
+        openOffset: "md:translate-y-2",
+    },
+    {
+        title: "Education",
+        description: [
+            "Pennsylvania State University",
+            "Information Sciences and Technology (Application Developement)",
+            "GPA: 3.84",
+        ],
+        layout: "items-center -mx-2 pl-1 pr-1 translate-y-1 md:-mx-6",
+        textAlign: "text-center",
+        zIndex: "z-20",
+        closedOffset: "md:translate-y-1/4 md:hover:translate-y-1 md:has-[:focus-visible]:translate-y-1",
+        openOffset: "md:translate-y-1",
+    },
+    {
+        title: "Projects",
+        description: [
+            "Built 3+ applications, including BoothBuddy — a business management system for inventory, sales, and financial tracking.",
+        ],
+        layout: "items-end pl-4 pr-2 rotate-3 translate-y-2",
+        textAlign: "text-right",
+        zIndex: "z-10",
+        closedOffset: "md:translate-y-1/2 md:hover:translate-y-2 md:has-[:focus-visible]:translate-y-2",
+        openOffset: "md:translate-y-2",
+    },
+];
+
+{/* Same raised glow the cards get on hover (.card-container:hover in globals.css),
+    reused for keyboard focus and for a card that has been tapped open.
+    The outline is a ring (not a border) so it doesn't change the card's size and re-wrap the text. */}
+const raisedCardStyle = {
+    focus: "has-[:focus-visible]:shadow-[0_-5px_35px_0] has-[:focus-visible]:shadow-hover/80",
+    open: "shadow-[0_-5px_35px_0] shadow-hover/80 ring-1 ring-hover/50",
+};
+
 export default function Hero() {
+
+    {/* Which About card is tapped open (null = none) */}
+    const [openCard, setOpenCard] = useState<number | null>(null);
+    const cardIdPrefix = useId();
 
     {/* Motion for framer-motion */}
     const mediaContainer = {
@@ -121,7 +175,7 @@ export default function Hero() {
                                 a Web Developer, Android Developer, and Software Engineer
                             </span>
 
-                            <h1 className="
+                            <p className="
                                 text-2xl font-bold text-primaryText font-heading1
                                 sm:text-3xl
                                 lg:text-4xl
@@ -129,16 +183,8 @@ export default function Hero() {
                                 "
                                 aria-hidden="true"
                             >
-                                <TypeAnimation
-                                    sequence={[
-                                    "a Web Developer.", 2000,
-                                    "an Android Developer.", 2000,
-                                    "a Software Engineer.", 2000,
-                                    ]}
-                                    speed={50}
-                                    repeat={Infinity}
-                                />
-                            </h1>
+                                <TypingText phrases={["a Web Developer.", "an Android Developer.", "a Software Engineer."]} />
+                            </p>
                         </div>
                     </div>
 
@@ -242,7 +288,7 @@ export default function Hero() {
                                         className="
                                             px-4 py-2 
                                             text-3xl text-highlight 
-                                            [@media(hover:hover)]:hover:text-hover
+                                            [@media(hover:hover)]:hover:text-cardDark
                                             [@media(hover:hover)]:hover:scale-125
                                             transition-all duration-300
                                             xl:text-4xl
@@ -263,7 +309,7 @@ export default function Hero() {
                                         className="
                                             px-4 py-2 
                                             text-3xl text-highlight 
-                                            [@media(hover:hover)]:hover:text-hover
+                                            [@media(hover:hover)]:hover:text-cardDark
                                             [@media(hover:hover)]:hover:scale-125
                                             transition-all duration-300
                                             xl:text-4xl
@@ -284,7 +330,7 @@ export default function Hero() {
                                         className="
                                             px-4 py-2 
                                             text-3xl text-highlight 
-                                            [@media(hover:hover)]:hover:text-hover
+                                            [@media(hover:hover)]:hover:text-cardDark
                                             [@media(hover:hover)]:hover:scale-125
                                             transition-all duration-300
                                             xl:text-4xl
@@ -302,7 +348,7 @@ export default function Hero() {
                             variants={bottomContainer}
                             className="
                                 animate-fade-in motion-reduce:animate-none
-                                relative flex flex-col w-full mt-10 overflow-hidden
+                                relative flex flex-col w-full min-w-0 mt-10 overflow-hidden overflow-clip
                                 rounded-2xl bg-surface
                                 border border-border/30
                                 md:mt-0
@@ -310,139 +356,119 @@ export default function Hero() {
                             "
                         >
 
-                            {/* Column 2 - Row 1 - Main 3 Card Container */}
+                            {/* Column 2 - Row 1 - Main 3 Card Container
+                                overflow-clip (with overflow-hidden as a fallback for older browsers) clips the
+                                cards without making this box scrollable. With overflow-hidden alone, focusing a
+                                card (tap or Tab) made the browser scroll this box, lifting every card up and
+                                leaving a gap above the skills strip. The column wrapper above does the same. */}
                             <m.div 
                                 variants={iconItem}
-                                className=" flex flex-col group overflow-hidden"
+                                className=" flex flex-col min-w-0 min-h-0 group overflow-hidden overflow-clip"
                             >
 
                                 {/* Hover to Read More */}
-                                <div className="
-                                    w-full py-4 
+                                <div className={`
+                                    w-full py-4
                                     justify-center items-center
-                                    group-hover:opacity-0 
+                                    group-hover:opacity-0 group-focus-within:opacity-0
                                     transition-opacity duration-300 ease-in-out
                                     hidden
                                     md:flex
-                                    "
+                                    ${openCard !== null ? "opacity-0" : ""}
+                                    `}
                                 >
 
                                     <div className="
-                                        relative inline-flex items-center 
-                                        px-4 py-2 rounded-full 
+                                        relative inline-flex items-center
+                                        px-4 py-2 rounded-full
                                         bg-hover/40 shadow-highlightGlow
                                         "
                                     >
                                         <span className="text-center font-semibold text-sm font-heading1 text-primaryText">
-                                            Hover to read more
+                                            Hover or select a card to read more
                                         </span>
                                     </div>
                                 </div>
 
-                                {/* Cards Container */}
+                                {/* Cards Container
+                                    Each card is a button: it rises on hover, on keyboard focus,
+                                    and toggles open on tap/click (one card open at a time). */}
                                 <div className="
-                                    flex justify-center overflow-visible 
+                                    flex justify-center overflow-visible
                                     pt-4 pl-2 pr-2
                                     md:max-h-[180px] md:pt-0
                                     lg:min-h-[200px] lg:pt-0
                                     "
                                 >
+                                    {heroCards.map((card, index) => {
+                                        const isOpen = openCard === index;
+                                        const titleId = `${cardIdPrefix}-title-${index}`;
+                                        const descriptionId = `${cardIdPrefix}-description-${index}`;
 
-                                    {/* Card 1 */}
-                                    <div className="
-                                        card-container cursor-pointer
-                                        items-start z-10 pl-2 pr-4 
-                                        transform -rotate-3 translate-y-2 
-                                        md:translate-y-1/2 md:hover:translate-y-2 md:transition-transform md:duration-500 md:ease-in-out
-                                        "
-                                    >
+                                        {/* The card stays a plain div so it sizes exactly like the original design
+                                            in every browser (Safari doesn't stretch <button> flex items the same way).
+                                            A transparent button covers the whole card for tap/click and keyboard focus. */}
+                                        return (
+                                            <div
+                                                key={card.title}
+                                                className={`
+                                                    card-container relative cursor-pointer
+                                                    transform
+                                                    md:transition-transform md:duration-500 md:ease-in-out
+                                                    has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-highlight
+                                                    has-[:focus-visible]:z-30 ${raisedCardStyle.focus}
+                                                    ${card.layout}
+                                                    ${isOpen
+                                                        ? `z-30 ${card.openOffset} ${raisedCardStyle.open}`
+                                                        : `${card.zIndex} ${card.closedOffset}`
+                                                    }
+                                                `}
+                                            >
 
-                                        {/* Title */}
-                                        <p className="
-                                            text-left text-sm font-heading2 font-semibold text-primaryText
-                                            md:text-base
-                                            xl:text-lg
-                                            "
-                                        >
-                                            Development Focus 
-                                        </p>
+                                                {/* Title */}
+                                                <p
+                                                    id={titleId}
+                                                    className={`
+                                                        text-sm font-heading2 font-semibold text-primaryText
+                                                        md:text-base
+                                                        xl:text-lg
+                                                        ${card.textAlign}
+                                                    `}
+                                                >
+                                                    {card.title}
+                                                </p>
 
-                                        {/* Description */}
-                                        <p className="
-                                            pt-2 pb-[5px]
-                                            text-left text-xs/3 font-body text-textMuted
-                                            md:text-xs
-                                            lg:text-sm
-                                            "
-                                        >
-                                            Full-stack application development with React, Next.js, Kotlin, Java, and database-driven systems.
-                                        </p>
-                                    </div>
+                                                {/* Description */}
+                                                <p
+                                                    id={descriptionId}
+                                                    className={`
+                                                        pt-2 pb-[5px]
+                                                        text-xs/3 font-body text-textMuted
+                                                        md:text-xs
+                                                        lg:text-sm
+                                                        ${card.textAlign}
+                                                    `}
+                                                >
+                                                    {card.description.map((line, lineIndex) => (
+                                                        <span key={lineIndex}>
+                                                            {lineIndex > 0 && <br/>}
+                                                            {line}
+                                                        </span>
+                                                    ))}
+                                                </p>
 
-                                    {/* Card 2 */}
-                                    <div className="
-                                        cursor-pointer card-container 
-                                        items-center z-20 -mx-2 pl-1 pr-1 
-                                        transform translate-y-1
-                                        md:-mx-6
-                                        md:translate-y-1/4 md:hover:translate-y-1 md:transition-transform md:duration-500 md:ease-in-out
-                                        "
-                                    >
-
-                                        {/* Title */}
-                                        <p className="
-                                            text-center text-sm font-heading2 font-semibold text-primaryText
-                                            md:text-base
-                                            xl:text-lg
-                                            "
-                                        >
-                                            Education
-                                        </p>
-
-                                        {/* Description */}
-                                        <p className="
-                                            pb-[5px] pt-2
-                                            text-center text-xs/3 font-body text-textMuted
-                                            md:text-xs
-                                            lg:text-sm
-                                            "
-                                        >
-                                            Pennsylvania State University <br/> 
-                                            Information Sciences and Technology (Application Developement) <br/>
-                                            GPA: 3.84
-                                        </p>
-                                    </div>
-
-                                    {/* Card 3 */}
-                                    <div className="
-                                        cursor-pointer card-container 
-                                        items-end z-10 pl-4 pr-2 
-                                        transform rotate-3 translate-y-2 
-                                        md:translate-y-1/2 md:hover:translate-y-2 md:transition-transform md:duration-500 md:ease-in-out
-                                        "
-                                    >
-
-                                        {/* Title */}
-                                        <p className="
-                                            text-right text-sm font-heading2 font-semibold text-primaryText
-                                            md:text-base
-                                            xl:text-lg
-                                            "
-                                        >
-                                            Projects
-                                        </p>
-
-                                        {/* Description */}
-                                        <p className="
-                                            pb-[5px] pt-2
-                                            text-right text-xs/3 font-body text-textMuted
-                                            md:text-xs
-                                            lg:text-sm
-                                            "
-                                        >
-                                            Built 3+ applications, including BoothBuddy — a business management system for inventory, sales, and financial tracking.
-                                        </p>
-                                    </div>
+                                                {/* Toggle - covers the whole card */}
+                                                <button
+                                                    type="button"
+                                                    onClick={() => setOpenCard(isOpen ? null : index)}
+                                                    aria-expanded={isOpen}
+                                                    aria-labelledby={titleId}
+                                                    aria-describedby={descriptionId}
+                                                    className="absolute inset-0 rounded-t-xl cursor-pointer focus:outline-none"
+                                                />
+                                            </div>
+                                        );
+                                    })}
                                 </div>
                             </m.div>
 

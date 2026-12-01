@@ -5,7 +5,7 @@
 /* eslint-disable @next/next/no-html-link-for-pages */
 
 import { useEffect, useState } from "react";
-import { TypeAnimation } from "react-type-animation";
+import TypingText from "@/components/ui/TypingText";
 import PrivacyPolicy from "@/components/ui/PrivacyPolicy";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faGithub, faSquareLinkedin } from "@fortawesome/free-brands-svg-icons";
@@ -88,29 +88,21 @@ export default function Footer() {
                                         md:hidden lg:flex
                                         "
                                     >
-                                        <h1 className="
+                                        <p className="
                                             text-accent text-xs font-heading1 font-semibold uppercase
                                             md:text-sm
                                             "
                                         >
                                             Aspiring
-                                        </h1>
+                                        </p>
 
-                                        <h1 className="
+                                        <p className="
                                             text-accent text-xs font-heading1 font-semibold uppercase
                                             md:text-sm
                                             "
                                         >
-                                            <TypeAnimation
-                                                sequence={[
-                                                "Web Developer.", 2000,
-                                                "Android Developer.", 2000,
-                                                "Software Engineer.", 2000,
-                                                ]}
-                                                speed={50}
-                                                repeat={Infinity}
-                                            />
-                                        </h1>
+                                            <TypingText phrases={["Web Developer.", "Android Developer.", "Software Engineer."]} />
+                                        </p>
                                     </div>
                                 </div>
                             </div>
@@ -122,31 +114,23 @@ export default function Footer() {
                                 lg:hidden
                                 "
                             >
-                                <h1 
+                                <p 
                                     className="
                                         text-accent text-sm font-heading1 font-semibold uppercase
                                     "
                                     aria-hidden="true"
                                 >
                                     Aspiring
-                                </h1>
+                                </p>
 
-                                <h1 
+                                <p 
                                     className="
                                         text-accent text-sm font-heading1 font-semibold uppercase
                                     "
                                     aria-hidden="true"
                                 >
-                                    <TypeAnimation
-                                        sequence={[
-                                        "Web Developer.", 2000,
-                                        "Android Developer.", 2000,
-                                        "Software Engineer.", 2000,
-                                        ]}
-                                        speed={50}
-                                        repeat={Infinity}
-                                    />
-                                </h1>
+                                    <TypingText phrases={["Web Developer.", "Android Developer.", "Software Engineer."]} />
+                                </p>
 
                                 <span className="sr-only">
                                     Aspiring Web Developer, Android Developer, and Software Engineer.
@@ -177,8 +161,7 @@ export default function Footer() {
                                         via-accent/40
                                         to-transparent
                                         blur-[1px]
-                                        animate-[dividerSlide_2.5s_ease-in-out_infinite_alternate]
-                                        md:animate-[dividerSlide_4s_ease-in-out_infinite_alternate]
+                                        divider-slide
                                     "
                                 />
 
@@ -224,7 +207,7 @@ export default function Footer() {
                                             aria-hidden="true"
                                             className="
                                                 text-2xl text-highlight
-                                                md:group-hover:text-hover/40
+                                                md:group-hover:text-cardDark
                                                 transition-all duration-300 ease-in-out
                                             "
                                         />
@@ -246,7 +229,7 @@ export default function Footer() {
                                             aria-hidden="true"
                                             className="
                                                 text-2xl text-highlight
-                                                md:group-hover:text-hover/40
+                                                md:group-hover:text-cardDark
                                                 transition-all duration-300 ease-in-out
                                             "
                                         />
@@ -266,7 +249,7 @@ export default function Footer() {
                                             aria-hidden="true"
                                             className="
                                                 text-2xl text-highlight
-                                                md:group-hover:text-hover/40
+                                                md:group-hover:text-cardDark
                                                 transition-all duration-300 ease-in-out
                                             "
                                         />
@@ -288,7 +271,7 @@ export default function Footer() {
                                             aria-hidden="true"
                                             className="
                                                 text-2xl text-highlight
-                                                md:group-hover:text-hover/40
+                                                md:group-hover:text-cardDark
                                                 transition-all duration-300 ease-in-out
                                             "
                                         />
@@ -308,66 +291,72 @@ export default function Footer() {
                             md:mt-0 md:px-0
                             "
                         >
-                            <button
-                                onClick={() => setIsNavOpen(!isNavOpen)}
-                                className="
-                                    w-full
-                                    md:pointer-events-none
-                                "
-                                aria-controls="footer-navigation"
-                                id="footer-navigation-button"
-                            >
-
-                                <div className="
-                                        flex flex-row items-center justify-between
+                            {/* Small screens: a toggle button inside the heading.
+                                Medium +: the section is always open, so it's a plain heading (no button to tab to). */}
+                            <h2 id="footer-navigation-heading">
+                                <button
+                                    type="button"
+                                    onClick={() => setIsNavOpen(!isNavOpen)}
+                                    className="
                                         w-full
+                                        md:hidden
                                     "
+                                    aria-expanded={isNavOpen}
+                                    aria-controls="footer-navigation"
                                 >
 
-                                    {/* Start of Container */}
-                                    <div className="
-                                            flex gap-3 justify-start items-center
+                                    <span className="
+                                            flex flex-row items-center justify-between
+                                            w-full
                                         "
                                     >
-                                        {/* Image */}
-                                        <FontAwesomeIcon
-                                            icon={faBars}
-                                            className="
-                                                text-base text-highlight
-                                                md:text-lg md:hidden
-                                            "
-                                            aria-hidden="true"
-                                        />
 
-                                        {/* Header */}
-                                        <h2 className="
-                                                nav-headers
+                                        {/* Start of Container */}
+                                        <span className="
+                                                flex gap-3 justify-start items-center
                                             "
                                         >
-                                            Navigation
-                                        </h2>
-                                    </div>
+                                            {/* Image */}
+                                            <FontAwesomeIcon
+                                                icon={faBars}
+                                                className="
+                                                    text-base text-highlight
+                                                    md:text-lg md:hidden
+                                                "
+                                                aria-hidden="true"
+                                            />
 
-                                    {/* Down Arrow */}
-                                    <svg
-                                        className={`w-5 h-5 text-highlight transition-transform duration-300
-                                            md:hidden
-                                            ${isNavOpen ? "rotate-180" : ""
-                                        }`}
-                                        fill="none"
-                                        viewBox="0 0 24 24"
-                                        stroke="currentColor"
-                                        aria-hidden="true"
-                                    >
-                                        <path
-                                            strokeLinecap="round"
-                                            strokeLinejoin="round"
-                                            strokeWidth={2}
-                                            d="M19 9l-7 7-7-7"
-                                        />
-                                    </svg>
-                                </div>
-                            </button>
+                                            {/* Header */}
+                                            <span className="nav-headers">
+                                                Navigation
+                                            </span>
+                                        </span>
+
+                                        {/* Down Arrow */}
+                                        <svg
+                                            className={`w-5 h-5 text-highlight transition-transform duration-300
+                                                md:hidden
+                                                ${isNavOpen ? "rotate-180" : ""
+                                            }`}
+                                            fill="none"
+                                            viewBox="0 0 24 24"
+                                            stroke="currentColor"
+                                            aria-hidden="true"
+                                        >
+                                            <path
+                                                strokeLinecap="round"
+                                                strokeLinejoin="round"
+                                                strokeWidth={2}
+                                                d="M19 9l-7 7-7-7"
+                                            />
+                                        </svg>
+                                    </span>
+                                </button>
+
+                                <span className="hidden md:block nav-headers">
+                                    Navigation
+                                </span>
+                            </h2>
 
                             {/* Divider Line */}
                             <div className="h-[0.5px] w-full bg-accent/20 rounded-full mt-2 md:hidden" aria-hidden="true"/>
@@ -383,7 +372,7 @@ export default function Footer() {
                                 `}
                                 id="footer-navigation"
                                 role="region"
-                                aria-labelledby="footer-navigation-button"
+                                aria-labelledby="footer-navigation-heading"
                                 inert={!isNavOpen && !isDesktop}
                             >
 
@@ -472,65 +461,71 @@ export default function Footer() {
                             md:mt-0 md:px-0
                             "
                         >
-                            <button
-                                onClick={() => setIsProjectsOpen(!isProjectsOpen)}
-                                className="
-                                    w-full
-                                    md:pointer-events-none
-                                "
-                                aria-controls="footer-projects"
-                                id="footer-projects-button"
-                            >
-                                <div className="
-                                        flex flex-row items-center justify-between
+                            {/* Small screens: a toggle button inside the heading.
+                                Medium +: the section is always open, so it's a plain heading (no button to tab to). */}
+                            <h2 id="footer-projects-heading">
+                                <button
+                                    type="button"
+                                    onClick={() => setIsProjectsOpen(!isProjectsOpen)}
+                                    className="
                                         w-full
+                                        md:hidden
                                     "
+                                    aria-expanded={isProjectsOpen}
+                                    aria-controls="footer-projects"
                                 >
-
-                                    {/* Start of Container */}
-                                    <div className="
-                                            flex gap-3 justify-start items-center
+                                    <span className="
+                                            flex flex-row items-center justify-between
+                                            w-full
                                         "
                                     >
-                                        {/* Image */}
-                                        <FontAwesomeIcon
-                                            icon={faBookOpen}
-                                            className="
-                                                text-base text-highlight
-                                                md:text-lg md:hidden
-                                            "
-                                            aria-hidden="true"
-                                        />
 
-                                        {/* Header */}
-                                        <h2 className="
-                                                nav-headers
+                                        {/* Start of Container */}
+                                        <span className="
+                                                flex gap-3 justify-start items-center
                                             "
                                         >
-                                            Projects
-                                        </h2>
-                                    </div>
+                                            {/* Image */}
+                                            <FontAwesomeIcon
+                                                icon={faBookOpen}
+                                                className="
+                                                    text-base text-highlight
+                                                    md:text-lg md:hidden
+                                                "
+                                                aria-hidden="true"
+                                            />
 
-                                    {/* Down Arrow */}
-                                    <svg
-                                        className={`w-5 h-5 text-highlight transition-transform duration-300
-                                            md:hidden
-                                            ${isProjectsOpen ? "rotate-180" : ""
-                                        }`}
-                                        fill="none"
-                                        viewBox="0 0 24 24"
-                                        stroke="currentColor"
-                                        aria-hidden="true"
-                                    >
-                                        <path
-                                            strokeLinecap="round"
-                                            strokeLinejoin="round"
-                                            strokeWidth={2}
-                                            d="M19 9l-7 7-7-7"
-                                        />
-                                    </svg>
-                                </div>
-                            </button>
+                                            {/* Header */}
+                                            <span className="nav-headers">
+                                                Projects
+                                            </span>
+                                        </span>
+
+                                        {/* Down Arrow */}
+                                        <svg
+                                            className={`w-5 h-5 text-highlight transition-transform duration-300
+                                                md:hidden
+                                                ${isProjectsOpen ? "rotate-180" : ""
+                                            }`}
+                                            fill="none"
+                                            viewBox="0 0 24 24"
+                                            stroke="currentColor"
+                                            aria-hidden="true"
+                                        >
+                                            <path
+                                                strokeLinecap="round"
+                                                strokeLinejoin="round"
+                                                strokeWidth={2}
+                                                d="M19 9l-7 7-7-7"
+                                            />
+                                        </svg>
+                                    </span>
+                                </button>
+
+                                <span className="hidden md:block nav-headers">
+                                    Projects
+                                </span>
+                            </h2>
 
                             {/* Divider Line */}
                             <div className="h-[0.5px] w-full bg-accent/20 rounded-full mt-2 md:hidden" aria-hidden="true"/>
@@ -546,7 +541,7 @@ export default function Footer() {
                                 `}
                                 id="footer-projects"
                                 role="region"
-                                aria-labelledby="footer-projects-button"
+                                aria-labelledby="footer-projects-heading"
                                 inert={!isProjectsOpen && !isDesktop}
                             >
 
@@ -582,65 +577,71 @@ export default function Footer() {
                             md:mt-0 md:px-0
                             "
                         >
-                            <button
-                                onClick={() => setIsConnectOpen(!isConnectOpen)}
-                                className="
-                                    w-full
-                                    md:pointer-events-none
-                                "
-                                aria-controls="footer-connect"
-                                id="footer-connect-button"
-                            >
-                                <div className="
-                                        flex flex-row items-center justify-between
+                            {/* Small screens: a toggle button inside the heading.
+                                Medium +: the section is always open, so it's a plain heading (no button to tab to). */}
+                            <h2 id="footer-connect-heading">
+                                <button
+                                    type="button"
+                                    onClick={() => setIsConnectOpen(!isConnectOpen)}
+                                    className="
                                         w-full
+                                        md:hidden
                                     "
+                                    aria-expanded={isConnectOpen}
+                                    aria-controls="footer-connect"
                                 >
-
-                                    {/* Start of Container */}
-                                    <div className="
-                                            flex gap-3 justify-start items-center
+                                    <span className="
+                                            flex flex-row items-center justify-between
+                                            w-full
                                         "
                                     >
-                                        {/* Image */}
-                                        <FontAwesomeIcon
-                                            icon={faLocationArrow}
-                                            className="
-                                                text-base text-highlight
-                                                md:text-lg md:hidden
-                                            "
-                                            aria-hidden="true"
-                                        />
 
-                                        {/* Header */}
-                                        <h2 className="
-                                                nav-headers
+                                        {/* Start of Container */}
+                                        <span className="
+                                                flex gap-3 justify-start items-center
                                             "
                                         >
-                                            Connect
-                                        </h2>
-                                    </div>
+                                            {/* Image */}
+                                            <FontAwesomeIcon
+                                                icon={faLocationArrow}
+                                                className="
+                                                    text-base text-highlight
+                                                    md:text-lg md:hidden
+                                                "
+                                                aria-hidden="true"
+                                            />
 
-                                    {/* Down Arrow */}
-                                    <svg
-                                        className={`w-5 h-5 text-highlight transition-transform duration-300
-                                            md:hidden
-                                            ${isConnectOpen ? "rotate-180" : ""
-                                        }`}
-                                        fill="none"
-                                        viewBox="0 0 24 24"
-                                        stroke="currentColor"
-                                        aria-hidden="true"
-                                    >
-                                        <path
-                                            strokeLinecap="round"
-                                            strokeLinejoin="round"
-                                            strokeWidth={2}
-                                            d="M19 9l-7 7-7-7"
-                                        />
-                                    </svg>
-                                </div>
-                            </button>
+                                            {/* Header */}
+                                            <span className="nav-headers">
+                                                Connect
+                                            </span>
+                                        </span>
+
+                                        {/* Down Arrow */}
+                                        <svg
+                                            className={`w-5 h-5 text-highlight transition-transform duration-300
+                                                md:hidden
+                                                ${isConnectOpen ? "rotate-180" : ""
+                                            }`}
+                                            fill="none"
+                                            viewBox="0 0 24 24"
+                                            stroke="currentColor"
+                                            aria-hidden="true"
+                                        >
+                                            <path
+                                                strokeLinecap="round"
+                                                strokeLinejoin="round"
+                                                strokeWidth={2}
+                                                d="M19 9l-7 7-7-7"
+                                            />
+                                        </svg>
+                                    </span>
+                                </button>
+
+                                <span className="hidden md:block nav-headers">
+                                    Connect
+                                </span>
+                            </h2>
 
                             {/* Hidden Content */}
                             <div 
@@ -653,7 +654,7 @@ export default function Footer() {
                                 `}
                                 id="footer-connect"
                                 role="region"
-                                aria-labelledby="footer-connect-button"
+                                aria-labelledby="footer-connect-heading"
                                 inert={!isConnectOpen && !isDesktop}
                             >
 
@@ -733,8 +734,7 @@ export default function Footer() {
                             via-accent/40
                             to-transparent
                             blur-[1px]
-                            animate-[dividerSlide_2.5s_ease-in-out_infinite_alternate]
-                            md:animate-[dividerSlide_4s_ease-in-out_infinite_alternate]
+                            divider-slide
                         "
                     />
 

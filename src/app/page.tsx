@@ -8,14 +8,14 @@ import Contact from "@/components/sections/Contact";
 export default function page() {
   return (
     <>
-      <main className="flex-grow flex flex-col">
+      <div className="flex-grow flex flex-col">
         <Hero />
         <Expertise />
         <Projects />
         <Education />
         <Resume />
         <Contact />
-      </main>
+      </div>
       
     </>
   );

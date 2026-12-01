@@ -1,10 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useReducedMotion } from "framer-motion";
 
 type Variant = "mobile" | "desktop";
 
 const DESKTOP_QUERY = "(min-width: 768px)";
+
+{/* With reduced motion on, the video plays this long, then stays paused */}
+const REDUCED_MOTION_STOP_MS = 5000;
 
 const sources: Record<Variant, { src: string; poster: string }> = {
     mobile: {
@@ -34,11 +38,28 @@ export default function Video() {
         return () => mediaQuery.removeEventListener("change", update);
     }, []);
 
-    {/* Desktop only: pause when the mouse leaves the window or the tab loses focus */}
+    {/* Reduced motion: pause the video after about 5 seconds and keep it paused */}
+    const prefersReducedMotion = useReducedMotion();
+    const [motionStopped, setMotionStopped] = useState(false);
+    useEffect(() => {
+        if (!prefersReducedMotion || !variant) {
+            return;
+        }
+
+        const timer = setTimeout(() => {
+            videoRef.current?.pause();
+            setMotionStopped(true);
+        }, REDUCED_MOTION_STOP_MS);
+
+        return () => clearTimeout(timer);
+    }, [prefersReducedMotion, variant]);
+
+    {/* Desktop only: pause when the mouse leaves the window or the tab loses focus.
+        Turned off once reduced motion has stopped the video, so it doesn't restart. */}
     useEffect(() => {
         const video = videoRef.current;
 
-        if (variant !== "desktop" || !video) {
+        if (variant !== "desktop" || !video || (prefersReducedMotion && motionStopped)) {
             return;
         }
 
@@ -68,10 +89,10 @@ export default function Video() {
             window.removeEventListener("blur", pauseVideo);
             window.removeEventListener("focus", playVideo);
         };
-    }, [variant]);
+    }, [variant, prefersReducedMotion, motionStopped]);
 
     return (
-        <div className="fixed inset-0 overflow-hidden bg-background">
+        <div className="fixed inset-x-0 top-0 h-lvh overflow-hidden bg-background">
 
             <div className="h-full w-full">
                 {variant && (

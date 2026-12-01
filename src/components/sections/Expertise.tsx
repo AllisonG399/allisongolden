@@ -109,7 +109,7 @@ export default function Expertise() {
 
                         {/* Header */}
                         <m.h2 
-                            id="experetise-heading"
+                            id="expertise-heading"
                             variants={item}
                             className="section-header"
                         >

@@ -17,6 +17,8 @@ export type Project = {
     skills: Tech[];
     achievements: Achievement[];
     video: string;
+    /* Text alternative for the demo video (the videos have no narration, only background music) */
+    videoDescription: string;
     photo: string;
     /* Intrinsic pixel size of the photo file, used by next/image */
     photoWidth: number;

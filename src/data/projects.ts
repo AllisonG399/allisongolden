@@ -70,6 +70,9 @@ export const projects: Project[] = [
             }
         ],
         video: "/projects/boothbuddy/boothbuddy-video.mp4",
+        // TODO: check this matches what the video actually shows
+        videoDescription:
+            `A screen recording of BoothBuddy running on an Android phone. It walks through the main screens: managing inventory, working out a selling price with the Quick Pricing Calculator, and viewing sales reports and business insights. There is no narration, only background music.`,
         photo: "/projects/boothbuddy/boothbuddy-cover.png",
         photoWidth: 1211,
         photoHeight: 2474,
@@ -123,6 +126,9 @@ export const projects: Project[] = [
             }
         ],
         video: "/projects/love-letter/loveletter-video.mp4",
+        // TODO: check this matches what the video actually shows
+        videoDescription:
+            `A screen recording of the Love Letter web app. It shows a letter being created and customized with a theme, animations, and memories, then opened from its shareable link and played through as an interactive story, one scene at a time. There is no narration, only background music.`,
         photo: "/projects/love-letter/loveletter-cover.png",
         photoWidth: 1639,
         photoHeight: 985,
