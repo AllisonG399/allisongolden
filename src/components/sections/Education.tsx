@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState, useRef, type ReactNode, type RefObject } from "react";
+import { useState, useRef, type ReactNode, type RefObject } from "react";
+import { useModalDialog } from "@/lib/useModalDialog";
 import {
     pennCourseWork,
     codecademyFullStackCoursework,
@@ -32,59 +33,23 @@ export default function Education() {
         setOpenIndex(prev => (prev === index ? null : index));
     };
 
-    {/* Handle opening Penn State selected course details */}
+    {/* Handle opening Penn State selected course details.
+        The hook locks scrolling, keeps Tab inside the popup, closes on Escape,
+        and returns focus to the course button that opened it. */}
     const [selectedCourse, setSelectedCourse] = useState<Course | null>(null);
+    const dialogRef = useRef<HTMLDivElement>(null);
     const closeButtonRef = useRef<HTMLButtonElement>(null);
-    useEffect(() => {
-        if (selectedCourse) {
-            document.body.style.overflow = "hidden";
-        } else {
-            document.body.style.overflow = "";
-        }
-
-        return () => {
-            document.body.style.overflow = "";
-        };
-    }, [selectedCourse]);
-
-    {/* Escape key handler to close video */}
-    useEffect(() => {
-        const handleEscape = (e: KeyboardEvent) => {
-            if (e.key === "Escape") {
-                setSelectedCourse(null);
-            }
-        };
-
-        window.addEventListener("keydown", handleEscape);
-
-        return () => 
-            window.removeEventListener("keydown", handleEscape);
-    }, []);
-
-    {/* Move focus modal */}
-    useEffect(() => {
-        if (selectedCourse) {
-            closeButtonRef.current?.focus();
-        }
-    }, [selectedCourse]);
+    useModalDialog({
+        isOpen: selectedCourse !== null,
+        onClose: () => setSelectedCourse(null),
+        dialogRef,
+        initialFocusRef: closeButtonRef,
+    });
 
     const [openCodecademyIndex, setOpenCodecademyIndex] = useState<number | null>(null);
     const handleCodecademyToggle = (index: number) => {
         setOpenCodecademyIndex(prev => (prev === index ? null : index));
     };
-        
-    {/* Lock background scroll when modal is open */}
-    useEffect(() => {
-        if (selectedCourse) {
-            document.body.style.overflow = "hidden";
-        } else {
-            document.body.style.overflow = "auto";
-        }
-
-        return () => {
-            document.body.style.overflow = "auto";
-        };
-    }, [selectedCourse]);
 
 
     {/* Motion for framer-motion */}
@@ -233,7 +198,7 @@ export default function Education() {
                             className="relative z-10 mt-2" 
                             aria-hidden="true"
                         >
-                            <div className="h-[12px] w-[12px] rounded-full bg-accent animate-[pulseGlow_3s_ease-in-out_infinite] z-10"/>
+                            <div className="h-[12px] w-[12px] rounded-full bg-accent pulse-glow z-10"/>
                         </m.div>
 
                         {/* Item 1- College - Card */}
@@ -295,7 +260,7 @@ export default function Education() {
                                             className="
                                                 h-4 w-4 rounded-full
                                                 border-2 border-accent/30 border-t-accent
-                                                animate-[spin_2s_linear_infinite]
+                                                spin-slow
                                             "
                                         />
 
@@ -408,7 +373,7 @@ export default function Education() {
                                                 h-5 w-5
                                                 rounded-full
                                                 border-2 border-accent/30 border-t-accent
-                                                animate-[spin_2s_linear_infinite]
+                                                spin-slow
                                             "
                                         />
 
@@ -617,8 +582,7 @@ export default function Education() {
                                                                             absolute top-0 left-[-30%]
                                                                             h-full w-1/2
                                                                             bg-gradient-to-r from-transparent via-accent/40 to-transparent blur-[1px]
-                                                                            animate-[dividerSlide_2.5s_ease-in-out_infinite_alternate]
-                                                                            md:animate-[dividerSlide_4s_ease-in-out_infinite_alternate]
+                                                                            divider-slide
                                                                         "
                                                                     />
                                                                 </m.div>
@@ -686,6 +650,7 @@ export default function Education() {
                                     {/* Penn State - Specific course information */}
                                     {selectedCourse && (
                                         <div
+                                            ref={dialogRef}
                                             role="dialog"
                                             aria-modal="true"
                                             aria-labelledby="course-modal-title"
@@ -777,8 +742,7 @@ export default function Education() {
                                                                 absolute top-0 left-[-30%]
                                                                 h-full w-1/2
                                                                 bg-gradient-to-r from-transparent via-accent/40 to-transparent blur-[1px]
-                                                                animate-[dividerSlide_2.5s_ease-in-out_infinite_alternate]
-                                                                md:animate-[dividerSlide_4s_ease-in-out_infinite_alternate]
+                                                                divider-slide
                                                             "
                                                         />
                                                     </div>
@@ -841,7 +805,7 @@ export default function Education() {
                                 className="
                                     h-[12px] w-[12px] z-10
                                     rounded-full bg-accent 
-                                    animate-[pulseGlow_3s_ease-in-out_infinite]
+                                    pulse-glow
                                 "
                             />
                         </m.div>
@@ -906,7 +870,7 @@ export default function Education() {
                                                 h-4 w-4
                                                 rounded-full
                                                 border-2 border-accent/30 border-t-accent
-                                                animate-[spin_2s_linear_infinite]
+                                                spin-slow
                                             "
                                         />
 
@@ -1017,7 +981,7 @@ export default function Education() {
                                                 h-5 w-5
                                                 rounded-full
                                                 border-2 border-accent/30 border-t-accent
-                                                animate-[spin_2s_linear_infinite]
+                                                spin-slow
                                             "
                                         />
 
@@ -1223,8 +1187,7 @@ export default function Education() {
                                                                             absolute top-0 left-[-30%]
                                                                             h-full w-1/2
                                                                             bg-gradient-to-r from-transparent via-accent/40 to-transparent blur-[1px]
-                                                                            animate-[dividerSlide_2.5s_ease-in-out_infinite_alternate]
-                                                                            md:animate-[dividerSlide_4s_ease-in-out_infinite_alternate]
+                                                                            divider-slide
                                                                         "
                                                                     />
                                                                 </m.div>

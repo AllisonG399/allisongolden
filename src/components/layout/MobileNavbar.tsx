@@ -83,20 +83,58 @@ export default function MobileNavbar() {
         }, 500);
     };
 
-    {/* Escape key handler to close menu */}
+    {/* Keyboard handling while the menu is open:
+        - Escape closes the menu and puts focus back on the menu button
+        - Tab / Shift+Tab cycle between the menu button and the menu links,
+          so focus can't wander behind the blur overlay */}
     const buttonRef = useRef<HTMLButtonElement>(null);
+    const menuRef = useRef<HTMLDivElement>(null);
     useEffect(() => {
-        const handleEscape = (e: KeyboardEvent) => {
+        if (!isMenuOpen) return;
+
+        const handleKeyDown = (e: KeyboardEvent) => {
             if (e.key === "Escape") {
                 setIsMenuOpen(false);
-                buttonRef.current?.blur();
+                buttonRef.current?.focus();
+                return;
+            }
+
+            if (e.key !== "Tab" || !buttonRef.current || !menuRef.current) return;
+
+            const focusable = [
+                buttonRef.current,
+                ...Array.from(menuRef.current.querySelectorAll<HTMLElement>("a[href]")),
+            ];
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+            const active = document.activeElement as HTMLElement | null;
+
+            if (!active || !focusable.includes(active)) {
+                e.preventDefault();
+                first.focus();
+            } else if (e.shiftKey && active === first) {
+                e.preventDefault();
+                last.focus();
+            } else if (!e.shiftKey && active === last) {
+                e.preventDefault();
+                first.focus();
             }
         };
 
-        window.addEventListener("keydown", handleEscape);
+        document.addEventListener("keydown", handleKeyDown);
 
-        return () =>
-            window.removeEventListener("keydown", handleEscape);
+        return () => document.removeEventListener("keydown", handleKeyDown);
+    }, [isMenuOpen]);
+
+    {/* Close the menu if the screen grows past the mobile breakpoint while it's open */}
+    useEffect(() => {
+        const media = window.matchMedia("(min-width: 768px)");
+        const handleChange = () => {
+            if (media.matches) setIsMenuOpen(false);
+        };
+
+        media.addEventListener("change", handleChange);
+        return () => media.removeEventListener("change", handleChange);
     }, []);
 
     return (
@@ -164,7 +202,8 @@ export default function MobileNavbar() {
                         focus:outline-none focus-visible:ring-2 focus-visible:ring-highlight focus-visible:ring-offset-2
                         " 
                         aria-label={isMenuOpen ? "Close menu" : "Open menu"}
-                        aria-controls="mobile-menu" 
+                        aria-controls="mobile-menu"
+                        aria-expanded={isMenuOpen}
                         type="button"
                         onClick={() => setIsMenuOpen(!isMenuOpen)}
                         ref={buttonRef}
@@ -198,10 +237,15 @@ export default function MobileNavbar() {
 
         
             {/* Drop Down Menu */}
-            <div 
+            {/* inert removes the closed menu's links from the Tab order and from screen readers.
+                md:hidden keeps it out of the page entirely on larger screens. */}
+            <div
                 id="mobile-menu"
+                ref={menuRef}
+                inert={!isMenuOpen}
                 className={`
                     fixed inset-x-0 top-16 z-40 overflow-hidden
+                    md:hidden
                     bg-surface/80 backdrop-blur-xl shadow-xl 
                     rounded-b-3xl border-t border-border/50 
                     transition-all duration-300 

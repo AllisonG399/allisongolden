@@ -25,7 +25,7 @@ export default function StatusBadge({
                 className="
                     h-4 w-4 rounded-full
                     border-2 border-accent/30 border-t-accent
-                    animate-[spin_2s_linear_infinite]
+                    spin-slow
                     md:h-5 md:w-5
                 "
             />

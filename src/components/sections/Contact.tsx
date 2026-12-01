@@ -327,8 +327,7 @@ export default function Contact() {
                                     via-accent/40
                                     to-transparent
                                     blur-[1px]
-                                    animate-[dividerSlide_2.5s_ease-in-out_infinite_alternate]
-                                    md:animate-[dividerSlide_4s_ease-in-out_infinite_alternate]
+                                    divider-slide
                                 "
                             />
                         </m.div>

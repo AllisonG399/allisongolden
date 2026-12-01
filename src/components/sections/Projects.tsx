@@ -1,7 +1,8 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useRef } from "react";
 import ProjectCard from "@/components/ui/ProjectCard";
+import { useModalDialog } from "@/lib/useModalDialog";
 import { projects } from "@/data/projects";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCircleXmark } from "@fortawesome/free-solid-svg-icons";
@@ -25,41 +26,18 @@ export default function Projects() {
         });
     };
     
-    {/* Handle opening the video for the project */}
+    {/* Handle opening the video for the project.
+        The hook locks scrolling, keeps Tab inside the popup, closes on Escape,
+        and returns focus to the "Watch Demo" button that opened it. */}
     const [activeVideo, setActiveVideo] = useState<string | null>(null);
+    const dialogRef = useRef<HTMLDivElement>(null);
     const closeButtonRef = useRef<HTMLButtonElement>(null);
-    useEffect(() => {
-        if (activeVideo) {
-            document.body.style.overflow = "hidden";
-        } else {
-            document.body.style.overflow = "";
-        }
-
-        return () => {
-            document.body.style.overflow = "";
-        };
-    }, [activeVideo]);
-
-    {/* Escape key handler to close video */}
-    useEffect(() => {
-        const handleEscape = (e: KeyboardEvent) => {
-            if (e.key === "Escape") {
-                setActiveVideo(null);
-            }
-        };
-
-        window.addEventListener("keydown", handleEscape);
-
-        return () =>
-            window.removeEventListener("keydown", handleEscape);
-    }, []);   
-    
-    {/* Move focus modal */}
-    useEffect(() => {
-        if (activeVideo) {
-            closeButtonRef.current?.focus();
-        }
-    }, [activeVideo]);
+    useModalDialog({
+        isOpen: activeVideo !== null,
+        onClose: () => setActiveVideo(null),
+        dialogRef,
+        initialFocusRef: closeButtonRef,
+    });
 
     {/* Motion for framer-motion */}
     const headerContainer = {
@@ -162,6 +140,7 @@ export default function Projects() {
 
                     {activeVideo && (
                         <div
+                            ref={dialogRef}
                             role="dialog"
                             aria-modal="true"
                             aria-labelledby="video-dialog-title"

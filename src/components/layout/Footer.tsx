@@ -5,7 +5,7 @@
 /* eslint-disable @next/next/no-html-link-for-pages */
 
 import { useEffect, useState } from "react";
-import { TypeAnimation } from "react-type-animation";
+import TypingText from "@/components/ui/TypingText";
 import PrivacyPolicy from "@/components/ui/PrivacyPolicy";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faGithub, faSquareLinkedin } from "@fortawesome/free-brands-svg-icons";
@@ -101,15 +101,7 @@ export default function Footer() {
                                             md:text-sm
                                             "
                                         >
-                                            <TypeAnimation
-                                                sequence={[
-                                                "Web Developer.", 2000,
-                                                "Android Developer.", 2000,
-                                                "Software Engineer.", 2000,
-                                                ]}
-                                                speed={50}
-                                                repeat={Infinity}
-                                            />
+                                            <TypingText phrases={["Web Developer.", "Android Developer.", "Software Engineer."]} />
                                         </h1>
                                     </div>
                                 </div>
@@ -137,15 +129,7 @@ export default function Footer() {
                                     "
                                     aria-hidden="true"
                                 >
-                                    <TypeAnimation
-                                        sequence={[
-                                        "Web Developer.", 2000,
-                                        "Android Developer.", 2000,
-                                        "Software Engineer.", 2000,
-                                        ]}
-                                        speed={50}
-                                        repeat={Infinity}
-                                    />
+                                    <TypingText phrases={["Web Developer.", "Android Developer.", "Software Engineer."]} />
                                 </h1>
 
                                 <span className="sr-only">
@@ -177,8 +161,7 @@ export default function Footer() {
                                         via-accent/40
                                         to-transparent
                                         blur-[1px]
-                                        animate-[dividerSlide_2.5s_ease-in-out_infinite_alternate]
-                                        md:animate-[dividerSlide_4s_ease-in-out_infinite_alternate]
+                                        divider-slide
                                     "
                                 />
 
@@ -733,8 +716,7 @@ export default function Footer() {
                             via-accent/40
                             to-transparent
                             blur-[1px]
-                            animate-[dividerSlide_2.5s_ease-in-out_infinite_alternate]
-                            md:animate-[dividerSlide_4s_ease-in-out_infinite_alternate]
+                            divider-slide
                         "
                     />
 
