@@ -30,6 +30,7 @@ export default function Projects() {
         The hook locks scrolling, keeps Tab inside the popup, closes on Escape,
         and returns focus to the "Watch Demo" button that opened it. */}
     const [activeVideo, setActiveVideo] = useState<string | null>(null);
+    const activeProject = projects.find((project) => project.video === activeVideo);
     const dialogRef = useRef<HTMLDivElement>(null);
     const closeButtonRef = useRef<HTMLButtonElement>(null);
     useModalDialog({
@@ -144,6 +145,7 @@ export default function Projects() {
                             role="dialog"
                             aria-modal="true"
                             aria-labelledby="video-dialog-title"
+                            aria-describedby="video-dialog-description"
                             className="
                                 fixed inset-0 z-50
                                 bg-cardDark/40
@@ -157,18 +159,21 @@ export default function Projects() {
                                 id="video-dialog-title"
                                 className="sr-only"
                             >
-                                Project Demo Video
+                                {activeProject ? `${activeProject.name} demo video` : "Project Demo Video"}
                             </h2>
 
-                            <div className="w-[90%] max-w-4xl flex justify-center">
+                            <div className="w-[90%] max-w-4xl flex flex-col items-center">
 
                                 {/* Wrap video in relative container */}
                                 <div className="relative inline-block">
 
+                                    {/* The only sound is background music (no speech), so there's nothing to caption.
+                                        The description below covers what the video shows. Viewers can mute with the controls. */}
                                     <video
                                         src={activeVideo}
                                         controls
                                         autoPlay
+                                        playsInline
                                         onClick={(e) => e.stopPropagation()}
                                         className="max-h-[80vh] max-w-full object-contain rounded-xl"
                                     />
@@ -194,11 +199,52 @@ export default function Projects() {
                                                 text-2xl text-highlight
                                                 bg-surface/60 px-0.5 py-1 rounded-full
                                                 transition-all duration-300 ease-in-out
-                                                md:text-3xl md:hover:text-hover 
+                                                md:text-3xl md:hover:text-cardDark 
                                             "
                                         />
                                     </button>
                                 </div>
+
+                                {/* Text alternative for the video - a small pill that opens on request.
+                                    Screen readers hear it automatically through the dialog's aria-describedby,
+                                    even while it's closed. */}
+                                <details
+                                    onClick={(e) => e.stopPropagation()}
+                                    className="group mt-3 w-full max-w-2xl"
+                                >
+                                    <summary className="
+                                        mx-auto w-fit list-none [&::-webkit-details-marker]:hidden
+                                        flex items-center gap-1.5 cursor-pointer
+                                        px-3 py-1 rounded-full
+                                        bg-surface/80 border border-border/30
+                                        font-heading1 font-semibold text-xs text-primaryText
+                                        transition-colors duration-300
+                                        md:hover:bg-surface
+                                        focus:outline-none focus-visible:ring-2 focus-visible:ring-highlight
+                                    ">
+                                        Video description
+                                        <svg
+                                            aria-hidden="true"
+                                            className="w-3 h-3 text-highlight transition-transform duration-300 group-open:rotate-180"
+                                            fill="none"
+                                            viewBox="0 0 24 24"
+                                            stroke="currentColor"
+                                        >
+                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                                        </svg>
+                                    </summary>
+
+                                    <p
+                                        id="video-dialog-description"
+                                        className="
+                                            mt-2 p-3
+                                            rounded-xl bg-surface/95 border border-border/30
+                                            body-text text-primaryText
+                                        "
+                                    >
+                                        {activeProject?.videoDescription}
+                                    </p>
+                                </details>
                             </div>
                         </div>
                     )}

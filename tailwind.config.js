@@ -11,10 +11,13 @@ module.exports = {
         colors: {
             background: "#f9f5f1",
             primaryText: "#413933",
-            textMuted: "#756F6C",
+            // Darkened from #756F6C so muted text passes 4.5:1 on every fill it sits on
+            textMuted: "#6B6562",
             
             surface: "#fdfbf9",
             border: "#dcc9b0",
+            // Deeper tan from the same family as "border", for form fields (3:1+ against their fill)
+            fieldBorder: "#98815f",
 
             highlight: "#743014",
             hover: "#b5b18f",

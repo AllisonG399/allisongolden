@@ -175,7 +175,7 @@ export default function Hero() {
                                 a Web Developer, Android Developer, and Software Engineer
                             </span>
 
-                            <h1 className="
+                            <p className="
                                 text-2xl font-bold text-primaryText font-heading1
                                 sm:text-3xl
                                 lg:text-4xl
@@ -184,7 +184,7 @@ export default function Hero() {
                                 aria-hidden="true"
                             >
                                 <TypingText phrases={["a Web Developer.", "an Android Developer.", "a Software Engineer."]} />
-                            </h1>
+                            </p>
                         </div>
                     </div>
 
@@ -288,7 +288,7 @@ export default function Hero() {
                                         className="
                                             px-4 py-2 
                                             text-3xl text-highlight 
-                                            [@media(hover:hover)]:hover:text-hover
+                                            [@media(hover:hover)]:hover:text-cardDark
                                             [@media(hover:hover)]:hover:scale-125
                                             transition-all duration-300
                                             xl:text-4xl
@@ -309,7 +309,7 @@ export default function Hero() {
                                         className="
                                             px-4 py-2 
                                             text-3xl text-highlight 
-                                            [@media(hover:hover)]:hover:text-hover
+                                            [@media(hover:hover)]:hover:text-cardDark
                                             [@media(hover:hover)]:hover:scale-125
                                             transition-all duration-300
                                             xl:text-4xl
@@ -330,7 +330,7 @@ export default function Hero() {
                                         className="
                                             px-4 py-2 
                                             text-3xl text-highlight 
-                                            [@media(hover:hover)]:hover:text-hover
+                                            [@media(hover:hover)]:hover:text-cardDark
                                             [@media(hover:hover)]:hover:scale-125
                                             transition-all duration-300
                                             xl:text-4xl

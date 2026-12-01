@@ -446,95 +446,99 @@ export default function Education() {
                                                         >
 
                                                             {/* Coursework Category --> Expands to show list of courses */}
-                                                            <button 
-                                                                onClick={() => handleToggle(index)}
-                                                                aria-expanded={isOpen}
-                                                                aria-controls={`coursework-panel-${index}`}
-                                                                id={`coursework-button-${index}`}
-                                                                aria-label={`${coursework.name}, ${coursework.courseList.length} courses, ${isOpen ? "Collapse" : "Expand"}`}
-                                                                className="
-                                                                    w-full text-left
-                                                                    transition-transform duration-500 ease-in-out
-                                                                "
-                                                            >
-                                                                <m.div 
-                                                                    variants={container}
-                                                                    className="flex flex-row items-center gap-2 w-full"
+                                                            {/* The heading wraps the button (a heading inside a button loses its heading role).
+                                                                The h5 has no styles of its own, so it looks the same as before. */}
+                                                            <h5>
+                                                                <button 
+                                                                    onClick={() => handleToggle(index)}
+                                                                    aria-expanded={isOpen}
+                                                                    aria-controls={`coursework-panel-${index}`}
+                                                                    id={`coursework-button-${index}`}
+                                                                    aria-label={`${coursework.name}, ${coursework.courseList.length} courses, ${isOpen ? "Collapse" : "Expand"}`}
+                                                                    className="
+                                                                        w-full text-left
+                                                                        transition-transform duration-500 ease-in-out
+                                                                    "
                                                                 >
-
-                                                                    {/* Coursework Image */}
-                                                                    <MotionImage 
-                                                                        variants={containerItem}
-                                                                        aria-hidden="true"
-                                                                        src={coursework.img}
-                                                                        alt=""
-                                                                        width={28}
-                                                                        height={28}
-                                                                        sizes="(min-width: 768px) 28px, 20px"
-                                                                        className="
-                                                                            h-5 w-5 shrink-0
-                                                                            md:h-7 md:w-7
-                                                                        "
-                                                                    />
-
-                                                                    {/* Coursework Category */}
-                                                                    <m.h5 
-                                                                        variants={containerItem}
-                                                                        className="
-                                                                            flex-1 min-w-0 text-left
-                                                                            dropdown-section-header
-                                                                            md:ps-3
-                                                                        "
-                                                                    >
-                                                                        {coursework.name}
-                                                                    </m.h5>
-
-                                                                    {/* Right Side - Courses + Arrow */}
-                                                                    <m.div 
+                                                                    <m.span 
                                                                         variants={container}
-                                                                        className="ms-auto shrink-0 flex items-center gap-1 md:gap-2"
+                                                                        className="flex flex-row items-center gap-2 w-full"
                                                                     >
 
-                                                                        {/* Number of Courses */}
-                                                                        <m.p 
-                                                                            variants={containerItem}
-                                                                            className="
-                                                                                whitespace-nowrap
-                                                                                font-body text-textMuted text-xs
-                                                                                md:text-sm
-                                                                                lg:text-base
-                                                                            "
-                                                                        >
-                                                                            {coursework.courseList.length} Courses
-                                                                        </m.p>
-
-                                                                        {/* Down Arrow Icon */}
-                                                                        <m.svg
+                                                                        {/* Coursework Image */}
+                                                                        <MotionImage 
                                                                             variants={containerItem}
                                                                             aria-hidden="true"
-                                                                            animate={{ rotate: isOpen ? 180 : 0 }}
-                                                                            transition={{ duration: 0.1 }}
-                                                                            className={`
-                                                                                w-4 h-4 
-                                                                                text-highlight 
-                                                                                transition-transform duration-300 
-                                                                                md:w-6 md:h-6
-                                                                                `
-                                                                            }
-                                                                            fill="none"
-                                                                            viewBox="0 0 24 24"
-                                                                            stroke="currentColor"
+                                                                            src={coursework.img}
+                                                                            alt=""
+                                                                            width={28}
+                                                                            height={28}
+                                                                            sizes="(min-width: 768px) 28px, 20px"
+                                                                            className="
+                                                                                h-5 w-5 shrink-0
+                                                                                md:h-7 md:w-7
+                                                                            "
+                                                                        />
+
+                                                                        {/* Coursework Category */}
+                                                                        <m.span 
+                                                                            variants={containerItem}
+                                                                            className="
+                                                                                block flex-1 min-w-0 text-left
+                                                                                dropdown-section-header
+                                                                                md:ps-3
+                                                                            "
                                                                         >
-                                                                            <path
-                                                                                strokeLinecap="round"
-                                                                                strokeLinejoin="round"
-                                                                                strokeWidth={2}
-                                                                                d="M19 9l-7 7-7-7"
-                                                                            />
-                                                                        </m.svg>
-                                                                    </m.div>
-                                                                </m.div>
-                                                            </button>
+                                                                            {coursework.name}
+                                                                        </m.span>
+
+                                                                        {/* Right Side - Courses + Arrow */}
+                                                                        <m.span 
+                                                                            variants={container}
+                                                                            className="ms-auto shrink-0 flex items-center gap-1 md:gap-2"
+                                                                        >
+
+                                                                            {/* Number of Courses */}
+                                                                            <m.span 
+                                                                                variants={containerItem}
+                                                                                className="
+                                                                                    block whitespace-nowrap
+                                                                                    font-body text-textMuted text-xs
+                                                                                    md:text-sm
+                                                                                    lg:text-base
+                                                                                "
+                                                                            >
+                                                                                {coursework.courseList.length} Courses
+                                                                            </m.span>
+
+                                                                            {/* Down Arrow Icon */}
+                                                                            <m.svg
+                                                                                variants={containerItem}
+                                                                                aria-hidden="true"
+                                                                                animate={{ rotate: isOpen ? 180 : 0 }}
+                                                                                transition={{ duration: 0.1 }}
+                                                                                className={`
+                                                                                    w-4 h-4 
+                                                                                    text-highlight 
+                                                                                    transition-transform duration-300 
+                                                                                    md:w-6 md:h-6
+                                                                                    `
+                                                                                }
+                                                                                fill="none"
+                                                                                viewBox="0 0 24 24"
+                                                                                stroke="currentColor"
+                                                                            >
+                                                                                <path
+                                                                                    strokeLinecap="round"
+                                                                                    strokeLinejoin="round"
+                                                                                    strokeWidth={2}
+                                                                                    d="M19 9l-7 7-7-7"
+                                                                                />
+                                                                            </m.svg>
+                                                                        </m.span>
+                                                                    </m.span>
+                                                                </button>
+                                                            </h5>
 
 
                                                             {/* Hidden Content - Coursework List */}
@@ -1052,96 +1056,100 @@ export default function Education() {
                                                                 }
                                                             `}
                                                         >
-                                                            <button 
-                                                                onClick={() => handleCodecademyToggle(index)}
-                                                                aria-expanded={isCodecademyOpen}
-                                                                aria-controls={`cc-coursework-panel-${index}`}
-                                                                id={`cc-coursework-button-${index}`}
-                                                                aria-label={`${coursework.name}, ${coursework.concepts.length} topics, ${isCodecademyOpen ? "Collapse" : "Expand"}`}
-                                                                className="
-                                                                    w-full text-left
-                                                                    transition-transform duration-300 ease-in-out
-                                                                "
-                                                            >
-
-                                                                <m.div 
-                                                                    variants={container}
-                                                                    className="flex flex-row items-center gap-2 w-full"
+                                                            {/* The heading wraps the button (a heading inside a button loses its heading role).
+                                                                The h5 has no styles of its own, so it looks the same as before. */}
+                                                            <h5>
+                                                                <button 
+                                                                    onClick={() => handleCodecademyToggle(index)}
+                                                                    aria-expanded={isCodecademyOpen}
+                                                                    aria-controls={`cc-coursework-panel-${index}`}
+                                                                    id={`cc-coursework-button-${index}`}
+                                                                    aria-label={`${coursework.name}, ${coursework.concepts.length} topics, ${isCodecademyOpen ? "Collapse" : "Expand"}`}
+                                                                    className="
+                                                                        w-full text-left
+                                                                        transition-transform duration-300 ease-in-out
+                                                                    "
                                                                 >
 
-                                                                    {/* Coursework Image */}
-                                                                    <MotionImage 
-                                                                        variants={containerItem}
-                                                                        aria-hidden="true"
-                                                                        src={coursework.img}
-                                                                        alt=""
-                                                                        width={28}
-                                                                        height={28}
-                                                                        sizes="(min-width: 768px) 28px, 20px"
-                                                                        className="
-                                                                            h-5 w-5 shrink-0
-                                                                            md:h-7 md:w-7
-                                                                        "
-                                                                    />
-
-                                                                    {/* Coursework Category */}
-                                                                    <m.h5 
-                                                                        variants={containerItem}
-                                                                        className="
-                                                                            flex-1 min-w-0 text-left
-                                                                            dropdown-section-header
-                                                                            md:ps-3
-                                                                        "
-                                                                    >
-                                                                        {coursework.name}
-                                                                    </m.h5>
-
-                                                                    {/* Right Side - Courses + Arrow */}
-                                                                    <m.div 
+                                                                    <m.span 
                                                                         variants={container}
-                                                                        className="ms-auto shrink-0 flex items-center gap-1 md:gap-2"
+                                                                        className="flex flex-row items-center gap-2 w-full"
                                                                     >
 
-                                                                        {/* Number of Courses */}
-                                                                        <m.p 
-                                                                            variants={containerItem}
-                                                                            className="
-                                                                                whitespace-nowrap
-                                                                                font-body text-textMuted text-xs
-                                                                                md:text-sm
-                                                                                lg:text-base
-                                                                            "
-                                                                        >
-                                                                            {coursework.concepts.length} Topics
-                                                                        </m.p>
-
-                                                                        {/* Down Arrow Icon */}
-                                                                        <m.svg
+                                                                        {/* Coursework Image */}
+                                                                        <MotionImage 
                                                                             variants={containerItem}
                                                                             aria-hidden="true"
-                                                                            animate={{ rotate: isCodecademyOpen ? 180 : 0 }}
-                                                                            transition={{ duration: 0.1 }}
-                                                                            focusable="false"
-                                                                            className={`
-                                                                                w-4 h-4 
-                                                                                text-highlight 
-                                                                                transition-transform duration-300 
-                                                                                md:w-6 md:h-6
-                                                                            `}
-                                                                            fill="none"
-                                                                            viewBox="0 0 24 24"
-                                                                            stroke="currentColor"
+                                                                            src={coursework.img}
+                                                                            alt=""
+                                                                            width={28}
+                                                                            height={28}
+                                                                            sizes="(min-width: 768px) 28px, 20px"
+                                                                            className="
+                                                                                h-5 w-5 shrink-0
+                                                                                md:h-7 md:w-7
+                                                                            "
+                                                                        />
+
+                                                                        {/* Coursework Category */}
+                                                                        <m.span 
+                                                                            variants={containerItem}
+                                                                            className="
+                                                                                block flex-1 min-w-0 text-left
+                                                                                dropdown-section-header
+                                                                                md:ps-3
+                                                                            "
                                                                         >
-                                                                            <path
-                                                                                strokeLinecap="round"
-                                                                                strokeLinejoin="round"
-                                                                                strokeWidth={2}
-                                                                                d="M19 9l-7 7-7-7"
-                                                                            />
-                                                                        </m.svg>
-                                                                    </m.div>
-                                                                </m.div>
-                                                            </button>
+                                                                            {coursework.name}
+                                                                        </m.span>
+
+                                                                        {/* Right Side - Courses + Arrow */}
+                                                                        <m.span 
+                                                                            variants={container}
+                                                                            className="ms-auto shrink-0 flex items-center gap-1 md:gap-2"
+                                                                        >
+
+                                                                            {/* Number of Courses */}
+                                                                            <m.span 
+                                                                                variants={containerItem}
+                                                                                className="
+                                                                                    block whitespace-nowrap
+                                                                                    font-body text-textMuted text-xs
+                                                                                    md:text-sm
+                                                                                    lg:text-base
+                                                                                "
+                                                                            >
+                                                                                {coursework.concepts.length} Topics
+                                                                            </m.span>
+
+                                                                            {/* Down Arrow Icon */}
+                                                                            <m.svg
+                                                                                variants={containerItem}
+                                                                                aria-hidden="true"
+                                                                                animate={{ rotate: isCodecademyOpen ? 180 : 0 }}
+                                                                                transition={{ duration: 0.1 }}
+                                                                                focusable="false"
+                                                                                className={`
+                                                                                    w-4 h-4 
+                                                                                    text-highlight 
+                                                                                    transition-transform duration-300 
+                                                                                    md:w-6 md:h-6
+                                                                                `}
+                                                                                fill="none"
+                                                                                viewBox="0 0 24 24"
+                                                                                stroke="currentColor"
+                                                                            >
+                                                                                <path
+                                                                                    strokeLinecap="round"
+                                                                                    strokeLinejoin="round"
+                                                                                    strokeWidth={2}
+                                                                                    d="M19 9l-7 7-7-7"
+                                                                                />
+                                                                            </m.svg>
+                                                                        </m.span>
+                                                                    </m.span>
+                                                                </button>
+                                                            </h5>
 
                                                             {/* Hidden Content - Coursework List */}
                                                             <m.div 

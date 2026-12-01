@@ -208,29 +208,31 @@ export default function MobileNavbar() {
                         onClick={() => setIsMenuOpen(!isMenuOpen)}
                         ref={buttonRef}
                     >
-                        <div className="relative w-6 h-6">
+                        {/* In Windows High Contrast (forced colors) mode, background colours are removed,
+                            so the bars switch to the system ButtonText colour to stay visible. */}
+                        <span aria-hidden="true" className="relative block w-6 h-6">
                             <span className={`
                                 absolute left-0 top-1/2 h-0.5 w-6 -translate-y-1/2 
-                                rounded-full bg-highlight 
+                                rounded-full bg-highlight forced-colors:forced-color-adjust-none forced-colors:bg-[ButtonText]
                                 transition-transform duration-300
                                 ${isMenuOpen ? "rotate-45" : "-translate-y-[-6px]"}
                                 `}
                             />
                             <span className={`
                                 absolute left-0 top-1/2 h-0.5 w-6 -translate-y-1/2 
-                                rounded-full bg-highlight 
+                                rounded-full bg-highlight forced-colors:forced-color-adjust-none forced-colors:bg-[ButtonText]
                                 transition-transform duration-300
                                 ${isMenuOpen ? "scaleX-0 opacity-0" : "transform-none opacity-100"}
                                 `}
                             />
                             <span className={`
                                 absolute left-0 top-1/2 h-0.5 w-6 -translate-y-1/2 
-                                rounded-full bg-highlight 
+                                rounded-full bg-highlight forced-colors:forced-color-adjust-none forced-colors:bg-[ButtonText]
                                 transition-transform duration-300
                                 ${isMenuOpen ? "rotate-[-45deg]" : "-translate-y-[6px]"}
                                 `}
                             />
-                        </div>
+                        </span>
                     </button>
                 </div>
             </nav>

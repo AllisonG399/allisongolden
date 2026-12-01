@@ -1,9 +1,63 @@
 "use client";
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faPaperPlane } from "@fortawesome/free-solid-svg-icons";
+import { faPaperPlane, faCircleExclamation } from "@fortawesome/free-solid-svg-icons";
 import { m } from "framer-motion";
 import PrivacyPolicy from "@/components/ui/PrivacyPolicy";
+
+type RequiredField = "name" | "email" | "message";
+type FieldErrors = Partial<Record<RequiredField, string>>;
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+{/* Checks the required fields and returns a specific message for each problem */}
+function validateFields(data: { name: string; email: string; message: string }): FieldErrors {
+    const errors: FieldErrors = {};
+
+    if (!data.name.trim()) {
+        errors.name = "Please enter your name.";
+    }
+
+    if (!data.email.trim()) {
+        errors.email = "Please enter your email address.";
+    } else if (!EMAIL_PATTERN.test(data.email.trim())) {
+        errors.email = "Please enter a valid email address, like name@example.com.";
+    }
+
+    if (!data.message.trim()) {
+        errors.message = "Please enter a message.";
+    }
+
+    return errors;
+}
+
+{/* Error text shown under a field. Its id is linked to the field with aria-describedby. */}
+function FieldError({ id, message }: { id: string; message?: string }) {
+    if (!message) return null;
+
+    return (
+        <p
+            id={id}
+            className="
+                flex items-center gap-1.5 mt-2
+                font-body font-semibold text-highlight text-xs
+                md:text-sm
+            "
+        >
+            <FontAwesomeIcon icon={faCircleExclamation} aria-hidden="true" />
+            {message}
+        </p>
+    );
+}
+
+{/* "(required)" marker added to the end of a field's label */}
+function RequiredMark() {
+    return (
+        <span className="ms-1 font-body font-normal text-textMuted text-xs md:text-sm">
+            (required)
+        </span>
+    );
+}
 
 export default function Contact() {
 
@@ -19,6 +73,12 @@ export default function Contact() {
     const [statusMessage, setStatusMessage] = useState("");
     const [statusType, setStatusType] = useState<"success" | "error">("success");
     const [showEmailFallback, setShowEmailFallback] = useState(false);
+
+    // Per-field validation errors (shown under each field after a submit attempt)
+    const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
+    const nameRef = useRef<HTMLInputElement>(null);
+    const emailRef = useRef<HTMLInputElement>(null);
+    const messageRef = useRef<HTMLTextAreaElement>(null);
 
     // Signed timing token from the server (proves the page was loaded first)
     const [formToken, setFormToken] = useState("");
@@ -47,10 +107,17 @@ export default function Contact() {
     const handleChange = (
         e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
     ) => {
-        setFormData({
+        const nextData = {
             ...formData,
             [e.target.name]: e.target.value,
-        });
+        };
+        setFormData(nextData);
+
+        // Once a field has an error, re-check it as the visitor types so the message clears when fixed
+        const field = e.target.name as RequiredField;
+        if (fieldErrors[field]) {
+            setFieldErrors((prev) => ({ ...prev, [field]: validateFields(nextData)[field] }));
+        }
     };
 
     // Rate Limiter for sending an email
@@ -79,16 +146,17 @@ export default function Contact() {
             return;
         }
 
-        // Basic client-side validation for immediate feedback
-        if (
-            !formData.name.trim() ||
-            !formData.email.trim() ||
-            !formData.message.trim()
-        ) {
-            showStatus(
-                "Please enter your name, email, and message.",
-                "error"
-            );
+        // Client-side validation: show an error under each invalid field and move focus to the first one
+        const errors = validateFields(formData);
+        setFieldErrors(errors);
+
+        if (Object.keys(errors).length > 0) {
+            setStatusMessage("");
+
+            if (errors.name) nameRef.current?.focus();
+            else if (errors.email) emailRef.current?.focus();
+            else messageRef.current?.focus();
+
             return;
         }
 
@@ -367,7 +435,6 @@ export default function Contact() {
                                 variants={containerItem}
                                 className="contact-card"
                                 href="mailto:adgolden301@gmail.com"
-                                aria-label="Send an email to Allison Golden"
                             >
 
                                 {/* Icon */}
@@ -406,7 +473,6 @@ export default function Contact() {
                                 variants={containerItem}
                                 className="contact-card"
                                 href="https://www.linkedin.com/in/allison-golden301"
-                                aria-label="View Allison Golden's LinkedIn profile (opens in a new tab)"
                                 target="_blank"
                                 rel="noopener noreferrer"
                             >
@@ -440,6 +506,7 @@ export default function Contact() {
                                         "
                                     >
                                         linkedin.com/in/allison-golden301
+                                        <span className="sr-only"> (opens in new tab)</span>
                                     </p>
                                 </div>
                             </m.a>
@@ -449,7 +516,6 @@ export default function Contact() {
                                 variants={containerItem}
                                 className="contact-card"
                                 href="https://github.com/AllisonG399"
-                                aria-label="View Allison Golden's GitHub profile (opens in a new tab)"
                                 target="_blank"
                                 rel="noopener noreferrer"
                             >
@@ -482,6 +548,7 @@ export default function Contact() {
                                         "
                                     >
                                        github.com/AllisonG399
+                                        <span className="sr-only"> (opens in new tab)</span>
                                     </p>
                                 </div>
                             </m.a>
@@ -491,7 +558,6 @@ export default function Contact() {
                                 variants={containerItem} 
                                 className="contact-card"
                                 href="https://www.google.com/maps/place/St+Robert,+MO/@37.8249831,-92.1443954,12z/data=!3m1!4b1!4m6!3m5!1s0x87dadd7b8de6051b:0xc662e12992dc3554!8m2!3d37.8280961!4d-92.1776664!16zL20vMHd6aG4?entry=ttu&g_ep=EgoyMDI2MDUyNi4wIKXMDSoASAFQAw%3D%3D"
-                                aria-label="View St. Robert, Missouri on Google Maps (opens in a new tab)"
                                 target="_blank"
                                 rel="noopener noreferrer"
                             >
@@ -524,6 +590,7 @@ export default function Contact() {
                                         "
                                     >
                                         St Robert, Missouri
+                                        <span className="sr-only"> (opens in new tab)</span>
                                     </p>
                                 </div>
                             </m.a>
@@ -581,6 +648,8 @@ export default function Contact() {
                             aria-labelledby="contact-form-heading"
                             aria-busy={isSending}
                             onSubmit={sendEmail}
+                            // Our own per-field messages replace the browser's pop-ups so feedback is consistent
+                            noValidate
                             className="mt-6 flex flex-col gap-6"
                         >
 
@@ -602,9 +671,10 @@ export default function Contact() {
                                         className="contact-label"
                                     >
                                         Name
+                                        <RequiredMark />
                                     </label>
 
-                                    <div className="contact-input-container">
+                                    <div className={`contact-input-container ${fieldErrors.name ? "border-highlight" : ""}`}>
 
                                         <img
                                             src="/icons/ui/name-icon.png"
@@ -615,6 +685,9 @@ export default function Contact() {
 
                                         <input
                                             id="contact-name"
+                                            ref={nameRef}
+                                            aria-invalid={fieldErrors.name ? true : undefined}
+                                            aria-describedby={fieldErrors.name ? "contact-name-error" : undefined}
                                             type="text"
                                             name="name"
                                             value={formData.name}
@@ -626,6 +699,8 @@ export default function Contact() {
                                             autoComplete="name"
                                         />
                                     </div>
+
+                                    <FieldError id="contact-name-error" message={fieldErrors.name} />
                                 </m.div>
 
                                 {/* Email */}
@@ -637,9 +712,10 @@ export default function Contact() {
                                         className="contact-label"
                                     >
                                         Email
+                                        <RequiredMark />
                                     </label>
 
-                                    <div className="contact-input-container">
+                                    <div className={`contact-input-container ${fieldErrors.email ? "border-highlight" : ""}`}>
 
                                         <img
                                             src="/icons/ui/envelope-icon.png"
@@ -650,6 +726,9 @@ export default function Contact() {
 
                                         <input
                                             id="contact-email"
+                                            ref={emailRef}
+                                            aria-invalid={fieldErrors.email ? true : undefined}
+                                            aria-describedby={fieldErrors.email ? "contact-email-error" : undefined}
                                             type="email"
                                             name="email"
                                             value={formData.email}
@@ -661,6 +740,8 @@ export default function Contact() {
                                             autoComplete="email"
                                         />
                                     </div>
+
+                                    <FieldError id="contact-email-error" message={fieldErrors.email} />
                                 </m.div>
                             </m.div>
 
@@ -716,22 +797,10 @@ export default function Contact() {
                                     className="contact-label"
                                 >
                                     Message
+                                    <RequiredMark />
                                 </label>
 
-                                <div
-                                    className="
-                                        flex items-start
-                                        rounded-2xl
-                                        border border-border/20
-                                        bg-highlight/5
-                                        px-3 py-3
-                                        transition-all duration-300
-                                        focus-within:border-hover
-                                        focus-within:bg-hover/5
-                                        focus-within:shadow-lg
-                                        focus-within:shadow-accent/10
-                                    "
-                                >
+                                <div className={`contact-input-container items-start ${fieldErrors.message ? "border-highlight" : ""}`}>
 
                                     <img
                                         src="/icons/ui/chat-icon.png"
@@ -742,6 +811,9 @@ export default function Contact() {
 
                                     <textarea
                                         id="contact-message"
+                                        ref={messageRef}
+                                        aria-invalid={fieldErrors.message ? true : undefined}
+                                        aria-describedby={fieldErrors.message ? "contact-message-error" : undefined}
                                         name="message"
                                         value={formData.message}
                                         onChange={handleChange}
@@ -762,6 +834,8 @@ export default function Contact() {
                                         spellCheck
                                     />
                                 </div>
+
+                                <FieldError id="contact-message-error" message={fieldErrors.message} />
                             </m.div>
 
                             {/* Honey Pot */}

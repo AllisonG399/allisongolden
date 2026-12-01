@@ -275,14 +275,17 @@ body {
     md:text-base;
   }
 
+  /* Form field box. The input inside has no outline of its own,
+     so the box shows a highlight ring while the field has focus. */
   .contact-input-container {
       @apply flex items-center
       rounded-2xl
-      border border-border/20
+      border border-fieldBorder
       bg-highlight/5
       px-3 py-3
       transition-all duration-300
-      focus-within:border-hover
+      focus-within:border-highlight
+      focus-within:ring-2 focus-within:ring-highlight
       focus-within:bg-hover/5
       focus-within:shadow-lg
       focus-within:shadow-accent/10;
