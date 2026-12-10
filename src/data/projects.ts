@@ -10,6 +10,18 @@ const boothBuddyTech = [
     { name: "Kotlin Coroutines" },
 ];
 
+const sonoruneTech = [
+    { name: "Java 21" },
+    { name: "JavaFX" },
+    { name: "SQLite" },
+    { name: "JDBC" },
+    { name: "Flyway" },
+    { name: "Gradle" },
+    { name: "MVVM" },
+    { name: "JUnit" },
+    { name: "GitHub Actions" },
+];
+
 const loveLetterTech = [
     { name: "React" },
     { name: "Vite" },
@@ -70,7 +82,6 @@ export const projects: Project[] = [
             }
         ],
         video: "/projects/boothbuddy/boothbuddy-video.mp4",
-        // TODO: check this matches what the video actually shows
         videoDescription:
             `A screen recording of BoothBuddy running on an Android phone. It walks through the main screens: managing inventory, working out a selling price with the Quick Pricing Calculator, and viewing sales reports and business insights. There is no narration, only background music.`,
         photo: "/projects/boothbuddy/boothbuddy-cover.png",
@@ -80,6 +91,63 @@ export const projects: Project[] = [
         liveLink: "",
         caseStudy: "/projects/boothbuddy/case-study-boothbuddy.pdf",
         inProgress: true,
+    },
+
+    {
+        id: "sonorune",
+        name: "Sonorune",
+        type: "Desktop App",
+        detailShort:
+            `A local-first Windows desktop application that automatically records YouTube Music listening history, shows the five most recent songs, and publishes a self-updating music card to a GitHub profile.`,
+        detail: [
+            `Sonorune is an open-source desktop application that keeps a private record of the music I listen to. I had been using Last.fm to power the "currently listening" card on my GitHub profile, but its API began requiring a paid subscription. Rather than give up the card, I built my own replacement that needs no account or subscription and stores the listening history on my own computer.`,
+            `The Web Scrobbler browser extension detects what is playing on YouTube Music and sends each event to a small HTTP server inside Sonorune. The application validates the event, filters out duplicates, saves the completed play to a SQLite database, and updates the window with the current song and the five most recent plays, including album artwork.`,
+            `The application is built in Java 21 and JavaFX as a multi-module Gradle project. A core module holds the business rules, an infrastructure module handles the database, network, and file system, and an app module contains the interface, which follows MVVM. Gradle enforces these boundaries, so code that crosses them does not compile. Data access uses plain JDBC, with Flyway managing database migrations.`,
+            `Reliability was one of the main challenges, because Web Scrobbler never resends an event. Sonorune saves each play before replying to the extension. If the database is unavailable, the play is kept in a separate file and retried later. The application also checks the database for damage at startup and backs it up before any upgrade.`,
+            `Privacy and security shaped the design as well. The server accepts connections only from the same computer and requires a secret token, artwork is downloaded only from approved sources, and the GitHub token is kept in the operating system's secure storage. There is no telemetry, and nothing is published unless the user turns it on.`,
+            `The GitHub music card brings the project back to its original purpose. Sonorune draws the card as an SVG in the same visual style as the application and publishes it through the GitHub API, at most every ten minutes and only when something has changed.`,
+            `I released version 0.1.0 with a Windows installer that includes everything needed to run the application. Building Sonorune took me through the full life of a desktop product, from architecture and interface design to testing, packaging, and release.`,
+        ],
+        skills: sonoruneTech,
+        achievements: [
+            {
+                id: "1",
+                desc: `Designed and released an open-source Java 21 and JavaFX desktop application, replacing a paid third-party API with a free, local-first alternative`
+            },
+            {
+                id: "2",
+                desc: `Structured the application into three Gradle modules with compiler-enforced boundaries, using MVVM to keep the interface separate from business logic`
+            },
+            {
+                id: "3",
+                desc: `Built a local webhook server that authenticates, validates, and deduplicates listening events from a browser extension`
+            },
+            {
+                id: "4",
+                desc: `Protected against lost data by saving each play before replying, with a fallback file and automatic retries when the database is unavailable`
+            },
+            {
+                id: "5",
+                desc: `Designed a SQLite database with Flyway migrations, startup integrity checks, and automatic backups before upgrades`
+            },
+            {
+                id: "6",
+                desc: `Created a self-updating GitHub profile card, rendered as an SVG and published through the GitHub API with securely stored credentials`
+            },
+            {
+                id: "7",
+                desc: `Automated testing, code-quality checks, and Windows installer builds using GitHub Actions`
+            }
+        ],
+        video: "/projects/sonorune/sonorune-video.mp4",
+        videoDescription:
+            `A 52-second demo of Sonorune. It explains why the app was built and how it works, then shows the three-step setup, the background recording settings, the app updating as a song plays and is saved, its reliability features, and the GitHub profile card. There is no narration, only background music.`,
+        photo: "/projects/sonorune/sonorune-cover.png",
+        photoWidth: 2560,
+        photoHeight: 1440,
+        link: "https://github.com/AllisonG399/Sonorune",
+        liveLink: "",
+        caseStudy: "/projects/sonorune/case-study-sonorune.pdf",
     },
 
     {
@@ -126,7 +194,6 @@ export const projects: Project[] = [
             }
         ],
         video: "/projects/love-letter/loveletter-video.mp4",
-        // TODO: check this matches what the video actually shows
         videoDescription:
             `A screen recording of the Love Letter web app. It shows a letter being created and customized with a theme, animations, and memories, then opened from its shareable link and played through as an interactive story, one scene at a time. There is no narration, only background music.`,
         photo: "/projects/love-letter/loveletter-cover.png",
