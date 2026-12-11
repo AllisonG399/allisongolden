@@ -32,7 +32,7 @@ const heroCards = [
         title: "Education",
         description: [
             "Pennsylvania State University",
-            "Information Sciences and Technology (Application Developement)",
+            "Information Sciences and Technology (Application Development)",
             "GPA: 3.84",
         ],
         layout: "items-center -mx-2 pl-1 pr-1 translate-y-1 md:-mx-6",
@@ -172,7 +172,7 @@ export default function Hero() {
                             </span>
 
                             <span className="sr-only">
-                                a Web Developer, Android Developer, and Software Engineer
+                                {" "}a Web Developer, Android Developer, and Software Engineer
                             </span>
 
                             <p className="

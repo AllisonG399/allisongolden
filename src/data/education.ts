@@ -239,7 +239,7 @@ export const codecademyFullStackCoursework: CodecademyTrack[] = [
             "Redux & Global State",
             "Testing with Jest & Mocha",
             "Frontend Deployment",
-            "Coollaborative Git Workflows",
+            "Collaborative Git Workflows",
         ],
         img: "/icons/ui/frontend-symbol.png"
     },
