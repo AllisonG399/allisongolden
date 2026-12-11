@@ -88,13 +88,6 @@ export default function Footer() {
                                         md:hidden lg:flex
                                         "
                                     >
-                                        <p className="
-                                            text-accent text-xs font-heading1 font-semibold uppercase
-                                            md:text-sm
-                                            "
-                                        >
-                                            Aspiring
-                                        </p>
 
                                         <p className="
                                             text-accent text-xs font-heading1 font-semibold uppercase
@@ -114,14 +107,6 @@ export default function Footer() {
                                 lg:hidden
                                 "
                             >
-                                <p 
-                                    className="
-                                        text-accent text-sm font-heading1 font-semibold uppercase
-                                    "
-                                    aria-hidden="true"
-                                >
-                                    Aspiring
-                                </p>
 
                                 <p 
                                     className="
@@ -133,7 +118,7 @@ export default function Footer() {
                                 </p>
 
                                 <span className="sr-only">
-                                    Aspiring Web Developer, Android Developer, and Software Engineer.
+                                    Web Developer, Android Developer, and Software Engineer.
                                 </span>
                             </div>
 
