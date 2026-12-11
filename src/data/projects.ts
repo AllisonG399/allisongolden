@@ -3,11 +3,14 @@ import type { Project } from "@/types/project";
 const boothBuddyTech = [
     { name: "Kotlin" },
     { name: "XML" },
-    { name: "SQLite" },
-    { name: "Android Studio" },
-    { name: "MVVM" },
     { name: "Room" },
+    { name: "MVVM" },
+    { name: "SQLite" },
     { name: "Kotlin Coroutines" },
+    { name: "PdfDocument" },
+    { name: "MPAndroidChart" },
+    { name: "JUnit" },
+    { name: "Android Studio" },
 ];
 
 const sonoruneTech = [
@@ -29,6 +32,7 @@ const loveLetterTech = [
     { name: "CSS3" },
     { name: "Framer Motion" },
     { name: "Pako" },
+    { name: "Canvas API" },
     { name: "Client-side data encoding/decoding" },
     { name: "Custom hash routing" },
 ];
@@ -39,46 +43,43 @@ export const projects: Project[] = [
         name: "BoothBuddy",
         type: "Android App",
         detailShort:
-            `An offline-first Android application that helps independent booth vendors manage inventory, optimize pricing, track sales, and understand business performance through centralized data and reporting.`,
+            `An Android application that stores all its data on the device and helps independent booth vendors manage inventory, optimize pricing, track sales, and understand business performance through centralized data and reporting.`,
         detail: [
-            `BoothBuddy is an Android application designed for independent booth vendors who need a practical way to manage inventory, pricing, sales, and booth performance from a single mobile application. The project began as an effort to replace fragmented manual workflows and spreadsheets with a centralized, easy-to-use tool built around the way booth vendors actually operate. As the application evolved, the focus expanded beyond basic inventory management into pricing calculations, sales analysis, inventory aging, top-seller tracking, profitability insights, and business reporting.`,
-            `The application is built in Kotlin using Android Studio and XML-based layouts, with an MVVM architecture separating the user interface, business logic, and data layer. Room provides the local persistence layer over SQLite, with entities and DAO interfaces used to organize database operations and keep data access structured and maintainable. The application follows an offline-first approach so core inventory and business-management functionality remains available without requiring a constant network connection.`,
-            `Kotlin Coroutines are used for asynchronous database operations and other background work to keep the user interface responsive while data is being loaded, updated, or processed. The application also uses structured navigation and reusable Android components to keep the interface consistent across its different management screens.`,
-            `A major feature is the Quick Pricing Calculator, which combines product cost, desired profit margin, labor time, labor rate, commission, and booth expenses to help vendors determine a practical selling price rather than relying on manual calculations. This business logic was designed around real operational inputs so the application can provide more useful pricing guidance than a basic markup calculator.`,
-            `Inventory features support product tracking, pricing information, inventory status, aging inventory, and top-selling products. Reporting and analytics features provide vendors with a clearer view of sales and profitability through filtered data, visual insights, and generated PDF reports.`,
-            `Throughout development, I have focused on building the application as a complete Android system rather than only a collection of screens. This includes designing the database structure, separating application responsibilities through MVVM, handling asynchronous operations, validating business logic, considering offline behavior, and designing the interface around practical user workflows.`,
-            `The project has given me hands-on experience connecting Android UI development with persistent local data, application architecture, business rules, and reporting functionality in a single application.`,
-            `BoothBuddy is an ongoing project that I continue to improve as I learn more about application development and software architecture. Future development includes refining the UI and user experience, evolving the data layer from local storage toward cloud-based persistence, and expanding the application beyond Android toward cross-platform use.`,
+            `BoothBuddy started with a real problem: a booth vendor was pricing and tracking more than 800 items in a 50-page spreadsheet. Every new item meant working out a price by hand, and finding what had sold, or what had been sitting on the shelf too long, meant scrolling through pages of rows. I built BoothBuddy to replace that spreadsheet, and the vendor has used it every day for about a year.`,
+            `The core of the app is the pricing calculator. Instead of applying a flat markup, it applies the vendor's profit margin to the item's cost, adds labor (time spent multiplied by the hourly rate), and then raises the total so the booth's commission comes out of the sale price instead of the vendor's profit. Booth rent is handled separately: the dashboard and monthly reports subtract it, so profit figures reflect what the vendor really keeps.`,
+            `Day to day, the vendor adds items, logs sales, and checks stock both in the booth and in backstock. The app flags aging stock, items that have gone unsold for too long, so the vendor can decide what to mark down or rotate out. Monthly reports show sales, profit, and how fast each category sells, with charts built using MPAndroidChart, and both reports can be exported as PDFs using Android's PdfDocument.`,
+            `The app is written in Kotlin with XML layouts and follows MVVM: activities and fragments handle only the display, ViewModels hold screen state and business logic, and a repository layer sits between them and the database. Everything is stored on the device using Room over SQLite, so the app works without a connection. With more than 800 items and a year of sales history, I tuned the queries so that filtering and totals are done in the database rather than in memory, and database work runs in coroutines to keep the interface responsive. Because the vendor depends on that data, the database has gone through seven schema versions using Room migrations, and the app includes backup and restore, with each backup recording the app and schema version so it can be restored safely.`,
+            `Pricing and profit are the calculations the vendor relies on most, so they are covered by unit tests, along with tests for the ViewModels, the database queries, and each schema migration. BoothBuddy is at version 1.0 and in daily use. Next, I plan to build screens for features the database already supports: mileage, receipts, time logs, inventory audits, and transfers between booth and backstock. Longer term, I'd like to add cloud sync and take the app beyond Android.`,
         ],
         skills: boothBuddyTech,
         achievements: [
             {
                 id: "1",
-                desc: `Built a Kotlin-based Android application in Android Studio using XML layouts and MVVM architecture to separate UI, business logic, and data responsibilities`
+                desc: `Replaced a vendor's 50-page pricing spreadsheet with an Android app that has been in daily use for about a year, managing more than 800 items`
             },
             {
                 id: "2",
-                desc: `Implemented an offline-first local data layer using Room and SQLite, with structured entities and DAO interfaces for maintainable database operations`
+                desc: `Designed a pricing calculator that sets selling prices from item cost, profit margin, and labor time and rate, then adjusts for the booth's commission so it doesn't eat into profit`
             },
             {
                 id: "3",
-                desc: `Optimized app performance and responsiveness using Kotlin Coroutines for asynchronous data operations`
+                desc: `Structured the app with MVVM, using ViewModels and a repository layer to keep business logic out of activities and fragments`
             },
             {
                 id: "4",
-                desc: `Designed a Quick Pricing Calculator that combines product cost, desired profit margin, labor time, labor rate, commission, and booth expenses to support practical pricing decisions`
+                desc: `Kept the app responsive with 800+ items and a year of sales history by moving filtering and totals into Room queries and running database work in coroutines`
             },
             {
                 id: "5",
-                desc: `Developed inventory management workflows for tracking products, pricing, inventory status, aging inventory, and top-selling items`
+                desc: `Moved the database through seven schema versions with Room migrations, and added backup and restore that records the app and schema version, so no real data was lost`
             },
             {
                 id: "6",
-                desc: `Built reporting and analytics functionality with filtering, visual business insights, and PDF report generation for vendor performance tracking`
+                desc: `Built monthly sales and category reports with MPAndroidChart charts and PDF export, plus aging-stock alerts for both booth and backstock inventory`
             },
             {
                 id: "7",
-                desc: `Designed application workflows around real-world booth vendor operations, translating business requirements into mobile features and data-driven functionality`
+                desc: `Covered the pricing and profit calculations, ViewModels, database queries, and schema migrations with automated tests`
             }
         ],
         video: "/projects/boothbuddy/boothbuddy-video.mp4",
@@ -87,10 +88,9 @@ export const projects: Project[] = [
         photo: "/projects/boothbuddy/boothbuddy-cover.png",
         photoWidth: 1211,
         photoHeight: 2474,
-        link: "https://github.com/AllisonG399/BoothBuddy",
+        link: "",
         liveLink: "",
-        caseStudy: "/projects/boothbuddy/case-study-boothbuddy.pdf",
-        inProgress: true,
+        caseStudy: "/projects/boothbuddy/case-study-boothbuddy.pdf"
     },
 
     {
@@ -136,7 +136,7 @@ export const projects: Project[] = [
             },
             {
                 id: "7",
-                desc: `Automated testing, code-quality checks, and Windows installer builds using GitHub Actions`
+                desc: `Wrote 613 JUnit tests and GitHub Actions workflows that run tests and code-quality checks and build the Windows installer, and recorded design choices in 18 architecture decision records`
             }
         ],
         video: "/projects/sonorune/sonorune-video.mp4",
@@ -155,12 +155,11 @@ export const projects: Project[] = [
         name: "Love Letter",
         type: "Interactive Web Application",
         detailShort:
-            `An interactive web application that allows users to create personalized, shareable love letters with custom styling, animations, and interactive story experiences.
-            Each letter is encoded into a unique, time-limited URL, allowing it to be shared without requiring backend storage.`,
+            `An interactive web app for creating personalized, shareable love letters with custom styling, animations, and story-style scenes. Each letter is compressed into its own time-limited link, so it can be shared without a server.`,
         detail: [
-            `Love Letter is a dynamic web application designed to transform a simple message into a personalized, interactive experience. Users can create either a concise static card or a fully interactive story-style letter, customizing content, visual themes, animations, and personal memories. The story experience guides recipients through a sequence of interactive scenes, progressively revealing each part of the letter rather than presenting everything on a single page.`,
-            `All letter data - including content, styling, expiration settings, and passcode protection - is compressed and encoded directly into a shareable URL, eliminating the need for server-side storage. A custom hash-based routing system handles navigation and decodes the letter data when the shared link is opened. The application also supports user-added images, responsive layouts, and animated transitions across desktop and mobile devices.`,
-            `Throughout development, I focused on creating an experience that balances personalization and visual storytelling with intuitive navigation and accessibility. The result is a lightweight, client-side application that combines frontend development, interaction design, and creative problem-solving.`,
+            `Love Letter turns a simple message into something the recipient experiences rather than just reads. The sender chooses between a short static card and a story-style letter, then customizes the content, theme, animations, and personal memories with photos. The story version guides the recipient through a series of animated scenes, revealing the letter one part at a time instead of all on one page.`,
+            `There is no back end. All of a letter's data, including its content, styling, passcode, and expiration date, is compressed with Pako and encoded into the shareable link. A custom hash-based router handles navigation and decodes the letter when the link is opened. Every letter requires a passcode of at least four characters and expires after 1, 3, or 7 days. Photos are resized and compressed in the browser so they fit inside the link.`,
+            `I focused on making the experience feel personal while keeping it easy to follow on both desktop and mobile. Building it without a server taught me how much data a URL can realistically carry, and how to design around that limit.`,
         ],
         skills: loveLetterTech,
         achievements: [
@@ -170,11 +169,11 @@ export const projects: Project[] = [
             },
             {
                 id: "2",
-                desc: `Designed two distinct user experiences—a concise static card and an interactive story format—with customizable content, themes, animations, and memories`
+                desc: `Designed two experiences, a short static card and an interactive story, each with customizable content, themes, animations, and memories`
             },
             {
                 id: "3",
-                desc: `Implemented passcode protection and expiration logic to provide controlled, time-limited access to shared letters`
+                desc: `Required a passcode (at least 4 characters) and an expiration of 1, 3, or 7 days for every letter, checked in the browser when the link is opened`
             },
             {
                 id: "4",
@@ -186,11 +185,11 @@ export const projects: Project[] = [
             },
             {
                 id: "6",
-                desc: `Implemented responsive layouts and interactions optimized for desktop and mobile screen sizes`
+                desc: `Built responsive layouts and interactions for desktop and mobile`
             },
             {
                 id: "7",
-                desc: `Implemented client-side image processing and compression for user-added memory images`
+                desc: `Resized and compressed user-added photos in the browser with the Canvas API so they fit inside the shareable link`
             }
         ],
         video: "/projects/love-letter/loveletter-video.mp4",
