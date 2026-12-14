@@ -13,9 +13,7 @@ import { faFileArrowDown } from "@fortawesome/free-solid-svg-icons";
 {/* Skills list doubled so the marquee loops seamlessly */}
 const loopSkills = [...techStack, ...techStack];
 
-{/* The three overlapping "About" cards.
-    closedOffset: how far each card sits down (partly hidden) on medium screens and up,
-    plus the hover/focus rise. openOffset: the raised position once tapped open. */}
+{/* About Hero Cards */}
 const heroCards = [
     {
         title: "Development Focus",
@@ -54,9 +52,6 @@ const heroCards = [
     },
 ];
 
-{/* Same raised glow the cards get on hover (.card-container:hover in globals.css),
-    reused for keyboard focus and for a card that has been tapped open.
-    The outline is a ring (not a border) so it doesn't change the card's size and re-wrap the text. */}
 const raisedCardStyle = {
     focus: "has-[:focus-visible]:shadow-[0_-5px_35px_0] has-[:focus-visible]:shadow-hover/80",
     open: "shadow-[0_-5px_35px_0] shadow-hover/80 ring-1 ring-hover/50",
@@ -356,11 +351,7 @@ export default function Hero() {
                             "
                         >
 
-                            {/* Column 2 - Row 1 - Main 3 Card Container
-                                overflow-clip (with overflow-hidden as a fallback for older browsers) clips the
-                                cards without making this box scrollable. With overflow-hidden alone, focusing a
-                                card (tap or Tab) made the browser scroll this box, lifting every card up and
-                                leaving a gap above the skills strip. The column wrapper above does the same. */}
+                            {/* Column 2 - Row 1 - Main 3 Card Container */}
                             <m.div 
                                 variants={iconItem}
                                 className=" flex flex-col min-w-0 min-h-0 group overflow-hidden overflow-clip"
@@ -390,9 +381,7 @@ export default function Hero() {
                                     </div>
                                 </div>
 
-                                {/* Cards Container
-                                    Each card is a button: it rises on hover, on keyboard focus,
-                                    and toggles open on tap/click (one card open at a time). */}
+                                {/* Cards Container */}
                                 <div className="
                                     flex justify-center overflow-visible
                                     pt-4 pl-2 pr-2
@@ -405,9 +394,6 @@ export default function Hero() {
                                         const titleId = `${cardIdPrefix}-title-${index}`;
                                         const descriptionId = `${cardIdPrefix}-description-${index}`;
 
-                                        {/* The card stays a plain div so it sizes exactly like the original design
-                                            in every browser (Safari doesn't stretch <button> flex items the same way).
-                                            A transparent button covers the whole card for tap/click and keyboard focus. */}
                                         return (
                                             <div
                                                 key={card.title}
@@ -506,9 +492,7 @@ export default function Hero() {
                                 </div>
                             </m.div>
 
-                            {/* Column 2 - Row 3 - Description Container
-                                CSS animation (not Framer) because this text is the page's
-                                Largest Contentful Paint element. */}
+                            {/* Column 2 - Row 3 - Description Container */}
                             <div
                                 className="
                                     animate-fade-up motion-reduce:animate-none [animation-delay:150ms]
@@ -523,7 +507,7 @@ export default function Hero() {
                                     lg:text-xl
                                     "
                                 >
-                                    I build beyond the brief — transforming ideas into accessible, impactful solutions.
+                                    I start with the problem, not the code.
                                 </p>
 
                                 <div className="h-0.5 w-1/4 bg-accent/50 rounded-full mt-2"/>
@@ -536,11 +520,8 @@ export default function Hero() {
                                     xl:text-lg
                                     "
                                 >
-                                    I create software that combines thoughtful design, reliable functionality, and real-world impact.
-                                    My process starts with understanding the problem, then building solutions that are intuitive, accessible, and adaptable across devices.
-                                    I prioritize user experience by creating applications that are easy to navigate, inclusive, and thoughtfully designed for anyone — whether
-                                    viewed on a phone, tablet, or desktop. From business management tools to interactive web experiences, I focus on building technology
-                                    that genuinely helps people succeed.
+                                    Before building anything, I take the time to understand how people work, what they need, and where existing processes fall short. Then I build applications around those needs: intuitive, accessible, responsive and reliable.
+                                    I think beyond whether the code works. When applications handle real data, I consider what happens when things go wrong, building with data integrity, safe updates, error handling and maintainability in mind. Software is successful when it solves real problems and makes a real difference for the people who use it.
                                 </p>
                             </div>
                         </m.div>
