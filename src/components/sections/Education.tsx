@@ -336,7 +336,7 @@ export default function Education() {
                                                 secondary-body-text
                                             "
                                         >
-                                            GPA: 3.84
+                                            Degree requirements complete; internship credit pending | GPA: 3.84
                                         </m.p>
 
                                         {/* Description --> Medium to Large Screen ONLY */}
@@ -446,8 +446,6 @@ export default function Education() {
                                                         >
 
                                                             {/* Coursework Category --> Expands to show list of courses */}
-                                                            {/* The heading wraps the button (a heading inside a button loses its heading role).
-                                                                The h5 has no styles of its own, so it looks the same as before. */}
                                                             <h5>
                                                                 <button 
                                                                     onClick={() => handleToggle(index)}

@@ -145,8 +145,9 @@ export default function Expertise() {
                             whileInView="show"
                             viewport={{ once: true, amount: 0.2 }}
                             className="
-                                grid grid-cols-1 gap-2 pt-3 
-                                md:grid-cols-3
+                                grid grid-cols-1 gap-3 pt-3 
+                                sm:grid-cols-2
+                                lg:grid-cols-4
                             "
                         >
 
@@ -167,8 +168,7 @@ export default function Expertise() {
                                     </span>
 
                                     <span className="
-                                        font-body text-textMuted uppercase text-sm 
-                                        md:text-base
+                                        font-body text-textMuted uppercase text-sm leading-snug
                                         "
                                     >
                                         {stat.label}

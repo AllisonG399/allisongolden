@@ -2,9 +2,10 @@ import type { SkillGroup, Stat } from "@/types/skills";
 
 /* "At a Glance" headline numbers */
 export const atAGlance: Stat[] = [
-    { value: "3+", label: "Years building web and mobile applications" },
-    { value: "1+", label: "Real world systems developed" },
-    { value: "10+", label: "Key features shipped" },
+    { value: "3+", label: "Years learning and building apps" },
+    { value: "1 yr", label: "BoothBuddy in daily use by a real business" },
+    { value: "600+", label: "Commits since 2023" },
+    { value: "613+", label: "Automated tests in Sonorune" },
 ];
 
 /* "Core stack" cards, rendered in this order */
