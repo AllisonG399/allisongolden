@@ -18,7 +18,7 @@ const heroCards = [
     {
         title: "Development Focus",
         description: [
-            "Full-stack application development with React, Next.js, Kotlin, Java, and database-driven systems.",
+            "Android, desktop and web development with Kotlin, Java, React and Next.js, backed by SQL databases",
         ],
         layout: "items-start pl-2 pr-4 -rotate-3 translate-y-2",
         textAlign: "text-left",
@@ -42,7 +42,7 @@ const heroCards = [
     {
         title: "Projects",
         description: [
-            "Built 3+ applications, including BoothBuddy — a business management system for inventory, sales, and financial tracking.",
+            "Built 3+ applications, including BoothBuddy, an Android app that has run a real booth business every day for a year",
         ],
         layout: "items-end pl-4 pr-2 rotate-3 translate-y-2",
         textAlign: "text-right",

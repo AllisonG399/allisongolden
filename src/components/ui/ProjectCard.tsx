@@ -570,7 +570,7 @@ export default function ProjectCard({
                         </m.div>
 
                         {/* Button Links - last on small screens, under the intro on medium +
-                            GitHub is the main (solid) button since every project has one; the rest are outlined */}
+                            GitHub is the main (solid) button when present; the rest are outlined */}
                         <m.div
                             variants={item}
                             initial="hidden"
@@ -584,26 +584,28 @@ export default function ProjectCard({
                                 md:justify-start
                             "
                         >
-                            {/* GitHub - main */}
-                            <a
-                                href={project.link}
-                                aria-label={`View GitHub: ${project.name} source code (opens in new tab)`}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="link-button link-button-primary group"
-                            >
-                                <FontAwesomeIcon
-                                    icon={faGithub}
-                                    aria-hidden="true"
-                                    className="link-button-icon"
-                                />
-                                <span>View GitHub</span>
-                                <FontAwesomeIcon
-                                    icon={faArrowUpRightFromSquare}
-                                    aria-hidden="true"
-                                    className="link-button-arrow"
-                                />
-                            </a>
+                            {/* GitHub - main (only shown when the project has a repo link) */}
+                            {project.link && (
+                                <a
+                                    href={project.link}
+                                    aria-label={`View GitHub: ${project.name} source code (opens in new tab)`}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="link-button link-button-primary group"
+                                >
+                                    <FontAwesomeIcon
+                                        icon={faGithub}
+                                        aria-hidden="true"
+                                        className="link-button-icon"
+                                    />
+                                    <span>View GitHub</span>
+                                    <FontAwesomeIcon
+                                        icon={faArrowUpRightFromSquare}
+                                        aria-hidden="true"
+                                        className="link-button-arrow"
+                                    />
+                                </a>
+                            )}
 
                             {/* Live Website */}
                             {project.liveLink && (
