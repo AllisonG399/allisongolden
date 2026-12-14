@@ -37,7 +37,7 @@ const raleway = Raleway({
 // Website metadata
 export const metadata: Metadata = {
   title: "Allison Golden",
-  description: "Portfolio website for Allison Golden",
+  description: "Allison Golden, software developer building Android, desktop and web apps with Kotlin, Java, React and Next.js",
   icons: {
      icon: [
       { url: "/favicons/favicon_32x32.png", sizes: "32x32", type: "image/png" },
