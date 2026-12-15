@@ -27,14 +27,14 @@ const sonoruneTech = [
 
 const loveLetterTech = [
     { name: "React" },
-    { name: "Vite" },
     { name: "JavaScript" },
+    { name: "Vite" },
     { name: "CSS3" },
     { name: "Framer Motion" },
     { name: "Pako" },
     { name: "Canvas API" },
-    { name: "Client-side data encoding/decoding" },
-    { name: "Custom hash routing" },
+    { name: "Vitest" },
+    { name: "GitHub Actions" },
 ];
 
 export const projects: Project[] = [
@@ -173,24 +173,28 @@ export const projects: Project[] = [
             },
             {
                 id: "3",
-                desc: `Required a passcode (at least 4 characters) and an expiration of 1, 3, or 7 days for every letter, checked in the browser when the link is opened`
+                desc: `Wrote 24 unit tests with Vitest and set up GitHub Actions to run linting, tests and the build on every pull request`
             },
             {
                 id: "4",
-                desc: `Developed custom hash-based routing to manage navigation and encoded card data without relying on a traditional routing library`
+                desc: `Required a passcode (at least 4 characters) and an expiration of 1, 3, or 7 days for every letter, checked in the browser when the link is opened`
             },
             {
                 id: "5",
-                desc: `Created animated scene transitions and interactive elements using Framer Motion to support the storytelling experience`
+                desc: `Developed custom hash-based routing to manage navigation and encoded card data without relying on a traditional routing library`
             },
             {
                 id: "6",
-                desc: `Built responsive layouts and interactions for desktop and mobile`
+                desc: `Created animated scene transitions and interactive elements using Framer Motion to support the storytelling experience`
             },
             {
                 id: "7",
+                desc: `Built responsive layouts with reduced-motion support, screen-reader announcements, and dialogs that manage keyboard focus`
+            },
+            {
+                id: "8",
                 desc: `Resized and compressed user-added photos in the browser with the Canvas API so they fit inside the shareable link`
-            }
+            },
         ],
         video: "/projects/love-letter/loveletter-video.mp4",
         videoDescription:
