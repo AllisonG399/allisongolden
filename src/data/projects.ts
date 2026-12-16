@@ -25,6 +25,21 @@ const sonoruneTech = [
     { name: "GitHub Actions" },
 ];
 
+const abodeBaseTech = [
+    { name: "Java 21" },
+    { name: "Spring Boot" },
+    { name: "Next.js" },
+    { name: "React" },
+    { name: "TypeScript" },
+    { name: "Spring Security" },
+    { name: "Spring Data JPA" },
+    { name: "MySQL" },
+    { name: "Flyway" },
+    { name: "Tailwind CSS" },
+    { name: "JUnit" },
+    { name: "Mockito" },
+];
+
 const loveLetterTech = [
     { name: "React" },
     { name: "JavaScript" },
@@ -149,7 +164,62 @@ export const projects: Project[] = [
         liveLink: "",
         caseStudy: "/projects/sonorune/case-study-sonorune.pdf",
     },
-
+    {
+        id: "abodebase",
+        name: "AbodeBase",
+        type: "Full-Stack Web Application",
+        inProgress: true,
+        detailShort:
+            `A technology learning platform, currently in development, that will bring structured courses, short lessons, and study tools together in one place. The accounts API is built, the main screens are designed, and the website is next.`,
+        detail: [
+            `AbodeBase is a learning platform for college students and anyone learning technology. The idea came from my own experience: while learning software development, I often wished I had known one topic before starting another. Explanations, courses, and study tools usually live on separate sites, so AbodeBase is designed to bring them together and show learners where to start and what comes next.`,
+            `The project is in active development. So far I have built the accounts API, planned the content model, and designed the home, course, lesson, and admin editor screens. The website itself has not been built yet, so the cover image and video show interactive design mockups rather than the finished product.`,
+            `The API is written in Java 21 and Spring Boot and organized as a modular monolith, with MySQL for storage and Flyway managing database migrations. It supports registration, login with a username or email, and account deletion with a 30-day window to change your mind. The admin can view, disable, and re-enable accounts, and disabling one also ends that person's active sessions.`,
+            `Security decisions came first because the same login will protect the publishing tools. Login uses server-side sessions with an HTTP-only cookie instead of tokens in browser storage, passwords are hashed with BCrypt, and repeated login and registration attempts are limited. Nobody, including the admin, can change another person's username, email, or password.`,
+            `Lessons will be built from blocks, such as text, code, images, key words, and quizzes, in a drag-and-drop editor, so publishing never requires a code change. A lesson can be reused in several courses, and edits to a published lesson will stay private until they are published. Learners will be able to read without an account, and the planned signature feature lets signed-in learners highlight a sentence and turn it into a flashcard.`,
+            `Next, I am connecting the website to the API, then building courses, lessons, and the block editor for the first public release. Flashcards, learner accounts, progress tracking, search, and learning paths will follow.`,
+        ],
+        skills: abodeBaseTech,
+        achievements: [
+            {
+                id: "1",
+                desc: `Built a Spring Boot REST API for registration, login, account deletion, and admin user management, backed by MySQL and versioned Flyway migrations`
+            },
+            {
+                id: "2",
+                desc: `Implemented session-based authentication with Spring Security, BCrypt password hashing, role-based access, and CSRF protection`
+            },
+            {
+                id: "3",
+                desc: `Limited repeated login and registration attempts, and ended a user's active sessions when the admin disables their account`
+            },
+            {
+                id: "4",
+                desc: `Wrote 84 unit and integration tests with JUnit, Mockito, and MockMvc, covering validation, permissions, rate limits, and account deletion`
+            },
+            {
+                id: "5",
+                desc: `Designed a content model in which one lesson can be reused across several courses and draft edits stay separate from what readers see`
+            },
+            {
+                id: "6",
+                desc: `Designed the logo, visual style, and interactive mockups for the public site and the drag-and-drop lesson editor`
+            },
+            {
+                id: "7",
+                desc: `Recorded the main technical choices, including content structure, hosting, and image storage, in 7 architecture decision records`
+            },
+        ],
+        video: "/projects/abodebase/abodebase-video.mp4",
+        videoDescription:
+            `A 69-second design preview of AbodeBase, using interactive mockups rather than the finished site. It shows the home page, a course outline, a lesson with a vocabulary definition and a quiz, a highlighted sentence becoming a flashcard, and a block being dragged in the lesson editor before publishing. It ends with what is built so far and what comes next. There is no sound.`,
+        photo: "/projects/abodebase/abodebase-cover.png",
+        photoWidth: 2560,
+        photoHeight: 1440,
+        link: "https://github.com/AllisonG399/AbodeBase",
+        liveLink: "",
+        caseStudy: "",
+    },
     {
         id: "lovestory",
         name: "Love Letter",
