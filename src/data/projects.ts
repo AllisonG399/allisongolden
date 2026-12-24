@@ -29,15 +29,31 @@ const abodeBaseTech = [
     { name: "Java 21" },
     { name: "Spring Boot" },
     { name: "Next.js" },
-    { name: "React" },
-    { name: "TypeScript" },
     { name: "Spring Security" },
     { name: "Spring Data JPA" },
+    { name: "Bean Validation" },
     { name: "MySQL" },
     { name: "Flyway" },
+    { name: "Maven" },
+    { name: "OpenAPI" },
+    { name: "React" },
+    { name: "TypeScript" },
     { name: "Tailwind CSS" },
+    { name: "ESLint" },
     { name: "JUnit" },
     { name: "Mockito" },
+    { name: "MockMvc" },
+    { name: "Testcontainers" },
+    { name: "ArchUnit" },
+    { name: "JaCoCo" },
+    { name: "Playwright" },
+    { name: "axe" },
+    { name: "Docker" },
+    { name: "GitHub Actions" },
+    { name: "Dependabot" },
+    { name: "TiDB Cloud" },
+    { name: "Render" },
+    { name: "Vercel" },
 ];
 
 const loveLetterTech = [
@@ -170,14 +186,15 @@ export const projects: Project[] = [
         type: "Full-Stack Web Application",
         inProgress: true,
         detailShort:
-            `A technology learning platform, currently in development, that will bring structured courses, short lessons, and study tools together in one place. The accounts API is built, the main screens are designed, and the website is next.`,
+            `A technology learning platform, currently in development, that will bring structured courses, short lessons, and study tools together in one place. The accounts API is built and running on a trial deployment, and the website's design system is in progress.`,
         detail: [
             `AbodeBase is a learning platform for college students and anyone learning technology. The idea came from my own experience: while learning software development, I often wished I had known one topic before starting another. Explanations, courses, and study tools usually live on separate sites, so AbodeBase is designed to bring them together and show learners where to start and what comes next.`,
-            `The project is in active development. So far I have built the accounts API, planned the content model, and designed the home, course, lesson, and admin editor screens. The website itself has not been built yet, so the cover image and video show interactive design mockups rather than the finished product.`,
-            `The API is written in Java 21 and Spring Boot and organized as a modular monolith, with MySQL for storage and Flyway managing database migrations. It supports registration, login with a username or email, and account deletion with a 30-day window to change your mind. The admin can view, disable, and re-enable accounts, and disabling one also ends that person's active sessions.`,
-            `Security decisions came first because the same login will protect the publishing tools. Login uses server-side sessions with an HTTP-only cookie instead of tokens in browser storage, passwords are hashed with BCrypt, and repeated login and registration attempts are limited. Nobody, including the admin, can change another person's username, email, or password.`,
+            `The project is in active development. So far I have built and deployed the accounts API, planned the content model, and designed the home, course, lesson, and admin editor screens. The website can already reach the API, and I am now building its colors, fonts, and shared components, so the cover image and video show interactive design mockups rather than the finished product.`,
+            `The API is written in Java 21 and Spring Boot and organized as a modular monolith, with MySQL for storage and Flyway managing database migrations. It supports registration, login with a username or email, and account deletion with a 30-day window to change your mind. The admin can view, disable, and re-enable accounts, and disabling one also ends that person's active sessions. The website sends its requests through its own address to the API, and its TypeScript types are generated from the API's OpenAPI description, so the two cannot quietly drift apart.`,
+            `Security decisions came first because the same login will protect the publishing tools. Login uses server-side sessions with a secure, HTTP-only cookie instead of tokens in browser storage, every change is protected against cross-site request forgery, passwords are hashed with BCrypt, and repeated login and registration attempts are limited. Nobody, including the admin, can change another person's username, email, or password, and sign-ups stay switched off on the live site until learner accounts are ready.`,
+            `I set up checks so the project stays reliable as it grows. Every pull request runs 109 automated tests, with the integration tests using a fresh MySQL database in Docker, plus a code coverage minimum, architecture rules that keep each part of the code in its own area, and linting and formatting checks. A trial version runs on Render, TiDB Cloud, and Vercel, and I record each major technical decision in an architecture decision record.`,
             `Lessons will be built from blocks, such as text, code, images, key words, and quizzes, in a drag-and-drop editor, so publishing never requires a code change. A lesson can be reused in several courses, and edits to a published lesson will stay private until they are published. Learners will be able to read without an account, and the planned signature feature lets signed-in learners highlight a sentence and turn it into a flashcard.`,
-            `Next, I am connecting the website to the API, then building courses, lessons, and the block editor for the first public release. Flashcards, learner accounts, progress tracking, search, and learning paths will follow.`,
+            `Next, I am finishing the design system and building the admin login screen, then courses, lessons, and the block editor for the first public release. Flashcards, learner accounts, progress tracking, search, and learning paths will follow.`,
         ],
         skills: abodeBaseTech,
         achievements: [
@@ -195,7 +212,7 @@ export const projects: Project[] = [
             },
             {
                 id: "4",
-                desc: `Wrote 84 unit and integration tests with JUnit, Mockito, and MockMvc, covering validation, permissions, rate limits, and account deletion`
+                desc: `Wrote 109 unit and integration tests with JUnit, Mockito, and MockMvc, running the integration tests against a fresh MySQL database in Docker with Testcontainers`
             },
             {
                 id: "5",
@@ -207,7 +224,19 @@ export const projects: Project[] = [
             },
             {
                 id: "7",
-                desc: `Recorded the main technical choices, including content structure, hosting, and image storage, in 7 architecture decision records`
+                desc: `Recorded the main technical choices, including content structure, hosting, module boundaries, and the API contract, in 12 architecture decision records`
+            },
+            {
+                id: "8",
+                desc: `Set up GitHub Actions to check every pull request: tests, a code coverage minimum, architecture rules with ArchUnit, linting, formatting, the website build, and Playwright end-to-end tests, including sign-in and accessibility checks with axe`
+            },
+            {
+                id: "9",
+                desc: `Generated the website's TypeScript types from the API's OpenAPI description, so a mismatch between the API and the website fails the build`
+            },
+            {
+                id: "10",
+                desc: `Deployed a trial version with the API in Docker on Render, the database on TiDB Cloud over a verified TLS connection, and the website on Vercel`
             },
         ],
         video: "/projects/abodebase/abodebase-video.mp4",

@@ -354,7 +354,7 @@ export default function Hero() {
                             {/* Column 2 - Row 1 - Main 3 Card Container */}
                             <m.div 
                                 variants={iconItem}
-                                className=" flex flex-col min-w-0 min-h-0 group overflow-hidden overflow-clip"
+                                className="isolate flex flex-col min-w-0 min-h-0 group overflow-hidden overflow-clip"
                             >
 
                                 {/* Hover to Read More */}
@@ -461,7 +461,7 @@ export default function Hero() {
                             {/* Column 2 - Row 2 - Skills Container */}
                             <m.div
                                 variants={iconItem} 
-                                className="relative w-full py-2 bg-surface border-y border-border/30 overflow-hidden" 
+                                className="relative z-10 w-full py-2 bg-surface border-y border-border/30 overflow-hidden" 
                                 aria-hidden="true"
                             >
 
