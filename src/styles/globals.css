@@ -418,7 +418,7 @@ body {
 .marquee {
   display: flex;
   width: max-content;
-  animation: scroll 25s linear infinite reverse;
+  animation: scroll 40s linear infinite reverse;
 }
 
 @keyframes scroll {
@@ -607,9 +607,9 @@ body {
    Each iteration count is (about 5s) / (one loop's duration).
    The typing text and background video are stopped in JavaScript (TypingText.tsx, Video.tsx). */
 @media (prefers-reduced-motion: reduce) {
-  /* Hero skills marquee: 25s loop -> 5s */
+  /* Hero skills marquee: 40s loop -> 5s */
   .marquee {
-    animation-iteration-count: 0.2;
+    animation-iteration-count: 0.125;
     animation-fill-mode: forwards;
   }
 
